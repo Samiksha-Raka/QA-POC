@@ -1,0 +1,446 @@
+# ===============================================================================
+# MANUAL TEST CASE: TC01 - Account Reassignment Workflow (From UiPath XAML)
+# ===============================================================================
+# Test Case ID: TC01_Manual_Uipath_Account_Reassignment
+# Source: TC01uipath.xaml
+# Description: Manual execution of UiPath automated account reassignment workflow
+# Business Process: Account ownership transfer from Tracy Berry to Ava Kim
+# Application: Salesforce Lightning (Freshworks UAT Sandbox)
+# Browser: Chrome
+# Test Type: End-to-End Business Process Validation
+# 
+# IMPORTANT: This manual test case maintains the exact logic, sequence, and 
+# validation points from the original UiPath XAML automation workflow.
+# Do not modify the test logic or sequence of operations.
+# ===============================================================================
+
+TestCase:
+  ID: TC01_Manual_Uipath_Account_Reassignment
+  Title: "Account Reassignment Workflow - Manual Execution from UiPath XAML"
+  Priority: High
+  Category: Business Process
+  Tags: [Account Management, Reassignment, Approval Workflow, Multi-User, Salesforce]
+  
+  # Test Environment Configuration (Matching UiPath XAML Settings)
+  Environment:
+    Browser: Chrome
+    BrowserVersion: Latest
+    ScreenResolution: "1920x1080"
+    BrowserArea: "-11, -11, 1942, 1042"  # As specified in XAML
+    URL: "https://freshworks--uat.sandbox.lightning.force.com"
+    Sandbox: "Freshworks UAT"
+    
+  # User Credentials (As referenced in UiPath workflow)
+  TestUsers:
+    RequestingUser:
+      Username: "tracy.berry@example.com"  # First user (account owner)
+      Role: "Account Owner"
+      Purpose: "Initial account owner requesting reassignment"
+      
+    ApprovingUser:
+      Username: "udayas@example.com"  # Second user (approver)
+      Role: "Approver/Manager"
+      Purpose: "User who will approve the reassignment request"
+      
+    ImpersonationUser:
+      Username: "neha.verma@example.com"  # User for impersonation
+      Role: "CRM Operations"
+      Purpose: "User impersonated during approval process"
+      
+    TargetUser:
+      Username: "ava.kim@example.com"  # New account owner
+      Role: "Account Manager"
+      Purpose: "New account owner to receive account ownership"
+
+# ===============================================================================
+# PRE-CONDITIONS (Setup Requirements)
+# ===============================================================================
+PreConditions:
+  - Chrome browser is installed and updated to latest version
+  - User has access to Freshworks UAT Sandbox Salesforce environment
+  - Test account "4C CONSULTING" exists in the system
+  - Current account owner is Tracy Berry
+  - Target new owner Ava Kim has appropriate permissions
+  - Approver user (udayas@example.com) has approval permissions
+  - User Neha Verma is available for impersonation
+  - Browser window size is set to specified dimensions (1920x1080)
+  - No other Salesforce sessions are active in the browser
+
+# ===============================================================================
+# PHASE 1: AE USER ACCESS APPROVED - INITIAL BROWSER SETUP
+# ===============================================================================
+TestSteps:
+  Phase1_InitialSetup:
+    PhaseName: "AE User Access Approved - Initial Browser Setup"
+    Description: "Initial browser configuration and Chrome jBuzz setup as per UiPath XAML"
+    ScopeGUID: "86726eac-191a-4272-bb99-a1bcdf4a4e96"
+    
+    Steps:
+      - StepNumber: 1.1
+        Action: "Open Chrome Browser"
+        Details: "Launch Google Chrome browser application"
+        ExpectedResult: "Chrome browser opens successfully"
+        Notes: "Browser should open with default new tab page"
+        
+      - StepNumber: 1.2
+        Action: "Configure Browser Window"
+        Details: "Resize browser window to area coordinates: -11, -11, 1942, 1042"
+        ExpectedResult: "Browser window is positioned and sized correctly"
+        UIValidation: "Window area matches XAML specification"
+        
+      - StepNumber: 1.3
+        Action: "Navigate to Chrome New Tab"
+        Details: "Ensure browser is on chrome://newtab/ page"
+        ExpectedResult: "New tab page is displayed"
+        ContentHash: "TMNEdLH-TE6C-OFQI_FDTg"
+        
+      - StepNumber: 1.4
+        Action: "Verify jBuzz Title"
+        Details: "Confirm browser title shows 'jBuzz'"
+        ExpectedResult: "Browser title displays 'jBuzz' as specified in XAML"
+        HTMLSelector: "<html app='chrome.exe' title='jBuzz' />"
+
+# ===============================================================================
+# PHASE 2: TRACY BERRY LOGIN - FIRST USER AUTHENTICATION
+# ===============================================================================
+  Phase2_TracyBerryLogin:
+    PhaseName: "Tracy Berry Login - First User Authentication"
+    Description: "Login process for the requesting user (current account owner)"
+    ScopeGUID: "2692e933-aae5-4fb5-9fab-ad55d93b255b"
+    
+    Steps:
+      - StepNumber: 2.1
+        Action: "Navigate to Salesforce Login"
+        Details: "Navigate to https://freshworks--uat.sandbox.lightning.force.com"
+        ExpectedResult: "Salesforce login page is displayed"
+        Notes: "Ensure using UAT sandbox environment"
+        
+      - StepNumber: 2.2
+        Action: "Enter Tracy Berry Credentials"
+        Details: "Enter username: tracy.berry@example.com and corresponding password"
+        ExpectedResult: "Credentials are entered successfully"
+        SecurityNote: "Use actual credentials for Tracy Berry user"
+        
+      - StepNumber: 2.3
+        Action: "Click Login Button"
+        Details: "Click the 'Log In' button to authenticate"
+        ExpectedResult: "User is successfully authenticated"
+        
+      - StepNumber: 2.4
+        Action: "Verify Successful Login"
+        Details: "Confirm successful login to Salesforce Lightning interface"
+        ExpectedResult: "Salesforce home page is displayed with Tracy Berry as logged-in user"
+        ContentHash: "vhRciGTcsEaKtT0qdtToFA"
+        
+      - StepNumber: 2.5
+        Action: "Verify Browser Title Change"
+        Details: "Confirm browser title still shows 'jBuzz' after login"
+        ExpectedResult: "Browser title remains 'jBuzz'"
+        HTMLSelector: "<html app='chrome.exe' title='jBuzz' />"
+
+# ===============================================================================
+# PHASE 3: SEND REASSIGNMENT REQUEST - ACCOUNT NAVIGATION AND REQUEST
+# ===============================================================================
+  Phase3_SendReassignmentRequest:
+    PhaseName: "Send Reassignment Request - Account Navigation and Request Submission"
+    Description: "Navigate to account, locate 4C CONSULTING, and submit reassignment request"
+    ScopeGUID: "fd5157d6-65d6-412c-861e-de7a90454f15"
+    
+    Steps:
+      - StepNumber: 3.1
+        Action: "Navigate to Accounts Section"
+        Details: "Click on 'Accounts' from the main navigation menu or app launcher"
+        ExpectedResult: "Accounts list view is displayed"
+        UIElement: "Accounts navigation link"
+        
+      - StepNumber: 3.2
+        Action: "Search for Target Account"
+        Details: "Search for and locate the account '4C CONSULTING'"
+        ExpectedResult: "4C CONSULTING account is found in the search results"
+        TargetAccount: "4C CONSULTING"
+        
+      - StepNumber: 3.3
+        Action: "Open Account Record"
+        Details: "Click on the '4C CONSULTING' account to open the account record"
+        ExpectedResult: "4C CONSULTING account details page is displayed"
+        
+      - StepNumber: 3.4
+        Action: "Verify Current Owner"
+        Details: "Confirm that the current account owner is Tracy Berry"
+        ExpectedResult: "Account owner field shows Tracy Berry"
+        ValidationPoint: "Current ownership before reassignment"
+        
+      - StepNumber: 3.5
+        Action: "Initiate Account Reassignment"
+        Details: "Navigate to account reassignment functionality (Change Owner or similar)"
+        ExpectedResult: "Account reassignment interface is displayed"
+        
+      - StepNumber: 3.6
+        Action: "Select New Owner"
+        Details: "Select or enter 'Ava Kim' as the new account owner"
+        ExpectedResult: "Ava Kim is selected as the new account owner"
+        NewOwner: "Ava Kim"
+        
+      - StepNumber: 3.7
+        Action: "Submit Reassignment Request"
+        Details: "Submit the account reassignment request for approval"
+        ExpectedResult: "Reassignment request is submitted successfully"
+        
+      - StepNumber: 3.8
+        Action: "Verify Request Submission"
+        Details: "Confirm that the reassignment request has been submitted and is pending approval"
+        ExpectedResult: "System shows reassignment request is pending approval"
+        ContentHash: "8-Lww1uX3USChnq5QjdlOw"
+
+# ===============================================================================
+# PHASE 4: SECOND USER LOGIN - APPROVER AUTHENTICATION
+# ===============================================================================
+  Phase4_SecondUserLogin:
+    PhaseName: "Second User Login - Approver Authentication"
+    Description: "Logout current user and login as approver to process the request"
+    ScopeGUID: "5f30a9ee-680f-43a5-9997-2c0ee8068453"
+    
+    Steps:
+      - StepNumber: 4.1
+        Action: "Logout Current User"
+        Details: "Logout Tracy Berry from the current session"
+        ExpectedResult: "User is successfully logged out"
+        Notes: "Ensure complete session termination"
+        
+      - StepNumber: 4.2
+        Action: "Clear Browser Session"
+        Details: "Clear any cached session data if necessary"
+        ExpectedResult: "Browser session is cleared"
+        
+      - StepNumber: 4.3
+        Action: "Navigate to Login Page"
+        Details: "Navigate back to Salesforce login page"
+        ExpectedResult: "Fresh login page is displayed"
+        URL: "https://freshworks--uat.sandbox.lightning.force.com"
+        
+      - StepNumber: 4.4
+        Action: "Enter Approver Credentials"
+        Details: "Enter username: udayas@example.com and corresponding password"
+        ExpectedResult: "Approver credentials are entered successfully"
+        ApproverUser: "udayas@example.com"
+        
+      - StepNumber: 4.5
+        Action: "Complete Approver Login"
+        Details: "Click login button to authenticate as approver"
+        ExpectedResult: "Approver is successfully logged in"
+        
+      - StepNumber: 4.6
+        Action: "Verify Approver Home Page"
+        Details: "Confirm successful login to Salesforce home page as approver"
+        ExpectedResult: "Salesforce home page displays with approver user context"
+        HTMLSelector: "<html app='chrome.exe' title='Home | Salesforce' />"
+        ContentHash: "5DtruwiMvEaTNUmIxX8vLw"
+
+# ===============================================================================
+# PHASE 5: ACCEPT REQUEST - APPROVAL PROCESS AND USER IMPERSONATION
+# ===============================================================================
+  Phase5_AcceptApprovalRequest:
+    PhaseName: "Accept/Approve Request - Approval Process with User Impersonation"
+    Description: "Process approval request including user impersonation as Neha Verma"
+    ScopeGUID: "d487da1d-226b-4cb3-aea2-8c6de7bd78c7"
+    
+    Steps:
+      - StepNumber: 5.1
+        Action: "Navigate to Notifications/Approvals"
+        Details: "Navigate to pending approvals or notification center"
+        ExpectedResult: "Pending approvals section is displayed"
+        
+      - StepNumber: 5.2
+        Action: "Locate Account Reassignment Request"
+        Details: "Find the pending account reassignment request for 4C CONSULTING account"
+        ExpectedResult: "Account reassignment request is visible in pending approvals"
+        TargetRequest: "4C CONSULTING reassignment from Tracy Berry to Ava Kim"
+        
+      - StepNumber: 5.3
+        Action: "Open Approval Request Details"
+        Details: "Click on the account reassignment request to view details"
+        ExpectedResult: "Approval request details are displayed"
+        
+      - StepNumber: 5.4
+        Action: "Verify Request Details"
+        Details: "Confirm request details: Account=4C CONSULTING, From=Tracy Berry, To=Ava Kim"
+        ExpectedResult: "All request details are correct"
+        ValidationPoints:
+          - Account: "4C CONSULTING"
+          - CurrentOwner: "Tracy Berry"
+          - NewOwner: "Ava Kim"
+        
+      - StepNumber: 5.5
+        Action: "Initiate User Impersonation"
+        Details: "Begin user impersonation process for Neha Verma"
+        ExpectedResult: "User impersonation interface is available"
+        ImpersonationUser: "Neha Verma"
+        
+      - StepNumber: 5.6
+        Action: "Search for Neha Verma"
+        Details: "Search for and select user 'Neha Verma' for impersonation"
+        ExpectedResult: "Neha Verma user is found and selectable"
+        SearchCriteria: "Neha Verma"
+        
+      - StepNumber: 5.7
+        Action: "Complete User Impersonation"
+        Details: "Successfully impersonate Neha Verma user"
+        ExpectedResult: "System shows user context as Neha Verma"
+        ImpersonationValidation: "User context changed to Neha Verma"
+        
+      - StepNumber: 5.8
+        Action: "Process Approval as Neha Verma"
+        Details: "While impersonating Neha Verma, process the account reassignment approval"
+        ExpectedResult: "Approval interface is accessible under Neha Verma context"
+        
+      - StepNumber: 5.9
+        Action: "Add Approval Comments"
+        Details: "Add any required comments for the approval process"
+        ExpectedResult: "Comments are added successfully"
+        CommentType: "Approval justification or notes"
+        
+      - StepNumber: 5.10
+        Action: "Approve Reassignment Request"
+        Details: "Click 'Approve' button to approve the account reassignment"
+        ExpectedResult: "Account reassignment request is approved successfully"
+        ApprovalAction: "APPROVE"
+        
+      - StepNumber: 5.11
+        Action: "Verify Approval Confirmation"
+        Details: "Confirm that the approval has been processed successfully"
+        ExpectedResult: "System shows approval confirmation message"
+        
+      - StepNumber: 5.12
+        Action: "End User Impersonation"
+        Details: "Exit user impersonation mode and return to original approver context"
+        ExpectedResult: "User context returns to original approver (udayas@example.com)"
+
+# ===============================================================================
+# PHASE 6: VERIFY REQUEST - FINAL VERIFICATION OF ACCOUNT OWNERSHIP CHANGE
+# ===============================================================================
+  Phase6_VerifyRequestCompletion:
+    PhaseName: "Verify Request Completion - Final Account Ownership Validation"
+    Description: "Navigate to account and verify successful ownership change to Ava Kim"
+    ScopeGUID: "d5b2d6e1-12e3-4e9d-8b05-99516a97745a"
+    
+    Steps:
+      - StepNumber: 6.1
+        Action: "Navigate to Accounts List"
+        Details: "Click on 'Accounts' from the main navigation to access accounts list"
+        ExpectedResult: "Accounts list view is displayed"
+        UISelector: "<webctrl aaname='Accounts' parentid='AppNavPanel' tag='A' />"
+        ElementID: "c76a8c00-9f4c-4b17-8e0c-20a3f4a8f4e0"
+        
+      - StepNumber: 6.2
+        Action: "Search for 4C CONSULTING Account"
+        Details: "Search for and locate the '4C CONSULTING' account in the accounts list"
+        ExpectedResult: "4C CONSULTING account is found and displayed"
+        TargetAccount: "4C CONSULTING"
+        
+      - StepNumber: 6.3
+        Action: "Open Account Record for Verification"
+        Details: "Click on the 4C CONSULTING account to open the account details"
+        ExpectedResult: "4C CONSULTING account record is opened"
+        
+      - StepNumber: 6.4
+        Action: "Verify New Account Owner"
+        Details: "Check the account owner field to confirm it now shows 'Ava Kim'"
+        ExpectedResult: "Account owner field displays 'Ava Kim' as the new owner"
+        CriticalValidation: "Account ownership successfully transferred"
+        
+      - StepNumber: 6.5
+        Action: "Verify Ownership Change Date"
+        Details: "Check that the ownership change date/time is recorded correctly"
+        ExpectedResult: "Ownership change is timestamped with current date/time"
+        
+      - StepNumber: 6.6
+        Action: "Verify Approval History"
+        Details: "Check account history or activity to confirm approval process is recorded"
+        ExpectedResult: "Approval history shows the reassignment process completion"
+        
+      - StepNumber: 6.7
+        Action: "Final System State Verification"
+        Details: "Confirm overall system state reflects completed account reassignment"
+        ExpectedResult: "All system records show successful account ownership transfer"
+        ContentHash: "dufU60uJ3E6mPzYw6Bec9A"
+
+# ===============================================================================
+# POST-CONDITIONS AND CLEANUP
+# ===============================================================================
+PostConditions:
+  - Account "4C CONSULTING" owner is successfully changed to Ava Kim
+  - Approval workflow is completed and recorded in system
+  - All user sessions are properly logged out
+  - Account ownership change is reflected in all related records
+  - System audit trail shows complete reassignment process
+  - No pending approval requests remain for this account
+
+Cleanup:
+  - Logout all users from Salesforce
+  - Close Chrome browser
+  - Clear browser cache if required
+  - Document test execution results
+  - Report any deviations from expected results
+
+# ===============================================================================
+# EXPECTED RESULTS SUMMARY
+# ===============================================================================
+ExpectedResults:
+  Primary:
+    - Account "4C CONSULTING" ownership successfully transferred from Tracy Berry to Ava Kim
+    - Approval workflow completed through proper channels
+    - All phases executed without errors
+    
+  Secondary:
+    - System maintains proper audit trail
+    - User impersonation worked correctly
+    - All browser states matched XAML specifications
+    - Content hashes validated at each phase
+
+# ===============================================================================
+# RISK FACTORS AND CONSIDERATIONS
+# ===============================================================================
+RiskFactors:
+  - Network connectivity issues during multi-phase process
+  - User permission changes between test phases
+  - Browser session timeouts during extended test execution
+  - Concurrent user activities affecting test data
+  - System maintenance or updates during test execution
+
+TestingNotes:
+  - Execute all phases in exact sequence as specified
+  - Do not skip validation steps between phases
+  - Record screenshots at each critical validation point
+  - Document any deviations from expected behavior immediately
+  - Ensure proper test data state before starting
+  - Maintain browser configuration throughout test execution
+
+# ===============================================================================
+# XPATH AND SELECTOR REFERENCES (From UiPath XAML)
+# ===============================================================================
+TechnicalSelectors:
+  HTMLSelectors:
+    - "<html app='chrome.exe' title='jBuzz' />"
+    - "<html app='chrome.exe' title='Home | Salesforce' />"
+  
+  WebCtrlSelectors:
+    - "<webctrl aaname='Accounts' parentid='AppNavPanel' tag='A' />"
+  
+  ContentHashes:
+    - Phase1: "TMNEdLH-TE6C-OFQI_FDTg"
+    - Phase2: "vhRciGTcsEaKtT0qdtToFA"  
+    - Phase3: "8-Lww1uX3USChnq5QjdlOw"
+    - Phase4: "5DtruwiMvEaTNUmIxX8vLw"
+    - Phase5: "5DtruwiMvEaTNUmIxX8vLw"
+    - Phase6: "dufU60uJ3E6mPzYw6Bec9A"
+
+# ===============================================================================
+# TEST EXECUTION METADATA
+# ===============================================================================
+ExecutionMetadata:
+  OriginalAutomation: "TC01uipath.xaml"
+  ConversionDate: "2025-09-10"
+  TestCaseVersion: "1.0"
+  LastUpdated: "2025-09-10"
+  ApprovedBy: "Test Team"
+  ReviewStatus: "Ready for Execution"

@@ -1,0 +1,279 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="LeadC" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="LeadC_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.ComponentModel</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="LeadC" sap:VirtualizedContainerService.HintSize="922.6666666666666,4775.333333333333" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    
+    <!-- Tracy Berry Login Script -->
+    <uix:NApplicationCard AttachMode="ByInstance" CloseMode="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Chrome jBuzz(2)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="484,1658.6666666666667" sap2010:WorkflowViewState.IdRef="NApplicationCard_5" InUiElement="{x:Null}" InteractionMode="DebuggerApi" IsIncognito="{x:Null}" OpenMode="{x:Null}" OutUiElement="{x:Null}" ScopeGuid="2692e933-aae5-4fb5-9fab-ad55d93b255b" Timeout="{x:Null}" UserDataFolderMode="{x:Null}" UserDataFolderPath="{x:Null}" Version="V2" WebDriverMode="{x:Null}">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,1416.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_14">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NTypeInto ActivateBefore="True" AlterIfDisabled="{x:Null}" ClickBeforeMode="Single" ClipboardMode="Never" ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DeselectAfter="{x:Null}" DisplayName="Type Into 'editable text Address a…'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,292.6666666666667" sap2010:WorkflowViewState.IdRef="NTypeInto_8" InScope="{x:Null}" InUiElement="{x:Null}" InteractionMode="HardwareEvents" OutUiElement="{x:Null}" ScopeIdentifier="2692e933-aae5-4fb5-9fab-ad55d93b255b" SecureText="{x:Null}" Text="https://freshworks--uat.sandbox.my.salesforce.com/" Timeout="{x:Null}" Version="V5">
+              <uix:NTypeInto.Target>
+                <uix:TargetAnchorable BrowserURL="newtab" CVScreenId="dbdb0d1c-f3a9-4fb2-a09d-1094b792d816" ContentHash="rF7k7YbUlkCF5SJfG1ghLg" CvElementArea="183, 78, 1303, 52" CvType="InputBox" DesignTimeRectangle="246, 87, 1130, 37" ElementType="InputBox" FullSelectorArgument="&lt;ctrl name='jBuzz - Google Chrome - Shambhavi (jadeglobal.com)' role='pane' /&gt;&lt;ctrl name='Address and search bar' role='editable text' /&gt;" Guid="8bf030a0-9283-4629-9c67-709cc9a8eaba" InformativeScreenshot="40a232343921671f8ff72359a6bfc051.png" Reference="bd_HiFDTo0OcjdvKlC_SEA/pZ-bkdoV0UmP2UsYvCtZIA" ScopeSelectorArgument="&lt;wnd app='chrome.exe' cls='Chrome_WidgetWin_1' title='jBuzz - Google Chrome' /&gt;" SearchSteps="Selector, CV" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive">
+                </uix:TargetAnchorable>
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.VerifyOptions>
+                <uix:VerifyExecutionTypeIntoOptions DisplayName="{x:Null}" Mode="Appears">
+                </uix:VerifyExecutionTypeIntoOptions>
+              </uix:NTypeInto.VerifyOptions>
+            </uix:NTypeInto>
+            <uix:NKeyboardShortcuts ActivateBefore="True" ClickBeforeMode="None" ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DelayBetweenShortcuts="{x:Null}" DisplayName="Keyboard Shortcuts" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,253.33333333333334" sap2010:WorkflowViewState.IdRef="NKeyboardShortcuts_3" InScope="{x:Null}" InUiElement="{x:Null}" OutUiElement="{x:Null}" ScopeIdentifier="2692e933-aae5-4fb5-9fab-ad55d93b255b" Shortcuts="[d(hk)][k(enter)][u(hk)]" ShortcutsArgument="{x:Null}" Timeout="{x:Null}" Version="V5">
+              <uix:NKeyboardShortcuts.VerifyOptions>
+              </uix:NKeyboardShortcuts.VerifyOptions>
+            </uix:NKeyboardShortcuts>
+            <uix:NTypeInto ActivateBefore="True" AlterIfDisabled="{x:Null}" ClickBeforeMode="Single" ClipboardMode="Never" ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DeselectAfter="{x:Null}" DisplayName="Type Into ''Username''" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,292.6666666666667" sap2010:WorkflowViewState.IdRef="NTypeInto_9" InScope="{x:Null}" InUiElement="{x:Null}" InteractionMode="HardwareEvents" OutUiElement="{x:Null}" ScopeIdentifier="2692e933-aae5-4fb5-9fab-ad55d93b255b" SecureText="{x:Null}" Text="tracy.berry@freshworks.com.uat" Timeout="{x:Null}" Version="V5">
+              <uix:NTypeInto.Target>
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.VerifyOptions>
+              </uix:NTypeInto.VerifyOptions>
+            </uix:NTypeInto>
+            <uix:NTypeInto ActivateBefore="True" AlterIfDisabled="{x:Null}" ClickBeforeMode="Single" ClipboardMode="Never" ContinueOnError="{x:Null}" DelayAfter="{x:Null}" DelayBefore="{x:Null}" DelayBetweenKeys="{x:Null}" DeselectAfter="{x:Null}" DisplayName="Type Into 'Password'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,292.6666666666667" sap2010:WorkflowViewState.IdRef="NTypeInto_10" InScope="{x:Null}" InUiElement="{x:Null}" InteractionMode="HardwareEvents" IsPassword="True" OutUiElement="{x:Null}" ScopeIdentifier="2692e933-aae5-4fb5-9fab-ad55d93b255b" SecureText="{x:Null}" Text="Test@12345" Timeout="{x:Null}" Version="V5">
+              <uix:NTypeInto.Target>
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.VerifyOptions>
+              </uix:NTypeInto.VerifyOptions>
+            </uix:NTypeInto>
+            <uix:NClick ActivateBefore="True" AlterIfDisabled="{x:Null}" ClickType="Single" ContinueOnError="{x:Null}" CursorMotionType="{x:Null}" DelayAfter="10" DelayBefore="{x:Null}" DisplayName="Click 'Log In to Sandbox(1)'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,222.66666666666666" sap2010:WorkflowViewState.IdRef="NClick_3" InUiElement="{x:Null}" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" OutUiElement="{x:Null}" ScopeIdentifier="2692e933-aae5-4fb5-9fab-ad55d93b255b" Timeout="{x:Null}" Version="V5">
+              <uix:NClick.Target>
+              </uix:NClick.Target>
+              <uix:NClick.VerifyOptions>
+              </uix:NClick.VerifyOptions>
+            </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-11, -11, 1942, 1042" BrowserType="Chrome" ContentHash="vhRciGTcsEaKtT0qdtToFA" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAMMSURBVEhL7ZTLTxNRFMb9KwSfwcQYN8aNLCRxp3GjcVFEhGhAxCBKNETjggQhoNCHQAVtJCRFXgKRtoAIQivvAiItYIUChbZpbEvFPqSl7xm/zrSFJpKSGHf9cnIzc+7jd+45Z2Yf+Z8VA0RVDBBVMUBUBQHLuo3CekkhX1LaNLTl8tBOm8NZ0jgoX9GTJEE5iO4JZSFfjGXPmofEslWf30/5yZ7JJTjD1iKZM5o3NUYLQRJBwKzKkMUWXHjM388o15lstLO+TxbHKL9e2k4QQUBDv/wWSwC7Wtx6JJWN0WZ3YqJxIODPZHXQxu2Q2hwuhWZ9GwDhlGbxbBiA14tP3p64WXUohaUzWcOXoEaImF8znszg5nK78LLl9pgs9nXKTFa7P3Cz4MqIGjTtACxp9en52YMdd9hllwYldaTfS6/ZFkEg0sPX2L9+O+5xu+IYZbTFM5jjCm0UACa9CwWOsSv9oqfcOlZVbYlKIQSDylX4EuSn6RXkcEFryuaIEnN5GoMZedesm8O1gf4KsBKET9jTcDq75vwjfnnLME4ZnlPjaE772MNXPcgsFmPktI0dTWVbNp23OaKz99+EShUhAMJBEfy+mfhkJhpAPKM6cJWZ//qj2+v1+nxncng5FZ04MYMpOPegjr7HxIL2+I3KfF4vngFIytsFAC+rbfSlcEK2/ONyQVPiXZ7H50spbk3Kq3V56LwTZS3DCWmcDZsDgGPpFclF71D/gymsTJbA4XJjBQAJaS/gZ1D2vHkoFDRuQBBoW3QL8nAqq3r0mwaRokGlgULRInCnyvfjP612sUyFtCBR1cLJL0pdOOTP8tWAP2Sd44s7AJTsTveawex0B0OmxghZ7U60Nqrnpq7l8frQjgBgIxoUHkzhw8QDWjawIaSIIu8mr89fI5ocmVNbNremFgOB49PtnVpSG8yCke9F9RJQR+bVjf1yTPVNLwe3UdoTANsGvqrkKj3K0y1VAoPW/DChdLg8syp9l3QRESjURvxvUDbUEiuDO/cI+BfFAFEVA0RVDBBFJPkHUlwst/8y5MQAAAAASUVORK5CYII=" InformativeScreenshot="8cef88f980e819cb43a25cb1584c178f.png" Reference="bd_HiFDTo0OcjdvKlC_SEA/L3RwQcuOhUWQyfhD5H-0nA" Selector="&lt;html app='chrome.exe' title='jBuzz' /&gt;" Url="chrome://newtab/" Version="V2" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+
+    <!-- Step1 Lead Creation Script -->
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome Home  Salesforce(3)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="484,2073.3333333333335" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="21f01509-69e7-4a22-8c2b-50b3b3d4fa36" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,1831.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Freshworks CRM'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,229.33333333333334" sap2010:WorkflowViewState.IdRef="NClick_1" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="21f01509-69e7-4a22-8c2b-50b3b3d4fa36" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="freshworks--uat.sandbox.lightning.force.com/lightning/page/home" CVScreenId="7da6b314-80ec-43ea-abf3-95735647c12d" ContentHash="QPnICVjDbkCXO16h2Jfa_g" CvElementArea="532, 365, 30, 27" CvTextArea="468, 366, 52, 19" CvTextArgument="Leads" CvType="ArrowButton" DesignTimeRectangle="452, 352, 125, 48" FullSelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/navexContentRegionNavContainer:contentRegionNavContainer/navexStandardManager/oneAppNavContainer:appnav/auraIf/oneAppnav:oneAppNav' tag='ONE-APPNAV' /&gt;&lt;webctrl idx='2' tag='ONE-APP-NAV-BAR-ITEM-ROOT' /&gt;" Guid="b8d32a20-a241-4384-bb10-2fc2bff53bed" InformativeScreenshot="c2f8395a34cab738768e4534266848cb.png" Reference="bd_HiFDTo0OcjdvKlC_SEA/oS5Sb4kPjUmIdmu7OPmE2w" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Home | Salesforce' /&gt;" SearchSteps="Selector, CV" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive">
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+              <uix:NClick.VerifyOptions>
+                <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                </uix:VerifyExecutionOptions>
+              </uix:NClick.VerifyOptions>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'New'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,229.33333333333334" sap2010:WorkflowViewState.IdRef="NClick_2" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="21f01509-69e7-4a22-8c2b-50b3b3d4fa36" Version="V5">
+              <uix:NClick.Target>
+              </uix:NClick.Target>
+              <uix:NClick.VerifyOptions>
+              </uix:NClick.VerifyOptions>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Salutation'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,229.33333333333334" sap2010:WorkflowViewState.IdRef="NClick_3" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="21f01509-69e7-4a22-8c2b-50b3b3d4fa36" Version="V5">
+              <uix:NClick.Target>
+              </uix:NClick.Target>
+              <uix:NClick.VerifyOptions>
+              </uix:NClick.VerifyOptions>
+            </uix:NClick>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into '*Last Name'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,292.6666666666667" sap2010:WorkflowViewState.IdRef="NTypeInto_1" InteractionMode="HardwareEvents" ScopeIdentifier="21f01509-69e7-4a22-8c2b-50b3b3d4fa36" Text="Demo_01" Version="V5">
+              <uix:NTypeInto.Target>
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.VerifyOptions>
+              </uix:NTypeInto.VerifyOptions>
+            </uix:NTypeInto>
+            <uix:NMouseScroll KeyModifiers="{x:Null}" Direction="Down" DisplayName="Mouse Scroll" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,272.6666666666667" sap2010:WorkflowViewState.IdRef="NMouseScroll_1" InteractionMode="HardwareEvents" MovementUnits="10" Version="V5">
+              <uix:NMouseScroll.SearchedElement>
+              </uix:NMouseScroll.SearchedElement>
+            </uix:NMouseScroll>
+            <uix:NTypeInto ActivateBefore="True" ClickBeforeMode="Single" ClipboardMode="Never" DisplayName="Type Into '*Company'" EmptyFieldMode="SingleLine" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,292.6666666666667" sap2010:WorkflowViewState.IdRef="NTypeInto_2" InteractionMode="HardwareEvents" ScopeIdentifier="21f01509-69e7-4a22-8c2b-50b3b3d4fa36" Text="JG" Version="V5">
+              <uix:NTypeInto.Target>
+              </uix:NTypeInto.Target>
+              <uix:NTypeInto.VerifyOptions>
+              </uix:NTypeInto.VerifyOptions>
+            </uix:NTypeInto>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Save'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,222.66666666666666" sap2010:WorkflowViewState.IdRef="NClick_4" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="21f01509-69e7-4a22-8c2b-50b3b3d4fa36" Version="V5">
+              <uix:NClick.Target>
+              </uix:NClick.Target>
+              <uix:NClick.VerifyOptions>
+              </uix:NClick.VerifyOptions>
+            </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-11, -11, 1942, 1042" BrowserType="Chrome" ContentHash="9IVeHzQllEGLUaTFEOdJEQ" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAJGSURBVFhH7ZZBSBRRGMdHYolFJCJEJEQkJERCPISHCAlP0qGT5w7RwUNIhESEiAfxGJ46ONIpwmOIiHiQiAiRiOgUb6JTePLQIUQ6TL//25ndt85jXGmc7eDht2/3zbfv+79vvu+9L4jjuKOdnAv4fwUEq+ZCsBp1wmW4BFXN+Wz/hYwAHMkxDs0I431YgHl+TzHe0LNmu6gfrkEfNl1BGJ1KZJOA2q7NAIs9hm8QNzB/GL/CDAzCTZiFDfgMb+ERjEKnu24exwREPfASHMcZDhDzjvHLsfmUXbgHen1d0JugaGWiUxfAw4ssTJjNId99C58GCXwA0/CCNcFG7jawyUYuuQKUbOvgW7AoDCzCdbAiXAEKP+H1/rFoXkG/T8DvxKAMnkHFFXAFlM0+4+IJ7evotQKUFPxQaX2oG5TD3USADf8y/EoelMWTgA8dPiqXI+dBWcxIAPUffXImy2RcAqokRDt2/wO/3Qgw3HJeg7PmKVTSV/AzmSwJ84axzxYAXyqgCvAYFo35zrgEw+m1nZbhMHysGRVIaHS3vMbxCuNzmASVfPNlpAm4hSHGBd0Hob3YuP2MDjj1GDpp865jexqqs5kAdUJSvAd+Bw32YQt2QD3Ce5gDdVRV15mPuoD6hKIRqv+jRGp3+kn9gRJqDIZATvU6vbv1kRHgwiLqZLSbbJXUzo5NGIeK7/+tkC+ATCWR1KjcAXU126BkXYOHoPd7YpjzyBWQghOVqsJ6FVF0vzaT1fO1FOY8WhJwlpwLaLOAuOMveA1Of+TuOKQAAAAASUVORK5CYII=" InformativeScreenshot="54bcfe7fc7881a3ba301cad40196865c.jpg" Reference="bd_HiFDTo0OcjdvKlC_SEA/LLY_ZWQbrkuoavOjQcQ8EQ" Selector="&lt;html app='chrome.exe' title='Home | Salesforce' /&gt;" Url="https://freshworks--uat.sandbox.lightning.force.com/lightning/page/home" Version="V2" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+
+    <!-- Step2 Lead Conversion Script -->
+    <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome Recently Viewed  Leads  Salesforce" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="484,986" sap2010:WorkflowViewState.IdRef="NApplicationCard_2" InteractionMode="DebuggerApi" ScopeGuid="80bcfb18-4911-468d-846b-6e5a2ca48b12" Version="V2">
+      <uix:NApplicationCard.Body>
+        <ActivityAction x:TypeArguments="x:Object">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,744" sap2010:WorkflowViewState.IdRef="Sequence_3">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Demo_01'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,229.33333333333334" sap2010:WorkflowViewState.IdRef="NClick_5" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="80bcfb18-4911-468d-846b-6e5a2ca48b12" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="freshworks--uat.sandbox.lightning.force.com/lightning/o/Lead/list" CVScreenId="f24d9b66-fd8a-428e-a0a0-ab7e122285fc" ContentHash="A9FqUA0SL0OmdrWoo4bqaQ" CvTextArea="174, 602, 81, 22" CvTextArgument="Demo_01" CvType="Text" DesignTimeRectangle="175, 598, 80, 26" ElementType="Text" FullSelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/navexContentRegionNavContainer:contentRegionNavContainer/navexStandardManager/navexSplitViewWrapper:splitViewWrapper/lafPageHost:pageHost/oneConsoleObjectHome/auraIf/lstObjectHomeWrapper:lwcLVM/auraIf/lstObjectHome:lwcOH' tag='LST-OBJECT-HOME' /&gt;&lt;webctrl tag='TABLE' /&gt;&lt;webctrl aaname='Demo_01' tableRow='2' tag='SPAN' /&gt;" Guid="5c6fc1c8-8e9c-4272-8b44-6c65249e5b1b" InformativeScreenshot="726438a3d2534566765fe2e4ae0a2b65.png" Reference="bd_HiFDTo0OcjdvKlC_SEA/AW3QtrE2FkOJ25VOeCHHkA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Recently Viewed | Leads | Salesforce' /&gt;" SearchSteps="Selector, CV" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+              <uix:NClick.VerifyOptions>
+                <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                  <uix:VerifyExecutionOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionOptions.Retry>
+                  <uix:VerifyExecutionOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionOptions.Timeout>
+                </uix:VerifyExecutionOptions>
+              </uix:NClick.VerifyOptions>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Convert'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,229.33333333333334" sap2010:WorkflowViewState.IdRef="NClick_6" InteractionMode="HardwareEvents" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="80bcfb18-4911-468d-846b-6e5a2ca48b12" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="freshworks--uat.sandbox.lightning.force.com/lightning/r/Lead/00QDG00000EaDCK2A3/view" CVScreenId="5644c35c-ed79-47bc-82a9-e05a18e4dadd" ContentHash="SyYxn87uCUCr1hl7TBap9Q" CvElementArea="1354, 376, 122, 50" CvTextArea="1379, 392, 72, 18" CvTextArgument="Convert" CvType="Button" DesignTimeRectangle="1355, 377, 120, 47" ElementType="Button" FullSelectorArgument="&lt;webctrl sfl-path='oneOne/lafAppLayoutHost:host/navexDesktopLayoutContainer/navexContentRegionNavContainer:contentRegionNavContainer/navexStandardManager/lafSinglePaneWindowManager:contentManager/lafPageHost/oneRecordHomeFlexipage2Wrapper/oneRecordHomeFlexipage2:recordHomeFlexipage2' tag='ONE-RECORD-HOME-FLEXIPAGE2' /&gt;&lt;webctrl aaname='Convert' tag='BUTTON' /&gt;" Guid="e6ac0fc3-c065-4d16-8be0-6f3dae3ba231" InformativeScreenshot="945257d46168ca93ed00b608626de18b.png" Reference="bd_HiFDTo0OcjdvKlC_SEA/YuJnrAN-70eK3wCeZ0VMSA" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Demo_01 | Lead | Salesforce' /&gt;" SearchSteps="Selector, CV" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive">
+                  <uix:TargetAnchorable.Anchors>
+                    <scg:List x:TypeArguments="uix:ITarget" Capacity="4">
+                    </scg:List>
+                  </uix:TargetAnchorable.Anchors>
+                </uix:TargetAnchorable>
+              </uix:NClick.Target>
+              <uix:NClick.VerifyOptions>
+                <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                  <uix:VerifyExecutionOptions.Retry>
+                    <InArgument x:TypeArguments="x:Boolean" />
+                  </uix:VerifyExecutionOptions.Retry>
+                  <uix:VerifyExecutionOptions.Timeout>
+                    <InArgument x:TypeArguments="x:Double" />
+                  </uix:VerifyExecutionOptions.Timeout>
+                </uix:VerifyExecutionOptions>
+              </uix:NClick.VerifyOptions>
+            </uix:NClick>
+            <uix:NClick ActivateBefore="True" ClickType="Single" DisplayName="Click 'Convert(1)'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="416,222.66666666666666" sap2010:WorkflowViewState.IdRef="NClick_7" InteractionMode="Simulate" KeyModifiers="None" MouseButton="Left" ScopeIdentifier="80bcfb18-4911-468d-846b-6e5a2ca48b12" Version="V5">
+              <uix:NClick.Target>
+                <uix:TargetAnchorable BrowserURL="freshworks--uat.sandbox.lightning.force.com/lightning/r/Lead/00QDG00000EaDCK2A3/view" CVScreenId="791aa4f6-18d0-4487-9585-ede0b569433b" ContentHash="G87-C84L7EKlAjQJr16mXQ" CvElementArea="1593, 845, 125, 51" CvTextArea="1619, 861, 73, 18" CvTextArgument="Convert" CvType="Button" DesignTimeRectangle="1595, 846, 120, 47" ElementType="Button" FullSelectorArgument="&lt;webctrl sfl-path='uiPanelManager2/uiModal:modal/runtime_sales_leadConvertDesktop/runtime_sales_leadConvertModalFooter/lightningButton:submitConvert/auraHtml:privateButton' tag='BUTTON' type='button' /&gt;" Guid="89e09a0d-9a6b-4908-bed3-bb2137c8d45d" InformativeScreenshot="5e897f726c3e5c4df0a23a6538cbdbb9.png" Reference="bd_HiFDTo0OcjdvKlC_SEA/ky-ENdL_UkCm8lo851mmAQ" ScopeSelectorArgument="&lt;html app='chrome.exe' title='Demo_01 | Lead | Salesforce' /&gt;" SearchSteps="Selector, CV" Version="V6" Visibility="Interactive" WaitForReadyArgument="Interactive" />
+              </uix:NClick.Target>
+              <uix:NClick.VerifyOptions>
+                <uix:VerifyExecutionOptions DisplayName="{x:Null}" Mode="Appears">
+                  <uix:VerifyExecutionOptions.Retry>
+                  </uix:VerifyExecutionOptions.Retry>
+                  <uix:VerifyExecutionOptions.Timeout>
+                  </uix:VerifyExecutionOptions.Timeout>
+                </uix:VerifyExecutionOptions>
+              </uix:NClick.VerifyOptions>
+            </uix:NClick>
+          </Sequence>
+        </ActivityAction>
+      </uix:NApplicationCard.Body>
+      <uix:NApplicationCard.TargetApp>
+        <uix:TargetApp Area="-11, -11, 1942, 1042" BrowserType="Chrome" ContentHash="gGRwhAjTt02dXv7UNYVXiA" IconBase64="iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAAFiUAABYlAUlSJPAAAAJGSURBVFhH7ZZBSBRRGMdHYolFJCJEJEQkJERCPISHCAlP0qGT5w7RwUNIhESEiAfxGJ46ONIpwmOIiHiQiAiRiOgUb6JTePLQIUQ6TL//25ndt85jXGmc7eDht2/3zbfv+79vvu+9L4jjuKOdnAv4fwUEq+ZCsBp1wmW4BFXN+Wz/hYwAHMkxDs0I431YgHl+TzHe0LNmu6gfrkEfNl1BGJ1KZJOA2q7NAIs9hm8QNzB/GL/CDAzCTZiFDfgMb+ERjEKnu24exwREPfASHMcZDhDzjvHLsfmUXbgHen1d0JugaGWiUxfAw4ssTJjNId99C58GCXwA0/CCNcFG7jawyUYuuQKUbOvgW7AoDCzCdbAiXAEKP+H1/rFoXkG/T8DvxKAMnkHFFXAFlM0+4+IJ7evotQKUFPxQaX2oG5TD3USADf8y/EoelMWTgA8dPiqXI+dBWcxIAPUffXImy2RcAqokRDt2/wO/3Qgw3HJeg7PmKVTSV/AzmSwJ84axzxYAXyqgCvAYFo35zrgEw+m1nZbhMHysGRVIaHS3vMbxCuNzmASVfPNlpAm4hSHGBd0Hob3YuP2MDjj1GDpp865jexqqs5kAdUJSvAd+Bw32YQt2QD3Ce5gDdVRV15mPuoD6hKIRqv+jRGp3+kn9gRJqDIZATvU6vbv1kRHgwiLqZLSbbJXUzo5NGIeK7/+tkC+ATCWR1KjcAXU126BkXYOHoPd7YpjzyBWQghOVqsJ6FVF0vzaT1fO1FOY8WhJwlpwLaLOAuOMveA1Of+TuOKQAAAAASUVORK5CYII=" InformativeScreenshot="1847f1d7f0dce381fe32a0d47a7b30d6.jpg" Reference="bd_HiFDTo0OcjdvKlC_SEA/yVgoJ0uJxUiyrT1HV8hxnA" Selector="&lt;html app='chrome.exe' title='Recently Viewed | Leads | Salesforce' /&gt;" Url="https://freshworks--uat.sandbox.lightning.force.com/lightning/o/Lead/list?filterName=__Recent" Version="V2" />
+      </uix:NApplicationCard.TargetApp>
+    </uix:NApplicationCard>
+
+  </Sequence>
+</Activity>

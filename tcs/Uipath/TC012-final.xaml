@@ -1,0 +1,225 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="TC012_final" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="TC012_final_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.CV</x:String>
+      <x:String>UiPath.Vision.OCR</x:String>
+      <x:String>UiPath.OCR.Contracts</x:String>
+      <x:String>UiPath.CV.Activities</x:String>
+      <x:String>UiPath.OCR.Activities</x:String>
+      <x:String>UiPath.OCR.Contracts.Activities</x:String>
+      <x:String>UiPath.CV.Activities.Interfaces</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Runtime.InteropServices</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>UiPath.CV</AssemblyReference>
+      <AssemblyReference>UiPath.Vision.Core</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Core</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Contracts</AssemblyReference>
+      <AssemblyReference>UiPath.CV.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="TC012_final" sap:VirtualizedContainerService.HintSize="648.6666666666666,8254.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    
+    <!-- LoginSeq Workflow Content -->
+    <Sequence DisplayName="LoginSeq" sap:VirtualizedContainerService.HintSize="668.6666666666666,2040.6666666666667" sap2010:WorkflowViewState.IdRef="LoginSeq_Sequence">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome jBuzz - Google Chrome" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="484,905.3333333333334" sap2010:WorkflowViewState.IdRef="NApplicationCard_LoginSeq_1" ScopeGuid="66994196-93d4-401e-a092-62fee3d2e988" Version="V2">
+        <uix:NApplicationCard.Body>
+          <ActivityAction x:TypeArguments="x:Object">
+          </ActivityAction>
+        </uix:NApplicationCard.Body>
+        <uix:NApplicationCard.TargetApp>
+        </uix:NApplicationCard.TargetApp>
+      </uix:NApplicationCard>
+      <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome Login  Salesforce(1)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="484,1112.6666666666667" sap2010:WorkflowViewState.IdRef="NApplicationCard_LoginSeq_2" InteractionMode="DebuggerApi" ScopeGuid="496b3560-e79f-4f80-bff6-503d6c10a262" Version="V2">
+        <uix:NApplicationCard.Body>
+        </uix:NApplicationCard.Body>
+        <uix:NApplicationCard.TargetApp>
+        </uix:NApplicationCard.TargetApp>
+      </uix:NApplicationCard>
+    </Sequence>
+
+    <!-- openOpportunity Workflow Content -->
+    <Sequence DisplayName="openOpportunity" sap:VirtualizedContainerService.HintSize="646.6666666666666,2428" sap2010:WorkflowViewState.IdRef="openOpportunity_Sequence">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome Home  Salesforce(1)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="484,2405.3333333333335" sap2010:WorkflowViewState.IdRef="NApplicationCard_openOpportunity_1" InteractionMode="DebuggerApi" ScopeGuid="d5f8eb81-0e01-45ad-8ad2-ba74a7e3b5ec" Version="V2">
+        <uix:NApplicationCard.Body>
+          <ActivityAction x:TypeArguments="x:Object">
+          </ActivityAction>
+        </uix:NApplicationCard.Body>
+        <uix:NApplicationCard.TargetApp>
+        </uix:NApplicationCard.TargetApp>
+      </uix:NApplicationCard>
+    </Sequence>
+
+    <!-- Create_new_oppo Workflow Content -->
+    <Sequence DisplayName="Create_new_oppo" sap:VirtualizedContainerService.HintSize="646.6666666666666,5350" sap2010:WorkflowViewState.IdRef="Create_new_oppo_Sequence">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome New Opportunity New Business  Salesfor" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="484,5327.333333333333" sap2010:WorkflowViewState.IdRef="NApplicationCard_Create_new_oppo_1" InteractionMode="DebuggerApi" ScopeGuid="34c56a97-671c-429d-8912-cb00e6ce6a29" Version="V2">
+        <uix:NApplicationCard.Body>
+          <ActivityAction x:TypeArguments="x:Object">
+          </ActivityAction>
+        </uix:NApplicationCard.Body>
+        <uix:NApplicationCard.TargetApp>
+        </uix:NApplicationCard.TargetApp>
+      </uix:NApplicationCard>
+    </Sequence>
+
+    <!-- Contact_roleAdd Workflow Content -->
+    <Sequence DisplayName="StageCheck_TestCase_12" sap:VirtualizedContainerService.HintSize="646.6666666666666,4662" sap2010:WorkflowViewState.IdRef="StageCheck_TestCase_12_Sequence">
+      <Sequence.Variables>
+      </Sequence.Variables>
+      <sap:WorkflowViewStateService.ViewState>
+      </sap:WorkflowViewStateService.ViewState>
+      <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome QA_TestCase  Opportunity  Salesforce(1)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="484,4639.333333333333" sap2010:WorkflowViewState.IdRef="NApplicationCard_Contact_roleAdd_1" ScopeGuid="1a239b61-2dcc-4545-8731-5926c393b457" Version="V2">
+      </uix:NApplicationCard>
+    </Sequence>
+
+    <!-- CheckStageStepVise Workflow Content -->
+    <Sequence DisplayName="_12_05_CheckStageStepVise" sap:VirtualizedContainerService.HintSize="648.6666666666666,6210" sap2010:WorkflowViewState.IdRef="CheckStageStepVise_Sequence">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome QA_TestCase  Opportunity  Salesforce(2)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="484,6187.333333333333" sap2010:WorkflowViewState.IdRef="NApplicationCard_CheckStageStepVise_1" InteractionMode="DebuggerApi" ScopeGuid="c86564d3-1c2b-4d00-887d-ae3ed96047ae" Version="V2">
+        <uix:NApplicationCard.Body>
+          <ActivityAction x:TypeArguments="x:Object">
+          </ActivityAction>
+        </uix:NApplicationCard.Body>
+        <uix:NApplicationCard.TargetApp>
+        </uix:NApplicationCard.TargetApp>
+      </uix:NApplicationCard>
+    </Sequence>
+
+    <!-- verify_stage Workflow Content -->
+    <Sequence DisplayName="_12_06_verify_stage" sap:VirtualizedContainerService.HintSize="648.6666666666666,12705.333333333334" sap2010:WorkflowViewState.IdRef="verify_stage_Sequence">
+      <sap:WorkflowViewStateService.ViewState>
+      </sap:WorkflowViewStateService.ViewState>
+      <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome Login  Salesforce(2)" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="484,12682.666666666666" sap2010:WorkflowViewState.IdRef="NApplicationCard_verify_stage_1" InteractionMode="DebuggerApi" ScopeGuid="ac0cd2d5-8ad0-446a-89d7-ff4281e9a187" Version="V2">
+      </uix:NApplicationCard>
+    </Sequence>
+
+    <!-- commitLeaderEdit Workflow Content -->
+    <Sequence DisplayName="_12_07_commitLeaderEdit" sap:VirtualizedContainerService.HintSize="648.6666666666666,7853.333333333333" sap2010:WorkflowViewState.IdRef="commitLeaderEdit_Sequence">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Chrome Login  Salesforce" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="484,7830.666666666667" sap2010:WorkflowViewState.IdRef="NApplicationCard_commitLeaderEdit_1" InteractionMode="DebuggerApi" ScopeGuid="83772dd1-73d3-45b3-b8fb-acc72c2e007d" Version="V2">
+        <uix:NApplicationCard.Body>
+          <ActivityAction x:TypeArguments="x:Object">
+          </ActivityAction>
+        </uix:NApplicationCard.Body>
+        <uix:NApplicationCard.TargetApp>
+        </uix:NApplicationCard.TargetApp>
+      </uix:NApplicationCard>
+    </Sequence>
+
+  </Sequence>
+</Activity>

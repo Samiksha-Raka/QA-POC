@@ -1,0 +1,82 @@
+test_case:
+  id: TC01
+  title: Combined Reassignment Flow
+  objective: >
+    Verify that an account reassignment request can be submitted by the original account owner,
+    reviewed by the approver, and confirmed by logging in as another user.
+
+  preconditions:
+    - Salesforce is accessible.
+    - Valid credentials are available:
+        original_user: "tracy.berry@.com / Test@12345"
+        approver_user: "udayas@.com / Salesforce@0001"
+        target_user: "Ava Kim"
+        verification_user: "Neha Verma"
+    - Account named "4C CONSULTING" exists in Salesforce.
+    - Manual identity verification (MFA/OTP) is available.
+
+  steps:
+    - step: 1
+      action: "Go to Salesforce login page (https://login.salesforce.com)."
+      expected: "Login page is displayed."
+
+    - step: 2
+      action: "Login as Original User (tracy.berry@.com / Test@12345) and complete MFA."
+      expected: "User is logged in and 'View profile' button is visible."
+
+    - step: 3
+      action: "Navigate to Accounts and select '4C CONSULTING'."
+      expected: "Account detail page is displayed."
+
+    - step: 4
+      action: "Click 'Request Reassignment'."
+      expected: "Reassignment form is opened."
+
+    - step: 5
+      action: "Search for 'Ava Kim' and select the result."
+      expected: "'Ava Kim' is selected as reassignee."
+
+    - step: 6
+      action: "Enter reason as 'wrong vertical' and click Save."
+      expected: "Success message appears confirming reassignment request."
+
+    - step: 7
+      action: "Logout Original User."
+      expected: "User is logged out."
+
+    - step: 8
+      action: "Login as Approver (udayas@.com / Salesforce@0001) and complete MFA."
+      expected: "Approver is logged in and 'View profile' button is visible."
+
+    - step: 9
+      action: "Navigate to Setup (https://login.salesforce.setup.com). and search for 'Users'."
+      expected: "User management page is displayed."
+
+    - step: 10
+      action: "Search for 'Neha Verma' and open her profile."
+      expected: "User detail page for Neha Verma is displayed."
+
+    - step: 11
+      action: "Click 'Login' as Neha Verma."
+      expected: "Banner is displayed confirming impersonation as Neha Verma."
+
+    - step: 12
+      action: "Navigate to Accounts and open '4C CONSULTING'."
+      expected: "Account detail page is displayed."
+
+    - step: 13
+      action: "Open Notifications and select reassignment request for 4C CONSULTING."
+      expected: "Approval request is opened."
+
+    - step: 14
+      action: "Click Approve, enter comment 'Approved for Ava Kim' and reason 'wrong vertical'."
+      expected: "Reassignment request is approved successfully."
+
+  postconditions:
+    - Account '4C CONSULTING' is reassigned to Ava Kim.
+    - Approval status shows as Approved in Salesforce.
+
+  expected_results:
+    - Original user can submit reassignment request.
+    - Approver can log in and approve request.
+    - Impersonated user (Neha Verma) can confirm reassignment success.

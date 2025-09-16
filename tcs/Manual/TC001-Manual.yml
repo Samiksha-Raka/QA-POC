@@ -1,0 +1,53 @@
+id: TC001-Manual
+title: Account Reassignment - Manual Verification
+feature: AE/AM Account and Contact Management
+summary: Verify an AE can successfully request an account reassignment and see the update after approval by the CRM Ops Team through manual testing process.
+
+preconditions:
+  - The AE/AM user has an active Salesforce account.
+  - The AE/AM has the necessary permissions to request account reassignment.
+  - The "Request Reassignment" button is configured and visible on the Account page layout.
+  - The "Submit to CRM Ops Team" option is available in the approval workflow.
+  - Test environment is properly configured with test data.
+  - Two test user accounts are available (original AE and new AE).
+
+steps:
+  - Login to Salesforce as the assigned AE/AM using test credentials.
+  - Navigate to the target Account record from the Accounts tab.
+  - Verify the "Request Reassignment" button is visible and clickable.
+  - Click the "Request Reassignment" button.
+  - Verify that an input field appears for entering the reassignment reason.
+  - In the input field that appears, enter a valid reason for the reassignment (e.g., "Territory restructuring").
+  - Click "Submit" button.
+  - Verify that a success confirmation message appears.
+  - (Manual Step) Coordinate with CRM Ops Team to approve the reassignment request.
+  - Wait for approval notification or confirmation from CRM Ops Team.
+  - As the original AE, refresh the Account page after approval is granted.
+  - Verify that the Account Owner field shows the updated owner information.
+  - Logout from the original AE account.
+  - Login as the new AE using appropriate test credentials.
+  - Navigate to the same Account record.
+  - Verify that the new AE can access the account and see ownership details.
+  - Go to the "Account Field History" section on the Account page.
+  - Verify the field history shows the ownership change details.
+  
+expected_results:
+  - A success confirmation message appears immediately after submission with text "Request submitted successfully".
+  - After approval, the "Account Owner" field on the Account page is updated to display the new AE's name and details.
+  - The new AE receives an email notification about the ownership change within 5 minutes.
+  - The Account Field History correctly logs the change, showing the timestamp, previous owner name, and new owner name.
+  - The original AE receives a notification (in-app or email) confirming the successful reassignment within 10 minutes.
+  - The reassignment request appears in the CRM Ops Team's approval queue with proper details.
+  - No system errors or unexpected behaviors occur during the entire process.
+
+test_data:
+  - Original AE Username: test.ae1@company.com
+  - New AE Username: test.ae2@company.com
+  - Test Account Name: "Test Account - Reassignment Scenario"
+  - Reassignment Reason: "Territory restructuring for Q4 coverage optimization"
+
+notes:
+  - This test requires coordination with CRM Ops Team for approval simulation.
+  - Ensure proper cleanup of test data after test execution.
+  - Document any deviations from expected behavior with screenshots.
+  - Test should be executed in a dedicated test environment only.

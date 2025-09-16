@@ -1,0 +1,481 @@
+# Page snapshot
+
+```yaml
+- generic [active]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - link "Skip to Navigation" [ref=e4] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - link "Skip to Main Content" [ref=e5] [cursor=pointer]:
+        - /url: javascript:void(0);
+      - generic [ref=e8]:
+        - generic [ref=e9]: "Sandbox: UAT |"
+        - link "Log out" [ref=e10] [cursor=pointer]:
+          - /url: /secur/logout.jsp
+      - generic [ref=e11]:
+        - button "Search" [ref=e17]:
+          - img [ref=e19]
+          - text: Search...
+        - navigation "Global Header" [ref=e22]:
+          - list [ref=e24]:
+            - listitem [ref=e25]:
+              - group [ref=e26]:
+                - button "This item doesn't support favorites" [ref=e28] [cursor=pointer]:
+                  - generic [ref=e29] [cursor=pointer]:
+                    - img [ref=e33] [cursor=pointer]
+                    - tooltip "This item doesn't support favorites"
+                - button "Favorites list" [ref=e37] [cursor=pointer]:
+                  - generic [ref=e38] [cursor=pointer]:
+                    - img [ref=e42] [cursor=pointer]
+                    - tooltip "Favorites list"
+            - listitem [ref=e45]:
+              - button "Global Actions" [ref=e51] [cursor=pointer]:
+                - generic [ref=e52] [cursor=pointer]:
+                  - img [ref=e56] [cursor=pointer]
+                  - tooltip "Global Actions"
+            - listitem [ref=e59]:
+              - button "Guidance Center" [ref=e61] [cursor=pointer]:
+                - generic [ref=e62] [cursor=pointer]:
+                  - img [ref=e66] [cursor=pointer]
+                  - tooltip "Guidance Center"
+            - listitem [ref=e69]:
+              - button "Salesforce Help" [ref=e72] [cursor=pointer]:
+                - generic [ref=e73] [cursor=pointer]:
+                  - img [ref=e77] [cursor=pointer]
+                  - tooltip "Salesforce Help"
+            - listitem [ref=e80]:
+              - button "Setup" [ref=e86] [cursor=pointer]:
+                - generic [ref=e87] [cursor=pointer]:
+                  - img [ref=e91] [cursor=pointer]
+                  - tooltip "Setup"
+            - listitem [ref=e94]:
+              - button "Notifications" [ref=e97] [cursor=pointer]:
+                - generic [ref=e98] [cursor=pointer]:
+                  - img [ref=e103] [cursor=pointer]
+                  - tooltip "Notifications"
+            - listitem [ref=e107]:
+              - button "View profile" [ref=e110] [cursor=pointer]:
+                - generic [ref=e111] [cursor=pointer]:
+                  - tooltip "View profile"
+    - generic [ref=e115]:
+      - generic [ref=e118]:
+        - generic [ref=e120]:
+          - navigation "App" [ref=e121]:
+            - button "App Launcher" [ref=e123] [cursor=pointer]:
+              - generic [ref=e134] [cursor=pointer]: App Launcher
+          - heading "Freshworks CRM" [level=1] [ref=e135]
+        - navigation "Global" [ref=e139]:
+          - list [ref=e140]:
+            - listitem [ref=e141] [cursor=pointer]:
+              - link "Home" [ref=e142] [cursor=pointer]:
+                - /url: /lightning/page/home
+                - generic [ref=e143] [cursor=pointer]: Home
+            - listitem [ref=e144]:
+              - link "Leads" [ref=e145] [cursor=pointer]:
+                - /url: /lightning/o/Lead/home
+                - generic [ref=e146] [cursor=pointer]: Leads
+              - button "Leads List" [ref=e150] [cursor=pointer]:
+                - img [ref=e154] [cursor=pointer]
+                - generic [ref=e157] [cursor=pointer]: Leads List
+            - listitem [ref=e158]:
+              - link "Accounts" [ref=e159] [cursor=pointer]:
+                - /url: /lightning/o/Account/home
+                - generic [ref=e160] [cursor=pointer]: Accounts
+              - button "Accounts List" [ref=e164] [cursor=pointer]:
+                - img [ref=e168] [cursor=pointer]
+                - generic [ref=e171] [cursor=pointer]: Accounts List
+            - listitem [ref=e172]:
+              - link "Contacts" [ref=e173] [cursor=pointer]:
+                - /url: /lightning/o/Contact/home
+                - generic [ref=e174] [cursor=pointer]: Contacts
+              - button "Contacts List" [ref=e178] [cursor=pointer]:
+                - img [ref=e182] [cursor=pointer]
+                - generic [ref=e185] [cursor=pointer]: Contacts List
+            - listitem [ref=e186]:
+              - link "Opportunities" [ref=e187] [cursor=pointer]:
+                - /url: /lightning/o/Opportunity/home
+                - generic [ref=e188] [cursor=pointer]: Opportunities
+              - button "Opportunities List" [ref=e192] [cursor=pointer]:
+                - img [ref=e196] [cursor=pointer]
+                - generic [ref=e199] [cursor=pointer]: Opportunities List
+            - listitem [ref=e200]:
+              - link "Forecasts" [ref=e201] [cursor=pointer]:
+                - /url: /lightning/page/forecasting
+                - generic [ref=e202] [cursor=pointer]: Forecasts
+            - listitem [ref=e203]:
+              - link "Campaigns" [ref=e204] [cursor=pointer]:
+                - /url: /lightning/o/Campaign/home
+                - generic [ref=e205] [cursor=pointer]: Campaigns
+              - button "Campaigns List" [ref=e209] [cursor=pointer]:
+                - img [ref=e213] [cursor=pointer]
+                - generic [ref=e216] [cursor=pointer]: Campaigns List
+            - listitem [ref=e217]:
+              - link "Deal Registration" [ref=e218] [cursor=pointer]:
+                - /url: /lightning/o/Deal_Registration__c/home
+                - generic [ref=e219] [cursor=pointer]: Deal Registration
+              - button "Deal Registration List" [ref=e223] [cursor=pointer]:
+                - img [ref=e227] [cursor=pointer]
+                - generic [ref=e230] [cursor=pointer]: Deal Registration List
+            - listitem [ref=e231]:
+              - link "Reports" [ref=e232] [cursor=pointer]:
+                - /url: /lightning/o/Report/home
+                - generic [ref=e233] [cursor=pointer]: Reports
+              - button "Reports List" [ref=e237] [cursor=pointer]:
+                - img [ref=e241] [cursor=pointer]
+                - generic [ref=e244] [cursor=pointer]: Reports List
+            - listitem [ref=e245]:
+              - button "Show more navigation items" [ref=e247] [cursor=pointer]:
+                - generic [ref=e248] [cursor=pointer]: More
+                - img [ref=e252] [cursor=pointer]
+                - generic [ref=e255] [cursor=pointer]: Show more navigation items
+            - listitem [ref=e256]:
+              - button "Edit nav items" [ref=e258] [cursor=pointer]:
+                - img [ref=e260] [cursor=pointer]
+                - generic [ref=e263] [cursor=pointer]: Edit nav items
+      - main [ref=e265]:
+        - generic [ref=e273]:
+          - article [ref=e277]:
+            - generic [ref=e278]:
+              - heading "Today’s Tasks" [level=2] [ref=e281]
+              - button "Select a view of your tasks" [ref=e285] [cursor=pointer]:
+                - img [ref=e287] [cursor=pointer]
+                - generic [ref=e290] [cursor=pointer]: Select a view of your tasks
+            - generic [ref=e294]:
+              - img [ref=e295]
+              - generic [ref=e296]: Nothing due today. Be a go-getter, and check back soon.
+            - button "View All Tasks" [ref=e298] [cursor=pointer]:
+              - generic [ref=e299] [cursor=pointer]: View All
+          - generic [ref=e301]:
+            - generic [ref=e302]:
+              - article [ref=e304]:
+                - article [ref=e306]:
+                  - generic [ref=e307]:
+                    - heading "My Leads" [level=2] [ref=e310]:
+                      - link "My Leads" [ref=e311] [cursor=pointer]:
+                        - /url: javascript:void(0);
+                    - link "Show more My Leads records" [ref=e314] [cursor=pointer]:
+                      - /url: javascript:void(0);
+                      - generic "Show more My Leads records" [ref=e315] [cursor=pointer]: More
+                  - generic [ref=e318]:
+                    - link "List Views My Leads 2+ items, sorted by Name" [ref=e324] [cursor=pointer]:
+                      - /url: javascript:void(0);
+                      - generic [ref=e325] [cursor=pointer]: List Views
+                      - heading "My Leads 2+ items, sorted by Name" [level=2] [ref=e326] [cursor=pointer]:
+                        - generic [ref=e327] [cursor=pointer]: My Leads
+                        - generic [ref=e328] [cursor=pointer]: 2+ items, sorted by Name
+                      - img [ref=e333] [cursor=pointer]
+                    - list [ref=e337]:
+                      - listitem [ref=e338]:
+                        - 'link "\"''Anil Girdhar''\"\"\"\" Email: anil.girdhar@kirtanepandit.com.invalid Phone: Company: KIRTANE & PANDIT LLP - CHARTERED ACCOUNTANTS Lead Status: New Lead Source: Email Status: SAC" [ref=e340] [cursor=pointer]':
+                          - /url: javascript:void(0);
+                          - heading "\"'Anil Girdhar'\"\"\"\"" [level=3] [ref=e341] [cursor=pointer]:
+                            - generic [ref=e342] [cursor=pointer]: "\"'Anil Girdhar'\"\"\"\""
+                          - list [ref=e343] [cursor=pointer]:
+                            - listitem [ref=e344] [cursor=pointer]:
+                              - generic [ref=e345] [cursor=pointer]:
+                                - link "Email:" [ref=e346] [cursor=pointer]
+                                - link "anil.girdhar@kirtanepandit.com.invalid" [ref=e348] [cursor=pointer]:
+                                  - /url: mailto:anil.girdhar@kirtanepandit.com.invalid
+                            - listitem [ref=e349] [cursor=pointer]:
+                              - link "Phone:" [ref=e351] [cursor=pointer]
+                            - listitem [ref=e352] [cursor=pointer]:
+                              - generic [ref=e353] [cursor=pointer]:
+                                - link "Company:" [ref=e354] [cursor=pointer]
+                                - generic [ref=e356] [cursor=pointer]: KIRTANE & PANDIT LLP - CHARTERED ACCOUNTANTS
+                            - listitem [ref=e357] [cursor=pointer]:
+                              - generic [ref=e358] [cursor=pointer]:
+                                - link "Lead Status:" [ref=e359] [cursor=pointer]
+                                - generic [ref=e361] [cursor=pointer]: New
+                            - listitem [ref=e362] [cursor=pointer]:
+                              - generic [ref=e363] [cursor=pointer]:
+                                - link "Lead Source:" [ref=e364] [cursor=pointer]
+                                - generic [ref=e366] [cursor=pointer]: Email
+                            - listitem [ref=e367] [cursor=pointer]:
+                              - generic [ref=e368] [cursor=pointer]:
+                                - link "Status:" [ref=e369] [cursor=pointer]
+                                - generic [ref=e371] [cursor=pointer]: SAC
+                      - listitem [ref=e372]:
+                        - 'link "#fanishavw# vw Email: 21748-test@calvijncollege.nl Phone: +31615300000 Company: dikke Lead Status: New Lead Source: Trial Signup Status:" [ref=e374] [cursor=pointer]':
+                          - /url: javascript:void(0);
+                          - heading "#fanishavw# vw" [level=3] [ref=e375] [cursor=pointer]:
+                            - generic [ref=e376] [cursor=pointer]: "#fanishavw# vw"
+                          - list [ref=e377] [cursor=pointer]:
+                            - listitem [ref=e378] [cursor=pointer]:
+                              - generic [ref=e379] [cursor=pointer]:
+                                - link "Email:" [ref=e380] [cursor=pointer]
+                                - link "21748-test@calvijncollege.nl" [ref=e382] [cursor=pointer]:
+                                  - /url: mailto:21748-test@calvijncollege.nl
+                            - listitem [ref=e383] [cursor=pointer]:
+                              - generic [ref=e384] [cursor=pointer]:
+                                - link "Phone:" [ref=e385] [cursor=pointer]
+                                - generic [ref=e387] [cursor=pointer]: "+31615300000"
+                            - listitem [ref=e388] [cursor=pointer]:
+                              - generic [ref=e389] [cursor=pointer]:
+                                - link "Company:" [ref=e390] [cursor=pointer]
+                                - generic [ref=e392] [cursor=pointer]: dikke
+                            - listitem [ref=e393] [cursor=pointer]:
+                              - generic [ref=e394] [cursor=pointer]:
+                                - link "Lead Status:" [ref=e395] [cursor=pointer]
+                                - generic [ref=e397] [cursor=pointer]: New
+                            - listitem [ref=e398] [cursor=pointer]:
+                              - generic [ref=e399] [cursor=pointer]:
+                                - link "Lead Source:" [ref=e400] [cursor=pointer]
+                                - generic [ref=e402] [cursor=pointer]: Trial Signup
+                            - listitem [ref=e403] [cursor=pointer]:
+                              - link "Status:" [ref=e405] [cursor=pointer]
+              - article [ref=e408]:
+                - heading "Recently-Viewed Leads (2)" [level=2] [ref=e412]
+                - list [ref=e415]:
+                  - listitem [ref=e416]:
+                    - generic [ref=e417]:
+                      - img "Demo_01" [ref=e421]
+                      - link "Demo_01 Company JG Title Phone Mobile Email" [ref=e422] [cursor=pointer]:
+                        - /url: javascript:void(0);
+                        - heading "Demo_01" [level=3] [ref=e423] [cursor=pointer]:
+                          - generic [ref=e424] [cursor=pointer]: Demo_01
+                        - list [ref=e425] [cursor=pointer]:
+                          - listitem [ref=e426] [cursor=pointer]:
+                            - generic [ref=e427] [cursor=pointer]:
+                              - link "Company" [ref=e428] [cursor=pointer]
+                              - generic [ref=e430] [cursor=pointer]: JG
+                          - listitem [ref=e431] [cursor=pointer]:
+                            - link "Title" [ref=e433] [cursor=pointer]
+                          - listitem [ref=e434] [cursor=pointer]:
+                            - link "Phone" [ref=e436] [cursor=pointer]
+                          - listitem [ref=e437] [cursor=pointer]:
+                            - link "Mobile" [ref=e439] [cursor=pointer]
+                          - listitem [ref=e440] [cursor=pointer]:
+                            - link "Email" [ref=e442] [cursor=pointer]
+                  - listitem [ref=e443]:
+                    - generic [ref=e444]:
+                      - img "Demo_01" [ref=e448]
+                      - link "Demo_01 Company JG Title Phone Mobile Email" [ref=e449] [cursor=pointer]:
+                        - /url: javascript:void(0);
+                        - heading "Demo_01" [level=3] [ref=e450] [cursor=pointer]:
+                          - generic [ref=e451] [cursor=pointer]: Demo_01
+                        - list [ref=e452] [cursor=pointer]:
+                          - listitem [ref=e453] [cursor=pointer]:
+                            - generic [ref=e454] [cursor=pointer]:
+                              - link "Company" [ref=e455] [cursor=pointer]
+                              - generic [ref=e457] [cursor=pointer]: JG
+                          - listitem [ref=e458] [cursor=pointer]:
+                            - link "Title" [ref=e460] [cursor=pointer]
+                          - listitem [ref=e461] [cursor=pointer]:
+                            - link "Phone" [ref=e463] [cursor=pointer]
+                          - listitem [ref=e464] [cursor=pointer]:
+                            - link "Mobile" [ref=e466] [cursor=pointer]
+                          - listitem [ref=e467] [cursor=pointer]:
+                            - link "Email" [ref=e469] [cursor=pointer]
+              - list [ref=e472]:
+                - listitem "Sales Operations" [ref=e473]:
+                  - generic [ref=e474]:
+                    - heading "Sales Operations" [level=2] [ref=e476]:
+                      - button "Sales Operations" [expanded] [ref=e477] [cursor=pointer]:
+                        - img [ref=e479] [cursor=pointer]
+                    - article [ref=e487]:
+                      - heading "ㅤ" [level=2] [ref=e491]:
+                        - generic [ref=e494]: ㅤ
+                      - generic [ref=e499]:
+                        - link "Products" [ref=e503] [cursor=pointer]:
+                          - generic [ref=e505] [cursor=pointer]:
+                            - img [ref=e509] [cursor=pointer]
+                            - link "Products" [ref=e511] [cursor=pointer]:
+                              - /url: "#"
+                        - link "Price Books" [ref=e515] [cursor=pointer]:
+                          - generic [ref=e517] [cursor=pointer]:
+                            - img [ref=e521] [cursor=pointer]
+                            - link "Price Books" [ref=e523] [cursor=pointer]:
+                              - /url: "#"
+                        - link "Quotes" [ref=e527] [cursor=pointer]:
+                          - generic [ref=e529] [cursor=pointer]:
+                            - img [ref=e533] [cursor=pointer]
+                            - link "Quotes" [ref=e535] [cursor=pointer]:
+                              - /url: "#"
+                        - link "Contracts" [ref=e539] [cursor=pointer]:
+                          - generic [ref=e541] [cursor=pointer]:
+                            - img [ref=e545] [cursor=pointer]
+                            - link "Contracts" [ref=e547] [cursor=pointer]:
+                              - /url: "#"
+                        - link "Orders" [ref=e551] [cursor=pointer]:
+                          - generic [ref=e553] [cursor=pointer]:
+                            - img [ref=e557] [cursor=pointer]
+                            - link "Orders" [ref=e559] [cursor=pointer]:
+                              - /url: "#"
+                        - link "Forecasts" [ref=e563] [cursor=pointer]:
+                          - generic [ref=e565] [cursor=pointer]:
+                            - img [ref=e569] [cursor=pointer]
+                            - link "Forecasts" [ref=e571] [cursor=pointer]:
+                              - /url: "#"
+                - listitem "Email" [ref=e572]:
+                  - heading "Email" [level=2] [ref=e575]:
+                    - button "Email" [ref=e576] [cursor=pointer]:
+                      - img [ref=e578] [cursor=pointer]
+                - listitem "Data" [ref=e582]:
+                  - heading "Data" [level=2] [ref=e585]:
+                    - button "Data" [ref=e586] [cursor=pointer]:
+                      - img [ref=e588] [cursor=pointer]
+            - generic [ref=e592]:
+              - article [ref=e594]:
+                - article [ref=e596]:
+                  - generic [ref=e597]:
+                    - heading "My Opportunities" [level=2] [ref=e600]:
+                      - link "My Opportunities" [ref=e601] [cursor=pointer]:
+                        - /url: javascript:void(0);
+                    - link "Show more My Opportunities records" [ref=e604] [cursor=pointer]:
+                      - /url: javascript:void(0);
+                      - generic "Show more My Opportunities records" [ref=e605] [cursor=pointer]: More
+                  - generic [ref=e608]:
+                    - link "List Views My Opportunities 2+ items, sorted by Opportunity Name" [ref=e614] [cursor=pointer]:
+                      - /url: javascript:void(0);
+                      - generic [ref=e615] [cursor=pointer]: List Views
+                      - heading "My Opportunities 2+ items, sorted by Opportunity Name" [level=2] [ref=e616] [cursor=pointer]:
+                        - generic [ref=e617] [cursor=pointer]: My Opportunities
+                        - generic [ref=e618] [cursor=pointer]: 2+ items, sorted by Opportunity Name
+                      - img [ref=e623] [cursor=pointer]
+                    - list [ref=e627]:
+                      - listitem [ref=e628]:
+                        - 'link "- New Busines ss Account Name: Siesa Sistemas Close Date: 12/10/2020 Amount: USD 0.00" [ref=e630] [cursor=pointer]':
+                          - /url: javascript:void(0);
+                          - heading "- New Busines ss" [level=3] [ref=e631] [cursor=pointer]:
+                            - generic [ref=e632] [cursor=pointer]: "- New Busines ss"
+                          - list [ref=e633] [cursor=pointer]:
+                            - listitem [ref=e634] [cursor=pointer]:
+                              - generic [ref=e635] [cursor=pointer]:
+                                - link "Account Name:" [ref=e636] [cursor=pointer]
+                                - generic [ref=e638] [cursor=pointer]: Siesa Sistemas
+                            - listitem [ref=e639] [cursor=pointer]:
+                              - generic [ref=e640] [cursor=pointer]:
+                                - link "Close Date:" [ref=e641] [cursor=pointer]
+                                - generic [ref=e644] [cursor=pointer]: 12/10/2020
+                            - listitem [ref=e645] [cursor=pointer]:
+                              - generic [ref=e646] [cursor=pointer]:
+                                - link "Amount:" [ref=e647] [cursor=pointer]
+                                - generic [ref=e649] [cursor=pointer]: USD 0.00
+                      - listitem [ref=e650]:
+                        - 'link "01 Telecom / Freshdesk / 1 / enterprise_21_annual / New Business Account Name: 01 Telecom Close Date: 8/26/2025 Amount: USD 948.00" [ref=e652] [cursor=pointer]':
+                          - /url: javascript:void(0);
+                          - heading "01 Telecom / Freshdesk / 1 / enterprise_21_annual / New Business" [level=3] [ref=e653] [cursor=pointer]:
+                            - generic [ref=e654] [cursor=pointer]: 01 Telecom / Freshdesk / 1 / enterprise_21_annual / New Business
+                          - list [ref=e655] [cursor=pointer]:
+                            - listitem [ref=e656] [cursor=pointer]:
+                              - generic [ref=e657] [cursor=pointer]:
+                                - link "Account Name:" [ref=e658] [cursor=pointer]
+                                - generic [ref=e660] [cursor=pointer]: 01 Telecom
+                            - listitem [ref=e661] [cursor=pointer]:
+                              - generic [ref=e662] [cursor=pointer]:
+                                - link "Close Date:" [ref=e663] [cursor=pointer]
+                                - generic [ref=e666] [cursor=pointer]: 8/26/2025
+                            - listitem [ref=e667] [cursor=pointer]:
+                              - generic [ref=e668] [cursor=pointer]:
+                                - link "Amount:" [ref=e669] [cursor=pointer]
+                                - generic [ref=e671] [cursor=pointer]: USD 948.00
+              - article [ref=e674]:
+                - heading "Recently-Viewed Opportunities (2)" [level=2] [ref=e678]
+                - list [ref=e681]:
+                  - listitem [ref=e682]:
+                    - generic [ref=e683]:
+                      - img "Test_opp_Jade" [ref=e687]
+                      - link "Test_opp_Jade Account Name Account_16thMay Close Date 6/3/2025 Opportunity Owner Tracy Berry Amount USD 100,005.00" [ref=e688] [cursor=pointer]:
+                        - /url: javascript:void(0);
+                        - heading "Test_opp_Jade" [level=3] [ref=e689] [cursor=pointer]:
+                          - generic [ref=e690] [cursor=pointer]: Test_opp_Jade
+                        - list [ref=e691] [cursor=pointer]:
+                          - listitem [ref=e692] [cursor=pointer]:
+                            - generic [ref=e693] [cursor=pointer]:
+                              - link "Account Name" [ref=e694] [cursor=pointer]
+                              - generic [ref=e696] [cursor=pointer]: Account_16thMay
+                          - listitem [ref=e697] [cursor=pointer]:
+                            - generic [ref=e698] [cursor=pointer]:
+                              - link "Close Date" [ref=e699] [cursor=pointer]
+                              - generic [ref=e701] [cursor=pointer]: 6/3/2025
+                          - listitem [ref=e702] [cursor=pointer]:
+                            - generic [ref=e703] [cursor=pointer]:
+                              - link "Opportunity Owner" [ref=e704] [cursor=pointer]
+                              - generic [ref=e706] [cursor=pointer]: Tracy Berry
+                          - listitem [ref=e707] [cursor=pointer]:
+                            - generic [ref=e708] [cursor=pointer]:
+                              - link "Amount" [ref=e709] [cursor=pointer]
+                              - generic [ref=e711] [cursor=pointer]: USD 100,005.00
+                  - listitem [ref=e712]:
+                    - generic [ref=e713]:
+                      - img "Merigold_R_T" [ref=e717]
+                      - link "Merigold_R_T Account Name RG-Industry Close Date 8/28/2025 Opportunity Owner Tracy Berry Amount USD 0.00" [ref=e718] [cursor=pointer]:
+                        - /url: javascript:void(0);
+                        - heading "Merigold_R_T" [level=3] [ref=e719] [cursor=pointer]:
+                          - generic [ref=e720] [cursor=pointer]: Merigold_R_T
+                        - list [ref=e721] [cursor=pointer]:
+                          - listitem [ref=e722] [cursor=pointer]:
+                            - generic [ref=e723] [cursor=pointer]:
+                              - link "Account Name" [ref=e724] [cursor=pointer]
+                              - generic [ref=e726] [cursor=pointer]: RG-Industry
+                          - listitem [ref=e727] [cursor=pointer]:
+                            - generic [ref=e728] [cursor=pointer]:
+                              - link "Close Date" [ref=e729] [cursor=pointer]
+                              - generic [ref=e731] [cursor=pointer]: 8/28/2025
+                          - listitem [ref=e732] [cursor=pointer]:
+                            - generic [ref=e733] [cursor=pointer]:
+                              - link "Opportunity Owner" [ref=e734] [cursor=pointer]
+                              - generic [ref=e736] [cursor=pointer]: Tracy Berry
+                          - listitem [ref=e737] [cursor=pointer]:
+                            - generic [ref=e738] [cursor=pointer]:
+                              - link "Amount" [ref=e739] [cursor=pointer]
+                              - generic [ref=e741] [cursor=pointer]: USD 0.00
+            - generic [ref=e742]:
+              - article [ref=e744]:
+                - heading "Team Pipeline" [level=2] [ref=e748]
+                - generic [ref=e751]:
+                  - generic [ref=e754]:
+                    - text: Loading report chart...
+                    - generic [ref=e755]:
+                      - generic [ref=e756]:
+                        - generic:
+                          - button "Enable table equivalent for screen reader users" [ref=e760] [cursor=pointer]
+                          - list [ref=e761]:
+                            - button "Sort by Created Date"
+                        - list [ref=e767]:
+                          - button "New Business"
+                      - generic: "Chart: Untitled"
+                  - generic [ref=e770]:
+                    - link "View Report" [ref=e771] [cursor=pointer]:
+                      - /url: javascript:void(0);
+                    - generic [ref=e772]:
+                      - generic [ref=e773]: As of Yesterday at 8:08 AM
+                      - button "Refresh" [ref=e774] [cursor=pointer]:
+                        - generic [ref=e775] [cursor=pointer]: Refresh
+                        - img [ref=e779] [cursor=pointer]
+              - article [ref=e783]:
+                - heading "Leads by Source" [level=2] [ref=e787]
+                - generic [ref=e790]:
+                  - generic [ref=e793]:
+                    - text: Loading report chart...
+                    - generic [ref=e794]:
+                      - generic [ref=e795]:
+                        - generic:
+                          - button "Enable table equivalent for screen reader users" [ref=e801] [cursor=pointer]
+                          - list [ref=e802]:
+                            - button "Sort by Record Count"
+                        - list [ref=e806]:
+                          - button "5/1/2025"
+                      - generic: "Chart: Untitled"
+                  - generic [ref=e809]:
+                    - link "View Report" [ref=e810] [cursor=pointer]:
+                      - /url: javascript:void(0);
+                    - generic [ref=e811]:
+                      - generic [ref=e812]: As of Yesterday at 8:08 AM
+                      - button "Refresh" [ref=e813] [cursor=pointer]:
+                        - generic [ref=e814] [cursor=pointer]: Refresh
+                        - img [ref=e818] [cursor=pointer]
+    - generic:
+      - contentinfo "Utility Bar":
+        - list [ref=e823]:
+          - listitem [ref=e824]:
+            - button "Notes" [ref=e827] [cursor=pointer]:
+              - img [ref=e831] [cursor=pointer]
+              - generic [ref=e834] [cursor=pointer]: Notes
+          - listitem [ref=e835]:
+            - button "To Do List" [ref=e838] [cursor=pointer]:
+              - img [ref=e842] [cursor=pointer]
+              - generic [ref=e845] [cursor=pointer]: To Do List
+  - generic:
+    - status
+```

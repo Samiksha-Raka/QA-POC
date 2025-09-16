@@ -1,0 +1,555 @@
+# ===============================================================================
+# TC02 MANUAL TEST CASE - ACCOUNT REASSIGNMENT DENIAL WORKFLOW
+# ===============================================================================
+# Test Case ID: TC02
+# Test Case Name: Account Reassignment Request - Denial Flow
+# Test Type: Manual Functional Testing
+# Environment: Salesforce Lightning UAT Sandbox
+# Browser: Chrome
+# 
+# Description: This test case validates the complete denial workflow for account 
+# reassignment requests in Salesforce. It covers the end-to-end process from 
+# initial request creation to final verification of denial status.
+#
+# Prerequisites:
+# - Chrome browser installed and configured
+# - Access to Salesforce UAT sandbox environment
+# - Valid test user credentials for both requester and approver roles
+# - Test account data available in the system
+#
+# Expected Test Duration: 15-20 minutes
+# Test Complexity: Medium
+# ===============================================================================
+
+TestCase:
+  ID: "TC02"
+  Name: "Account Reassignment Request - Denial Flow"
+  Description: "Comprehensive manual test to validate account reassignment denial workflow"
+  Priority: "High"
+  Category: "Functional Testing"
+  Type: "Manual"
+  Environment: "UAT Sandbox"
+  
+  TestData:
+    Users:
+      Requester:
+        Name: "Tracy Berry"
+        Role: "Account Owner"
+        LoginURL: "chrome://newtab/"
+      Approver:
+        Name: "Second User"
+        Role: "Manager/Approver"
+        LoginURL: "https://freshworks--uat.sandbox.lightning.force.com/lightning/page/home"
+    
+    SystemConfig:
+      BrowserType: "Chrome"
+      ScreenArea: "-11, -11, 1942, 1042"
+      SalesforceEnvironment: "freshworks--uat.sandbox.lightning.force.com"
+      ExpectedContentHashes:
+        Phase1: "vhRciGTcsEaKtT0qdtToFA"
+        Phase2: "8-Lww1uX3USChnq5QjdlOw"
+        Phase3: "5DtruwiMvEaTNUmIxX8vLw"
+        Phase4: "5DtruwiMvEaTNUmIxX8vLw"
+        Phase5: "dufU60uJ3E6mPzYw6Bec9A"
+
+  # ===============================================================================
+  # TEST EXECUTION PHASES
+  # ===============================================================================
+
+  TestSteps:
+
+    # ===========================================================================
+    # PHASE 1: TRACY BERRY LOGIN - FIRST USER AUTHENTICATION
+    # From: Tracy_Berry.xaml
+    # ScopeGuid: 2692e933-aae5-4fb5-9fab-ad55d93b255b
+    # Application Target: Chrome jBuzz
+    # ===========================================================================
+    Phase1_TracyBerryLogin:
+      PhaseDescription: "First User Authentication - Account Owner Login"
+      ScopeIdentifier: "2692e933-aae5-4fb5-9fab-ad55d93b255b"
+      ApplicationTarget: "Chrome jBuzz - Tracy Berry Login"
+      BrowserConfig:
+        Type: "Chrome"
+        Area: "-11, -11, 1942, 1042"
+        InitialURL: "chrome://newtab/"
+        ExpectedTitle: "jBuzz"
+        ContentHash: "vhRciGTcsEaKtT0qdtToFA"
+        
+      Steps:
+        Step1_OpenBrowser:
+          StepNumber: 1.1
+          Action: "Open Chrome Browser"
+          Description: "Launch Google Chrome browser application"
+          ExpectedResult: "Chrome browser opens successfully"
+          DetailedInstructions:
+            - "Click on Chrome browser icon from desktop or taskbar"
+            - "Wait for browser to fully load"
+            - "Verify browser window opens with correct dimensions"
+            - "Confirm browser title shows 'jBuzz'"
+          
+        Step2_NavigateToLoginPage:
+          StepNumber: 1.2
+          Action: "Navigate to Login Page"
+          Description: "Access the Salesforce login page for Tracy Berry"
+          ExpectedResult: "Login page loads successfully"
+          DetailedInstructions:
+            - "Verify current URL is 'chrome://newtab/'"
+            - "Navigate to Salesforce UAT environment"
+            - "Enter the Salesforce login URL in address bar"
+            - "Press Enter to navigate"
+            - "Wait for page to load completely"
+          
+        Step3_AuthenticateUser:
+          StepNumber: 1.3
+          Action: "Authenticate as Tracy Berry"
+          Description: "Complete login process for the requesting user"
+          ExpectedResult: "User successfully logged in as Tracy Berry"
+          DetailedInstructions:
+            - "Enter Tracy Berry's username in the username field"
+            - "Enter Tracy Berry's password in the password field"
+            - "Click 'Log In' button"
+            - "Handle any additional authentication steps (MFA, security questions)"
+            - "Wait for successful login and redirect to home page"
+            - "Verify user is logged in by checking user profile/name display"
+          
+        Step4_VerifyEnvironment:
+          StepNumber: 1.4
+          Action: "Verify Environment State"
+          Description: "Confirm correct environment and user context"
+          ExpectedResult: "Environment verified and ready for next phase"
+          ValidationChecks:
+            - "Browser title contains 'jBuzz'"
+            - "User profile shows Tracy Berry"
+            - "Salesforce environment is UAT sandbox"
+            - "No error messages or warnings displayed"
+            - "Page content hash matches expected value: vhRciGTcsEaKtT0qdtToFA"
+
+    # ===========================================================================
+    # PHASE 2: SEND REQUEST - ACCOUNT NAVIGATION AND REQUEST SUBMISSION
+    # From: SendRequest.xaml
+    # ScopeGuid: fd5157d6-65d6-412c-861e-de7a90454f15
+    # Application Target: Chrome Salesforce Home
+    # ===========================================================================
+    Phase2_SendRequest:
+      PhaseDescription: "Account Navigation and Reassignment Request Submission"
+      ScopeIdentifier: "fd5157d6-65d6-412c-861e-de7a90454f15"
+      ApplicationTarget: "Chrome jBuzz - Send Request"
+      BrowserConfig:
+        Type: "Chrome"
+        Area: "-11, -11, 1942, 1042"
+        ExpectedURL: "https://freshworks--uat.sandbox.lightning.force.com/lightning/page/home"
+        ExpectedTitle: "Home | Salesforce"
+        ContentHash: "8-Lww1uX3USChnq5QjdlOw"
+        
+      Steps:
+        Step1_NavigateToHome:
+          StepNumber: 2.1
+          Action: "Navigate to Salesforce Home"
+          Description: "Access the main Salesforce home page"
+          ExpectedResult: "Successfully navigated to Salesforce home page"
+          DetailedInstructions:
+            - "Verify current page is Salesforce home"
+            - "Check URL contains '/lightning/page/home'"
+            - "Confirm page title is 'Home | Salesforce'"
+            - "Wait for all page elements to load completely"
+            - "Verify navigation menu is visible and accessible"
+          
+        Step2_AccessAccountsSection:
+          StepNumber: 2.2
+          Action: "Access Accounts Section"
+          Description: "Navigate to the Accounts area of Salesforce"
+          ExpectedResult: "Accounts section is accessible and loaded"
+          DetailedInstructions:
+            - "Locate the main navigation panel (AppNavPanel)"
+            - "Look for 'Accounts' link in the navigation"
+            - "Verify 'Accounts' link is visible and clickable"
+            - "Note the exact location and appearance of the Accounts link"
+            - "Prepare to click on Accounts in next step"
+          
+        Step3_InitiateAccountProcess:
+          StepNumber: 2.3
+          Action: "Initiate Account-Related Process"
+          Description: "Begin the account reassignment request process"
+          ExpectedResult: "Account process initiated successfully"
+          DetailedInstructions:
+            - "Click on the 'Accounts' link in the navigation panel"
+            - "Wait for the Accounts page to load"
+            - "Verify successful navigation to accounts area"
+            - "Look for account listing or search functionality"
+            - "Identify the target account for reassignment"
+          
+        Step4_CreateReassignmentRequest:
+          StepNumber: 2.4
+          Action: "Create Reassignment Request"
+          Description: "Submit account reassignment request for approval"
+          ExpectedResult: "Reassignment request created and submitted"
+          DetailedInstructions:
+            - "Select the specific account to be reassigned"
+            - "Look for reassignment or ownership change options"
+            - "Fill in required fields for reassignment request"
+            - "Specify the new account owner details"
+            - "Add any required comments or justification"
+            - "Submit the reassignment request"
+            - "Verify request submission confirmation"
+          
+        Step5_VerifyRequestSubmission:
+          StepNumber: 2.5
+          Action: "Verify Request Submission"
+          Description: "Confirm request has been submitted for approval"
+          ExpectedResult: "Request successfully submitted and awaiting approval"
+          ValidationChecks:
+            - "Confirmation message displayed"
+            - "Request appears in pending approvals"
+            - "Email notification sent (if applicable)"
+            - "Request status shows 'Pending' or 'Submitted'"
+            - "Content hash matches: 8-Lww1uX3USChnq5QjdlOw"
+
+    # ===========================================================================
+    # PHASE 3: SECOND USER LOGIN - APPROVER AUTHENTICATION
+    # From: Login2.xaml
+    # ScopeGuid: 5f30a9ee-680f-43a5-9997-2c0ee8068453
+    # Application Target: Chrome Login Salesforce - Second User
+    # ===========================================================================
+    Phase3_SecondUserLogin:
+      PhaseDescription: "Approver Authentication - Second User Login"
+      ScopeIdentifier: "5f30a9ee-680f-43a5-9997-2c0ee8068453"
+      ApplicationTarget: "Chrome Login Salesforce - Second User"
+      BrowserConfig:
+        Type: "Chrome"
+        Area: "-11, -11, 1942, 1042"
+        ExpectedURL: "https://freshworks--uat.sandbox.lightning.force.com/lightning/page/home"
+        ExpectedTitle: "Home | Salesforce"
+        ContentHash: "5DtruwiMvEaTNUmIxX8vLw"
+        
+      Steps:
+        Step1_LogoutFirstUser:
+          StepNumber: 3.1
+          Action: "Logout Current User"
+          Description: "Sign out Tracy Berry to allow second user login"
+          ExpectedResult: "Tracy Berry successfully logged out"
+          DetailedInstructions:
+            - "Click on user profile menu in top-right corner"
+            - "Select 'Log Out' or 'Sign Out' option"
+            - "Wait for logout process to complete"
+            - "Verify return to login page"
+            - "Clear any browser cache if necessary"
+          
+        Step2_InitiateSecondUserLogin:
+          StepNumber: 3.2
+          Action: "Initiate Second User Login"
+          Description: "Begin login process for the approver user"
+          ExpectedResult: "Login page ready for second user credentials"
+          DetailedInstructions:
+            - "Verify you are on the Salesforce login page"
+            - "Clear any pre-filled username fields"
+            - "Ensure login form is ready for new credentials"
+            - "Check that URL is correct for UAT environment"
+            - "Prepare approver user credentials"
+          
+        Step3_AuthenticateApprover:
+          StepNumber: 3.3
+          Action: "Authenticate Approver User"
+          Description: "Complete login for the user who will review the request"
+          ExpectedResult: "Approver successfully logged into Salesforce"
+          DetailedInstructions:
+            - "Enter approver's username in the username field"
+            - "Enter approver's password in the password field"
+            - "Click 'Log In' button"
+            - "Complete any additional authentication (MFA, etc.)"
+            - "Wait for successful login and redirect"
+            - "Verify correct user profile is displayed"
+          
+        Step4_VerifyApproverAccess:
+          StepNumber: 3.4
+          Action: "Verify Approver Access"
+          Description: "Confirm approver has appropriate permissions and access"
+          ExpectedResult: "Approver logged in with correct permissions"
+          ValidationChecks:
+            - "User profile shows approver name"
+            - "Home page loads successfully"
+            - "Navigation menu displays appropriate options"
+            - "Approval-related functions are accessible"
+            - "Content hash matches: 5DtruwiMvEaTNUmIxX8vLw"
+
+    # ===========================================================================
+    # PHASE 4: REQUEST DENIED - DENIAL PROCESS EXECUTION
+    # From: RequestDenied.xaml
+    # ScopeGuid: d487da1d-226b-4cb3-aea2-8c6de7bd78c7
+    # Application Target: Chrome Home Salesforce - Request Denied
+    # ===========================================================================
+    Phase4_RequestDenied:
+      PhaseDescription: "Process Denial of Account Reassignment Request"
+      ScopeIdentifier: "d487da1d-226b-4cb3-aea2-8c6de7bd78c7"
+      ApplicationTarget: "Chrome Home Salesforce - Request Denied"
+      BrowserConfig:
+        Type: "Chrome"
+        Area: "-11, -11, 1942, 1042"
+        ExpectedURL: "https://freshworks--uat.sandbox.lightning.force.com/lightning/page/home"
+        ExpectedTitle: "Home | Salesforce"
+        ContentHash: "5DtruwiMvEaTNUmIxX8vLw"
+        
+      Steps:
+        Step1_AccessPendingApprovals:
+          StepNumber: 4.1
+          Action: "Access Pending Approvals"
+          Description: "Navigate to pending approval requests"
+          ExpectedResult: "Pending approvals section accessed successfully"
+          DetailedInstructions:
+            - "From Salesforce home page, locate approval-related sections"
+            - "Look for 'Approvals', 'Pending Items', or 'My Approvals'"
+            - "Click on the appropriate section/link"
+            - "Wait for pending approvals page to load"
+            - "Verify pending requests are displayed"
+          
+        Step2_LocateReassignmentRequest:
+          StepNumber: 4.2
+          Action: "Locate Reassignment Request"
+          Description: "Find the specific account reassignment request"
+          ExpectedResult: "Target reassignment request identified"
+          DetailedInstructions:
+            - "Scan through the list of pending approvals"
+            - "Look for the account reassignment request submitted by Tracy Berry"
+            - "Verify request details match submitted information"
+            - "Check request type is account reassignment/ownership change"
+            - "Note the request ID and timestamp for reference"
+          
+        Step3_ReviewRequestDetails:
+          StepNumber: 4.3
+          Action: "Review Request Details"
+          Description: "Examine all details of the reassignment request"
+          ExpectedResult: "Request details thoroughly reviewed"
+          DetailedInstructions:
+            - "Click on the reassignment request to open details"
+            - "Review current account owner (Tracy Berry)"
+            - "Check proposed new account owner details"
+            - "Read any justification or comments provided"
+            - "Verify all required information is present"
+            - "Assess the validity of the request"
+          
+        Step4_InitiateDenialProcess:
+          StepNumber: 4.4
+          Action: "Initiate Denial Process"
+          Description: "Begin the process to deny the reassignment request"
+          ExpectedResult: "Denial process initiated"
+          DetailedInstructions:
+            - "Look for approval action buttons (Approve/Deny/Reject)"
+            - "Click on 'Deny' or 'Reject' button"
+            - "If prompted, provide denial reason/comments"
+            - "Enter appropriate business justification for denial"
+            - "Review denial decision before final submission"
+          
+        Step5_SubmitDenialDecision:
+          StepNumber: 4.5
+          Action: "Submit Denial Decision"
+          Description: "Finalize and submit the denial of the request"
+          ExpectedResult: "Request successfully denied"
+          DetailedInstructions:
+            - "Complete all required fields for denial"
+            - "Click 'Submit', 'Deny', or 'Confirm' button"
+            - "Wait for processing confirmation"
+            - "Verify denial confirmation message appears"
+            - "Check that request status changes to 'Denied'"
+          
+        Step6_VerifyDenialCompletion:
+          StepNumber: 4.6
+          Action: "Verify Denial Completion"
+          Description: "Confirm denial has been processed successfully"
+          ExpectedResult: "Denial process completed and recorded"
+          ValidationChecks:
+            - "Request status shows 'Denied' or 'Rejected'"
+            - "Confirmation message displayed"
+            - "Request removed from pending approvals"
+            - "Denial notification sent (if applicable)"
+            - "Content hash matches: 5DtruwiMvEaTNUmIxX8vLw"
+
+    # ===========================================================================
+    # PHASE 5: VERIFY DENIED - FINAL VERIFICATION OF DENIAL STATUS
+    # From: VerifyDenied.xaml
+    # ScopeGuid: d5b2d6e1-12e3-4e9d-8b05-99516a97745a
+    # Application Target: Chrome Test Account Salesforce - Verify Denied
+    # Includes NClick action for Accounts button
+    # ===========================================================================
+    Phase5_VerifyDenied:
+      PhaseDescription: "Final Verification of Request Denial Status"
+      ScopeIdentifier: "d5b2d6e1-12e3-4e9d-8b05-99516a97745a"
+      ApplicationTarget: "Chrome Test Account Salesforce - Verify Denied"
+      BrowserConfig:
+        Type: "Chrome"
+        Area: "-11, -11, 1942, 1042"
+        ExpectedURL: "https://freshworks--uat.sandbox.lightning.force.com/lightning/page/home"
+        ExpectedTitle: "Home | Salesforce"
+        ContentHash: "dufU60uJ3E6mPzYw6Bec9A"
+        
+      Steps:
+        Step1_NavigateToAccounts:
+          StepNumber: 5.1
+          Action: "Navigate to Accounts Section"
+          Description: "Access Accounts to verify no changes occurred"
+          ExpectedResult: "Successfully navigated to Accounts section"
+          ElementTarget:
+            Selector: "<webctrl aaname='Accounts' parentid='AppNavPanel' tag='A' />"
+            ElementID: "c76a8c00-9f4c-4b17-8e0c-20a3f4a8f4e0"
+            ClickType: "Single"
+            MouseButton: "Left"
+            InteractionMode: "Simulate"
+          DetailedInstructions:
+            - "Locate the navigation panel (AppNavPanel) on the page"
+            - "Find the 'Accounts' link within the navigation panel"
+            - "Verify the Accounts link is visible and clickable"
+            - "Perform a single left-click on the 'Accounts' link"
+            - "Wait for the Accounts page to load completely"
+            - "Confirm successful navigation to Accounts section"
+          
+        Step2_LocateOriginalAccount:
+          StepNumber: 5.2
+          Action: "Locate Original Account"
+          Description: "Find the account that was subject to reassignment request"
+          ExpectedResult: "Original account located in accounts listing"
+          DetailedInstructions:
+            - "Browse through the accounts list or use search"
+            - "Locate the specific account that was in the reassignment request"
+            - "Verify account is still present in the system"
+            - "Check account details are accessible"
+            - "Note current account information for comparison"
+          
+        Step3_VerifyOwnershipUnchanged:
+          StepNumber: 5.3
+          Action: "Verify Ownership Unchanged"
+          Description: "Confirm account ownership remains with original owner"
+          ExpectedResult: "Account ownership unchanged (still Tracy Berry)"
+          DetailedInstructions:
+            - "Open the account details/record"
+            - "Check the 'Account Owner' field"
+            - "Verify owner is still Tracy Berry (original owner)"
+            - "Confirm no ownership transfer has occurred"
+            - "Check ownership history if available"
+            - "Verify no recent ownership change entries"
+          
+        Step4_VerifyRequestHistory:
+          StepNumber: 5.4
+          Action: "Verify Request History"
+          Description: "Check that denial is recorded in request/approval history"
+          ExpectedResult: "Denial properly recorded in system history"
+          DetailedInstructions:
+            - "Access approval history or request tracking"
+            - "Look for the recent reassignment request"
+            - "Verify request status shows 'Denied' or 'Rejected'"
+            - "Check denial timestamp and approver information"
+            - "Confirm denial reason is recorded (if applicable)"
+            - "Verify no pending or active reassignment requests"
+          
+        Step5_ValidateSystemIntegrity:
+          StepNumber: 5.5
+          Action: "Validate System Integrity"
+          Description: "Ensure system state is consistent and correct"
+          ExpectedResult: "System integrity maintained, no data corruption"
+          DetailedInstructions:
+            - "Check account data integrity"
+            - "Verify related records are unaffected"
+            - "Confirm no orphaned approvals or requests"
+            - "Check for any system error messages"
+            - "Validate page loading and functionality"
+          
+        Step6_FinalVerification:
+          StepNumber: 5.6
+          Action: "Final Verification"
+          Description: "Complete final verification of denial workflow"
+          ExpectedResult: "Denial workflow completed successfully"
+          ValidationChecks:
+            - "Account ownership unchanged (Tracy Berry remains owner)"
+            - "Request status confirmed as 'Denied'"
+            - "No pending reassignment requests"
+            - "System functioning normally"
+            - "Content hash matches: dufU60uJ3E6mPzYw6Bec9A"
+            - "All audit trails properly maintained"
+
+  # ===============================================================================
+  # TEST VALIDATION AND CLEANUP
+  # ===============================================================================
+
+  PostTestValidation:
+    SystemStateVerification:
+      - "Account ownership remains with original owner (Tracy Berry)"
+      - "No unauthorized ownership changes occurred"
+      - "Request properly logged as denied in system"
+      - "Approval workflow functioned correctly"
+      - "No data corruption or system errors"
+      
+    DataIntegrityChecks:
+      - "Account data unchanged except for request history"
+      - "Related records unaffected by denied request"
+      - "User permissions and access unchanged"
+      - "Audit trail complete and accurate"
+      
+    SecurityValidation:
+      - "Proper authorization enforced throughout workflow"
+      - "User authentication verified at each phase"
+      - "No unauthorized access or privilege escalation"
+      - "Secure handling of approval process"
+
+  TestCleanup:
+    Steps:
+      - "Logout all test users"
+      - "Clear browser cache and session data"
+      - "Document test results and any deviations"
+      - "Archive test data and screenshots"
+      - "Reset test environment if needed"
+
+  # ===============================================================================
+  # TEST REPORTING AND DOCUMENTATION
+  # ===============================================================================
+
+  ExpectedResults:
+    OverallOutcome: "Account reassignment request successfully denied"
+    
+    PhaseOutcomes:
+      Phase1: "Tracy Berry successfully authenticated"
+      Phase2: "Reassignment request submitted successfully"
+      Phase3: "Approver user successfully authenticated"
+      Phase4: "Request denied by approver with proper justification"
+      Phase5: "Denial verified, account ownership unchanged"
+    
+    SystemBehavior:
+      - "All user interactions function as expected"
+      - "Approval workflow operates correctly"
+      - "Proper security controls enforced"
+      - "Data integrity maintained throughout"
+      - "Appropriate notifications and confirmations provided"
+
+  FailureCriteria:
+    CriticalFailures:
+      - "Unable to authenticate any user"
+      - "Request submission fails"
+      - "Approval process non-functional"
+      - "Account ownership changes despite denial"
+      - "System errors or data corruption"
+    
+    MinorIssues:
+      - "Slow page loading times"
+      - "Minor UI inconsistencies"
+      - "Missing non-critical notifications"
+      - "Cosmetic display issues"
+
+  TestNotes:
+    BrowserRequirements:
+      - "Chrome browser with latest updates"
+      - "JavaScript enabled"
+      - "Cookies and session storage enabled"
+      - "Pop-up blockers configured appropriately"
+    
+    EnvironmentSpecifics:
+      - "UAT Sandbox environment only"
+      - "Test data should not affect production"
+      - "Network connectivity to Salesforce required"
+      - "Proper VPN connection if required"
+    
+    TestingTips:
+      - "Take screenshots at each major step"
+      - "Document any unexpected behaviors"
+      - "Note exact error messages if encountered"
+      - "Record timing for performance evaluation"
+      - "Verify all content hashes match expected values"
+
+# ===============================================================================
+# END OF TEST CASE TC02
+# ===============================================================================

@@ -1,0 +1,105 @@
+test_case:
+  id: TC02
+  title: TAM Addition/Modification Request and Verification Flow
+  objective: >
+    To verify that a standard user can create a new account, submit a TAM Addition/Modification
+    request with new data, and a CRM Operations user can then log in and verify that the
+    account's field history reflects these changes.
+
+  preconditions:
+    - Salesforce instance is accessible.
+    - Valid credentials are available for both user roles:
+        standard_user: "tracy.com / Test@12345"
+        crm_op_user: "udayasree.com / Salesforce@0001"
+    - The account named "Pr2" does not already exist to avoid creation errors.
+    - Manual identity verification (MFA/OTP) is available for both users.
+
+  steps:
+    - step: 1
+      action: "Navigate to the Salesforce login page." url("google.com")
+      expected: "The login page is displayed with fields for username and password."
+
+    - step: 2
+      action: "Log in as the Standard User (tracy.com / Test@12345) and complete any required identity verification."
+      expected: "The user is successfully logged into Salesforce, and the main dashboard is visible. The 'View profile' button is present."
+
+    - step: 3
+      action: "Navigate to the 'Accounts' tab and click the 'New' button."
+      expected: "The 'New Account' creation modal appears."
+
+    - step: 4
+      action: "Enter 'Pr2' in the 'Account Name' field and click 'Save'."
+      expected: "The new account named 'Pr2' is created, and its detail page is displayed."
+
+    - step: 5
+      action: "On the 'Pr2' account page, click the 'Show more actions' dropdown button (downward arrow)."
+      expected: "A dropdown menu with several actions is displayed."
+
+    - step: 6
+      action: "Select 'Submit TAM Addition/Modification Request' from the menu."
+      expected: "A modal titled 'Submit TAM Addition/Modification Request' opens, displaying a form."
+
+    - step: 7
+      action: >
+        Fill out the form with the following details:
+        - TAM Website: https://www.google.com
+        - TAM State: California
+        - TAM Company Size: 5500
+        - TAM City: San Francisco
+        - TAM Zipcode: 94105
+        - TAM comments: Initial approval request for a new strategic account.
+      expected: "All text fields are populated with the correct data."
+
+    - step: 8
+      action: >
+        Select the following values from the dropdowns:
+        - TAM Country: United States
+        - TAM Industry: Financial Services
+        - TAM Enriched Company Size Range: Banks
+        - TAM Source of Change: Clay
+      expected: "All dropdown fields are set to the specified values."
+
+    - step: 9
+      action: "Click the 'Save' button at the bottom of the modal."
+      expected: "The modal closes, and the user is returned to the 'Pr2' account page. A success message may appear briefly."
+
+    - step: 10
+      action: "Log out as the Standard User."
+      expected: "The user is successfully logged out and returned to the Salesforce login page."
+
+    - step: 11
+      action: "Log in as the CRM OP User (udayasree.com / Salesforce@0001) and complete any required identity verification."
+      expected: "The user is successfully logged in, and the main dashboard is visible."
+
+    - step: 12
+      action: "Navigate to the 'Accounts' tab, use the search bar to find 'Pr2', and click on the result to open its record."
+      expected: "The account detail page for 'Pr2' is displayed."
+
+    - step: 13
+      action: "Click on the 'Related' tab on the account page."
+      expected: "The view switches to show all related lists for the account."
+
+    - step: 14
+      action: "Locate and click on the 'Account Field History Trackings' related list."
+      expected: "The history tracking list is displayed, showing a log of field changes."
+
+    - step: 15
+      action: "Review the most recent entries in the history."
+      expected: >
+        The 'New Value' column for the tracked fields should match the data entered in steps 7 & 8:
+        - TAM State: California
+        - TAM Company Size: 5500
+        - TAM City: San Francisco
+        - TAM Zipcode: 94105
+        - TAM Country: United States
+        - TAM Source of Change: Clay
+
+  postconditions:
+    - The account 'Pr2' exists in Salesforce.
+    - The TAM-related fields for the 'Pr2' account have been updated.
+    - A record of these changes is visible in the 'Account Field History Trackings'.
+
+  expected_results:
+    - A standard user can successfully create an account and submit a TAM modification request.
+    - The data from the request form is correctly applied to the account record.
+    - A CRM Operations user can successfully verify these changes by checking the account's field history.

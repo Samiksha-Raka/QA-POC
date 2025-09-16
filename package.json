@@ -1,0 +1,7 @@
+{
+  "devDependencies": {
+    "@modelcontextprotocol/server-filesystem": "^2025.8.21",
+    "@playwright/test": "^1.55.0",
+    "playwright": "^1.55.0"
+  }
+}

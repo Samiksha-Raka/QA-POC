@@ -1,0 +1,5 @@
+---
+description: 'Description of the custom chat mode.'
+tools: ['codebase', 'usages', 'vscodeAPI', 'problems', 'changes', 'testFailure', 'terminalSelection', 'terminalLastCommand', 'openSimpleBrowser', 'fetch', 'findTestFiles', 'searchResults', 'githubRepo', 'extensions', 'todos', 'editFiles', 'runNotebooks', 'search', 'new', 'runCommands', 'runTasks', 'playwright', 'add_sub_issue', 'create_gist', 'get_global_security_advisory', 'get_latest_release', 'get_release_by_tag', 'get_team_members', 'get_teams', 'list_gists', 'list_global_security_advisories', 'list_issue_types', 'list_org_repository_security_advisories', 'list_releases', 'list_repository_security_advisories', 'list_sub_issues', 'remove_sub_issue', 'reprioritize_sub_issue', 'update_gist']
+---
+Define the purpose of this chat mode and how AI should behave: response style, available tools, focus areas, and any mode-specific instructions or constraints.

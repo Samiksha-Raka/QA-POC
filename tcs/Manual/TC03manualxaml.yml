@@ -1,0 +1,624 @@
+# ===============================================================================
+# TC03 MANUAL TEST CASE - TAM ADDITION/MODIFICATION REQUEST WORKFLOW
+# ===============================================================================
+# Test Case ID: TC03
+# Test Case Name: TAM Addition/Modification Request - Complete Workflow
+# Test Type: Manual Functional Testing
+# Environment: Salesforce Lightning UAT Sandbox
+# Browser: Chrome
+# 
+# Description: This comprehensive manual test case validates the complete TAM 
+# (Territory Account Management) Addition/Modification request workflow in Salesforce. 
+# It covers the end-to-end process from initial user authentication, account creation,
+# TAM request submission, approval/rejection processes, and final verification.
+#
+# Prerequisites:
+# - Chrome browser installed and configured
+# - Access to Salesforce UAT sandbox environment
+# - Valid test user credentials for both standard user and CRM Operations roles
+# - Account data available for testing (Pr2 account or similar)
+# - Manual identity verification (MFA/OTP) capabilities available
+#
+# Expected Test Duration: 45-60 minutes
+# Test Complexity: High
+# ===============================================================================
+
+TestCase:
+  ID: "TC03"
+  Name: "TAM Addition/Modification Request - Complete Workflow"
+  Description: "Comprehensive manual test to validate complete TAM request workflow with multiple user authentication phases"
+  Priority: "High"
+  Category: "Functional Testing"
+  Type: "Manual"
+  Environment: "UAT Sandbox"
+  
+  TestData:
+    Users:
+      StandardUser:
+        Name: "Tracy Berry"
+        Role: "Account Owner/Standard User"
+        Application: "Chrome jBuzz"
+      CRMOperations:
+        Name: "CRM Operations User"
+        Role: "Approver/Manager"
+        Application: "Chrome Salesforce"
+    
+    SystemConfig:
+      BrowserType: "Chrome"
+      WorkflowPhases: 8
+      SalesforceEnvironment: "UAT Sandbox"
+      ApplicationCards: 8
+      
+      ScopeGuids:
+        Phase1: "2692e933-aae5-4fb5-9fab-ad55d93b255b"
+        Phase2: "23fc0383-bebb-4ae3-a0e9-2c5e6b0b59aa"
+        Phase3: "5f30a9ee-680f-43a5-9997-2c0ee8068453"
+        Phase4: "393a80e9-9c74-4741-bbeb-27b416c5dac8"
+        Phase5: "dc55eda2-c22f-4cab-ac38-6a1500bf5311"
+        Phase6: "23fc0383-bebb-4ae3-a0e9-2c5e6b0b59aa"
+        Phase7: "393a80e9-9c74-4741-bbeb-27b416c5dac8"
+        Phase8: "30d9f604-52f9-4fb2-8c9b-b4e1cecd2a90"
+
+  # ===============================================================================
+  # TEST EXECUTION PHASES
+  # ===============================================================================
+
+  TestSteps:
+
+    # ===========================================================================
+    # PHASE 1: TRACY BERRY LOGIN - FIRST USER AUTHENTICATION
+    # From: Tracy_Berry.xaml
+    # ScopeGuid: 2692e933-aae5-4fb5-9fab-ad55d93b255b
+    # Application Target: Chrome jBuzz(2) - Tracy Berry Login
+    # ===========================================================================
+    Phase1_TracyBerryLogin:
+      PhaseDescription: "First User Authentication - Standard User Login"
+      ScopeIdentifier: "2692e933-aae5-4fb5-9fab-ad55d93b255b"
+      ApplicationTarget: "Chrome jBuzz(2) - Tracy Berry Login"
+      AttachMode: "ByInstance"
+      HealingAgentBehavior: "Job"
+      InteractionMode: "DebuggerApi"
+      Version: "V2"
+      
+      Steps:
+        Step1_1_OpenChromeApplication:
+          StepNumber: 1.1
+          Action: "Open Chrome Browser Application"
+          Description: "Launch Google Chrome browser and navigate to jBuzz application"
+          ExpectedResult: "Chrome browser opens successfully and jBuzz application is accessible"
+          DetailedInstructions:
+            - "Click on Chrome browser icon from desktop or taskbar"
+            - "Verify browser opens in DebuggerApi interaction mode"
+            - "Confirm application title shows 'jBuzz'"
+            - "Verify AttachMode is set to 'ByInstance'"
+          
+        Step1_2_InitiateAuthentication:
+          StepNumber: 1.2
+          Action: "Initiate Tracy Berry Authentication Process"
+          Description: "Begin login process for the standard user (Tracy Berry)"
+          ExpectedResult: "Authentication process starts successfully"
+          DetailedInstructions:
+            - "Locate login form elements on jBuzz application"
+            - "Prepare for credential input"
+            - "Verify healing agent behavior is set to 'Job'"
+          
+        Step1_3_CompleteAuthentication:
+          StepNumber: 1.3
+          Action: "Complete Tracy Berry Login"
+          Description: "Successfully authenticate as Tracy Berry with MFA"
+          ExpectedResult: "User successfully logged in and ready for next phase"
+          ValidationChecks:
+            - "Authentication completed successfully"
+            - "Session established in Chrome jBuzz application"
+            - "User context properly set for Tracy Berry"
+            - "Application ready for TAM request workflow"
+
+    # ===========================================================================
+    # PHASE 2: SEND TAM REQUEST - ACCOUNT NAVIGATION AND REQUEST SUBMISSION
+    # From: TAM_SendRequest.xaml
+    # ScopeGuid: 23fc0383-bebb-4ae3-a0e9-2c5e6b0b59aa
+    # Application Target: Chrome Test Account_005 Account Salesforce - Send Request
+    # ===========================================================================
+    Phase2_SendTAMRequest:
+      PhaseDescription: "Account Navigation and TAM Request Submission"
+      ScopeIdentifier: "23fc0383-bebb-4ae3-a0e9-2c5e6b0b59aa"
+      ApplicationTarget: "Chrome Test Account_005 Account Salesforce - Send Request"
+      AttachMode: "ByInstance"
+      HealingAgentBehavior: "Job"
+      InteractionMode: "DebuggerApi"
+      Version: "V2"
+      
+      Steps:
+        Step2_1_NavigateToAccountSection:
+          StepNumber: 2.1
+          Action: "Navigate to Salesforce Account Section"
+          Description: "Access the Accounts area in Salesforce application"
+          ExpectedResult: "Successfully navigated to Accounts section"
+          DetailedInstructions:
+            - "Click on 'Accounts' tab in main navigation"
+            - "Verify account list loads successfully"
+            - "Confirm access to account management features"
+          
+        Step2_2_AccessTargetAccount:
+          StepNumber: 2.2
+          Action: "Access Target Account (Test Account_005)"
+          Description: "Navigate to the specific account for TAM request"
+          ExpectedResult: "Account detail page is displayed"
+          DetailedInstructions:
+            - "Search for 'Test Account_005' or similar target account"
+            - "Click on the account name to open detail view"
+            - "Verify account information loads correctly"
+          
+        Step2_3_InitiateTAMRequest:
+          StepNumber: 2.3
+          Action: "Initiate TAM Addition/Modification Request"
+          Description: "Start the TAM request process from account page"
+          ExpectedResult: "TAM request form opens successfully"
+          DetailedInstructions:
+            - "Locate 'Submit TAM Addition/Modification Request' option"
+            - "Click on the TAM request option"
+            - "Verify request form displays with all required fields"
+          
+        Step2_4_FillTAMRequestForm:
+          StepNumber: 2.4
+          Action: "Complete TAM Request Form"
+          Description: "Fill all required fields in the TAM request form"
+          ExpectedResult: "Form completed with valid data"
+          FormFields:
+            - "TAM Account Name: [Enter appropriate account name]"
+            - "TAM Website: https://www.example.com"
+            - "TAM State: [Enter state information]"
+            - "TAM Company Size: [Enter company size]"
+            - "TAM City: [Enter city information]"
+            - "TAM Zipcode: [Enter zipcode]"
+            - "TAM Country: [Select from dropdown]"
+            - "TAM Industry: [Select from dropdown]"
+            - "TAM Enriched Company Size Range: [Select from dropdown]"
+            - "TAM Source of Change: [Select from dropdown]"
+            - "TAM Comments: [Enter descriptive comments]"
+          
+        Step2_5_SubmitTAMRequest:
+          StepNumber: 2.5
+          Action: "Submit TAM Request"
+          Description: "Save and submit the completed TAM request"
+          ExpectedResult: "Request submitted successfully and confirmation received"
+          DetailedInstructions:
+            - "Review all entered information for accuracy"
+            - "Click 'Save' or 'Submit' button"
+            - "Verify success message appears"
+            - "Confirm request enters approval workflow"
+
+    # ===========================================================================
+    # PHASE 3: CRM OPERATIONS LOGIN - SECOND USER AUTHENTICATION
+    # From: Login(CRM Ops).xaml
+    # ScopeGuid: 5f30a9ee-680f-43a5-9997-2c0ee8068453
+    # Application Target: Chrome Login Salesforce(1) - CRM Operations Login
+    # ===========================================================================
+    Phase3_CRMOperationsLogin:
+      PhaseDescription: "CRM Operations User Authentication"
+      ScopeIdentifier: "5f30a9ee-680f-43a5-9997-2c0ee8068453"
+      ApplicationTarget: "Chrome Login Salesforce(1) - CRM Operations Login"
+      AttachMode: "ByInstance"
+      HealingAgentBehavior: "Job"
+      InteractionMode: "DebuggerApi"
+      Version: "V2"
+      
+      Steps:
+        Step3_1_LogoutStandardUser:
+          StepNumber: 3.1
+          Action: "Logout Tracy Berry (Standard User)"
+          Description: "End session for Tracy Berry before CRM Operations login"
+          ExpectedResult: "Tracy Berry successfully logged out"
+          DetailedInstructions:
+            - "Click on user profile menu"
+            - "Select 'Log Out' option"
+            - "Verify logout confirmation"
+            - "Confirm return to login screen"
+          
+        Step3_2_InitiateCRMLogin:
+          StepNumber: 3.2
+          Action: "Initiate CRM Operations Login"
+          Description: "Begin authentication process for CRM Operations user"
+          ExpectedResult: "Login process starts for CRM Operations user"
+          DetailedInstructions:
+            - "Verify Chrome Login Salesforce(1) application is active"
+            - "Confirm login form is accessible"
+            - "Prepare for CRM Operations credentials"
+          
+        Step3_3_CompleteCRMAuthentication:
+          StepNumber: 3.3
+          Action: "Complete CRM Operations Authentication"
+          Description: "Successfully authenticate as CRM Operations user with MFA"
+          ExpectedResult: "CRM Operations user logged in successfully"
+          ValidationChecks:
+            - "CRM Operations user authentication completed"
+            - "Appropriate permissions and access rights verified"
+            - "Dashboard accessible for approval workflow"
+            - "Session established for approval process"
+
+    # ===========================================================================
+    # PHASE 4: TAM APPROVE REQUEST - APPROVAL PROCESS
+    # From: TAM_ApproveReq.xaml
+    # ScopeGuid: 393a80e9-9c74-4741-bbeb-27b416c5dac8
+    # Application Target: Chrome Home Salesforce(1) - TAM Approve Request
+    # ===========================================================================
+    Phase4_TAMApproveRequest:
+      PhaseDescription: "TAM Request Approval Process"
+      ScopeIdentifier: "393a80e9-9c74-4741-bbeb-27b416c5dac8"
+      ApplicationTarget: "Chrome Home Salesforce(1) - TAM Approve Request"
+      AttachMode: "ByInstance"
+      HealingAgentBehavior: "Job"
+      InteractionMode: "DebuggerApi"
+      Version: "V2"
+      
+      Steps:
+        Step4_1_AccessPendingApprovals:
+          StepNumber: 4.1
+          Action: "Access Pending TAM Approval Requests"
+          Description: "Navigate to pending approval queue for TAM requests"
+          ExpectedResult: "Pending approvals list is displayed"
+          DetailedInstructions:
+            - "Navigate to 'Approval Requests' or similar section"
+            - "Locate TAM Addition/Modification requests"
+            - "Verify pending requests are visible"
+          
+        Step4_2_ReviewTAMRequest:
+          StepNumber: 4.2
+          Action: "Review Submitted TAM Request"
+          Description: "Examine the TAM request details for approval decision"
+          ExpectedResult: "TAM request details are clearly visible and reviewable"
+          ReviewCriteria:
+            - "Verify all required fields are completed"
+            - "Check accuracy of account information"
+            - "Review TAM data completeness"
+            - "Validate business justification"
+          
+        Step4_3_MakeApprovalDecision:
+          StepNumber: 4.3
+          Action: "Process TAM Request Approval"
+          Description: "Approve the TAM request with appropriate comments"
+          ExpectedResult: "TAM request approved successfully"
+          DetailedInstructions:
+            - "Click 'Approve' button"
+            - "Enter approval comments if required"
+            - "Provide justification for approval decision"
+            - "Submit approval decision"
+          
+        Step4_4_VerifyApprovalCompletion:
+          StepNumber: 4.4
+          Action: "Verify Approval Process Completion"
+          Description: "Confirm approval has been processed successfully"
+          ExpectedResult: "Approval status updated and workflow completed"
+          ValidationChecks:
+            - "Approval status changed to 'Approved'"
+            - "Notification sent to relevant parties"
+            - "TAM data ready for implementation"
+            - "Audit trail updated with approval record"
+
+    # ===========================================================================
+    # PHASE 5: TRACY BERRY SECOND LOGIN - FINAL USER AUTHENTICATION
+    # From: TracyBerry2.xaml
+    # ScopeGuid: dc55eda2-c22f-4cab-ac38-6a1500bf5311
+    # Application Target: Chrome Login Salesforce - Tracy Berry Second Login
+    # ===========================================================================
+    Phase5_TracyBerrySecondLogin:
+      PhaseDescription: "Tracy Berry Final Authentication for Verification"
+      ScopeIdentifier: "dc55eda2-c22f-4cab-ac38-6a1500bf5311"
+      ApplicationTarget: "Chrome Login Salesforce - Tracy Berry Second Login"
+      AttachMode: "ByInstance"
+      HealingAgentBehavior: "Job"
+      InteractionMode: "DebuggerApi"
+      Version: "V2"
+      
+      Steps:
+        Step5_1_LogoutCRMOperations:
+          StepNumber: 5.1
+          Action: "Logout CRM Operations User"
+          Description: "End CRM Operations session before Tracy Berry re-login"
+          ExpectedResult: "CRM Operations user logged out successfully"
+          DetailedInstructions:
+            - "Click on CRM Operations user profile"
+            - "Select logout option"
+            - "Confirm logout completion"
+            - "Verify return to login screen"
+          
+        Step5_2_InitiateTracySecondLogin:
+          StepNumber: 5.2
+          Action: "Initiate Tracy Berry Second Login"
+          Description: "Begin second authentication process for Tracy Berry"
+          ExpectedResult: "Second login process starts for Tracy Berry"
+          DetailedInstructions:
+            - "Access Chrome Login Salesforce application"
+            - "Verify login form accessibility"
+            - "Prepare for Tracy Berry credentials"
+          
+        Step5_3_CompleteTracySecondAuthentication:
+          StepNumber: 5.3
+          Action: "Complete Tracy Berry Second Authentication"
+          Description: "Successfully re-authenticate Tracy Berry for verification"
+          ExpectedResult: "Tracy Berry re-authenticated successfully"
+          ValidationChecks:
+            - "Tracy Berry second login completed"
+            - "User session re-established"
+            - "Access to updated account information verified"
+            - "Ready for final verification steps"
+
+    # ===========================================================================
+    # PHASE 6: SEND REQUEST FOR REJECTION - ALTERNATIVE FLOW
+    # From: SendReqforRejection.xaml
+    # ScopeGuid: 23fc0383-bebb-4ae3-a0e9-2c5e6b0b59aa (Same as Phase 2)
+    # Application Target: Chrome Test Account_005 Account Salesforce - Send Request for Rejection
+    # ===========================================================================
+    Phase6_SendRequestForRejection:
+      PhaseDescription: "Alternative TAM Request Submission for Rejection Testing"
+      ScopeIdentifier: "23fc0383-bebb-4ae3-a0e9-2c5e6b0b59aa"
+      ApplicationTarget: "Chrome Test Account_005 Account Salesforce - Send Request for Rejection"
+      AttachMode: "ByInstance"
+      HealingAgentBehavior: "Job"
+      InteractionMode: "DebuggerApi"
+      Version: "V2"
+      
+      Steps:
+        Step6_1_AccessAccountForRejectionTest:
+          StepNumber: 6.1
+          Action: "Access Account for Rejection Flow Testing"
+          Description: "Navigate to account for testing rejection workflow"
+          ExpectedResult: "Account accessible for rejection flow testing"
+          DetailedInstructions:
+            - "Navigate to Test Account_005 or similar"
+            - "Verify account details are accessible"
+            - "Prepare for rejection flow testing"
+          
+        Step6_2_SubmitRejectionTestRequest:
+          StepNumber: 6.2
+          Action: "Submit TAM Request for Rejection Testing"
+          Description: "Create a TAM request specifically designed for rejection testing"
+          ExpectedResult: "Test request submitted for rejection workflow"
+          RejectionTestCriteria:
+            - "Use incomplete or invalid data"
+            - "Include deliberate errors for rejection"
+            - "Add comments indicating test for rejection"
+            - "Submit request to rejection workflow"
+          
+        Step6_3_VerifyRejectionRequestSubmission:
+          StepNumber: 6.3
+          Action: "Verify Rejection Test Request Submission"
+          Description: "Confirm request entered rejection testing workflow"
+          ExpectedResult: "Request successfully entered rejection workflow"
+          ValidationChecks:
+            - "Request visible in pending approvals"
+            - "Request flagged for rejection testing"
+            - "Proper workflow routing confirmed"
+
+    # ===========================================================================
+    # PHASE 7: TAM REJECT REQUEST - REJECTION PROCESS
+    # From: TAM_RejectReq.xaml
+    # ScopeGuid: 393a80e9-9c74-4741-bbeb-27b416c5dac8 (Same as Phase 4)
+    # Application Target: Chrome Home Salesforce(1) - TAM Reject Request
+    # ===========================================================================
+    Phase7_TAMRejectRequest:
+      PhaseDescription: "TAM Request Rejection Process"
+      ScopeIdentifier: "393a80e9-9c74-4741-bbeb-27b416c5dac8"
+      ApplicationTarget: "Chrome Home Salesforce(1) - TAM Reject Request"
+      AttachMode: "ByInstance"
+      HealingAgentBehavior: "Job"
+      InteractionMode: "DebuggerApi"
+      Version: "V2"
+      
+      Steps:
+        Step7_1_AccessRejectionRequest:
+          StepNumber: 7.1
+          Action: "Access TAM Request for Rejection"
+          Description: "Navigate to the TAM request designated for rejection"
+          ExpectedResult: "Rejection test request accessible for review"
+          DetailedInstructions:
+            - "Locate the test request in pending approvals"
+            - "Open request details for rejection review"
+            - "Verify request contains rejection test criteria"
+          
+        Step7_2_ReviewForRejection:
+          StepNumber: 7.2
+          Action: "Review TAM Request for Rejection Decision"
+          Description: "Examine request details to justify rejection"
+          ExpectedResult: "Request reviewed and rejection criteria identified"
+          RejectionCriteria:
+            - "Incomplete required fields"
+            - "Invalid data entries"
+            - "Insufficient business justification"
+            - "Policy non-compliance"
+          
+        Step7_3_ProcessRejection:
+          StepNumber: 7.3
+          Action: "Process TAM Request Rejection"
+          Description: "Reject the TAM request with detailed comments"
+          ExpectedResult: "TAM request rejected successfully"
+          DetailedInstructions:
+            - "Click 'Reject' button"
+            - "Enter detailed rejection reason"
+            - "Provide specific feedback for requester"
+            - "Submit rejection decision"
+          
+        Step7_4_VerifyRejectionCompletion:
+          StepNumber: 7.4
+          Action: "Verify Rejection Process Completion"
+          Description: "Confirm rejection has been processed successfully"
+          ExpectedResult: "Rejection status updated and workflow completed"
+          ValidationChecks:
+            - "Request status changed to 'Rejected'"
+            - "Rejection notification sent to requester"
+            - "Rejection reason documented in system"
+            - "Audit trail updated with rejection record"
+
+    # ===========================================================================
+    # PHASE 8: MAIN TAM REQUEST TEST CASE - OVERALL CONTROLLER
+    # From: TAM_Request_TC.xaml
+    # ScopeGuid: 30d9f604-52f9-4fb2-8c9b-b4e1cecd2a90
+    # Application Target: Chrome jBuzz(2) - TAM Request Test Case
+    # ===========================================================================
+    Phase8_MainTAMRequestTestCase:
+      PhaseDescription: "Overall TAM Request Test Case Controller and Verification"
+      ScopeIdentifier: "30d9f604-52f9-4fb2-8c9b-b4e1cecd2a90"
+      ApplicationTarget: "Chrome jBuzz(2) - TAM Request Test Case"
+      AttachMode: "ByInstance"
+      HealingAgentBehavior: "Job"
+      InteractionMode: "DebuggerApi"
+      Version: "V2"
+      
+      Steps:
+        Step8_1_OverallWorkflowVerification:
+          StepNumber: 8.1
+          Action: "Verify Complete TAM Workflow Execution"
+          Description: "Confirm all phases of TAM workflow completed successfully"
+          ExpectedResult: "Complete workflow verified and validated"
+          VerificationChecks:
+            - "Phase 1: Tracy Berry initial login - Completed"
+            - "Phase 2: TAM request submission - Completed"
+            - "Phase 3: CRM Operations login - Completed"
+            - "Phase 4: TAM request approval - Completed"
+            - "Phase 5: Tracy Berry second login - Completed"
+            - "Phase 6: Rejection test submission - Completed"
+            - "Phase 7: TAM request rejection - Completed"
+            - "Phase 8: Overall verification - In Progress"
+          
+        Step8_2_DataIntegrityValidation:
+          StepNumber: 8.2
+          Action: "Validate Data Integrity Across Workflow"
+          Description: "Verify data consistency throughout the entire workflow"
+          ExpectedResult: "Data integrity maintained across all phases"
+          DataValidationPoints:
+            - "Account information accuracy"
+            - "TAM data completeness"
+            - "Approval/rejection status consistency"
+            - "User authentication logs"
+            - "Workflow state transitions"
+          
+        Step8_3_SystemStateVerification:
+          StepNumber: 8.3
+          Action: "Verify Final System State"
+          Description: "Confirm system is in expected state after workflow completion"
+          ExpectedResult: "System state is consistent and correct"
+          SystemStateChecks:
+            - "Approved TAM requests properly implemented"
+            - "Rejected TAM requests properly documented"
+            - "User sessions properly managed"
+            - "Audit trails complete and accurate"
+          
+        Step8_4_FinalTestCaseValidation:
+          StepNumber: 8.4
+          Action: "Complete Final Test Case Validation"
+          Description: "Perform comprehensive validation of entire test case"
+          ExpectedResult: "Complete TAM workflow test case validated successfully"
+          FinalValidation:
+            - "All 8 phases executed successfully"
+            - "Both approval and rejection flows tested"
+            - "Multiple user authentication scenarios verified"
+            - "Data integrity maintained throughout"
+            - "System performance acceptable"
+            - "No critical errors or failures"
+
+  # ===============================================================================
+  # TEST VALIDATION AND CLEANUP
+  # ===============================================================================
+
+  PostTestValidation:
+    WorkflowCompleteness:
+      - "All 8 phases of TAM workflow executed successfully"
+      - "Both approval and rejection processes tested"
+      - "Multiple user authentication scenarios validated"
+      - "Data integrity maintained across all phases"
+      - "System state consistency verified"
+      
+    ApplicationCardVerification:
+      - "All NApplicationCard instances functioned correctly"
+      - "AttachMode 'ByInstance' worked as expected"
+      - "HealingAgentBehavior 'Job' performed adequately"
+      - "InteractionMode 'DebuggerApi' provided proper control"
+      - "Version 'V2' compatibility confirmed"
+      
+    ScopeGuidValidation:
+      - "All ScopeGuids functioned as unique identifiers"
+      - "Phase transitions occurred smoothly"
+      - "No conflicts between scope identifiers"
+      - "Proper workflow routing maintained"
+      
+    SecurityValidation:
+      - "User authentication enforced at all phases"
+      - "Proper session management throughout workflow"
+      - "Authorization checks functioning correctly"
+      - "No unauthorized access or privilege escalation"
+
+  TestCleanup:
+    Steps:
+      - "Logout all active user sessions"
+      - "Clear browser cache and session data"
+      - "Reset test account data if necessary"
+      - "Document any system state changes"
+      - "Archive test execution logs and evidence"
+      - "Restore original system configuration"
+
+  # ===============================================================================
+  # TEST REPORTING AND DOCUMENTATION
+  # ===============================================================================
+
+  ExpectedResults:
+    OverallOutcome: "Complete TAM Addition/Modification workflow successfully validated"
+    
+    PhaseOutcomes:
+      Phase1: "Tracy Berry initial authentication successful"
+      Phase2: "TAM request submission completed successfully"
+      Phase3: "CRM Operations authentication successful"
+      Phase4: "TAM request approval process completed"
+      Phase5: "Tracy Berry re-authentication successful"
+      Phase6: "Rejection test request submitted successfully"
+      Phase7: "TAM request rejection process completed"
+      Phase8: "Overall workflow validation successful"
+    
+    SystemBehavior:
+      - "All user interactions function as expected"
+      - "Approval and rejection workflows operate correctly"
+      - "Multiple authentication scenarios work properly"
+      - "Data integrity maintained throughout process"
+      - "System performance within acceptable limits"
+      - "Proper error handling and validation"
+
+  FailureCriteria:
+    CriticalFailures:
+      - "Any phase fails to complete successfully"
+      - "User authentication failures"
+      - "Data corruption or inconsistency"
+      - "Workflow routing failures"
+      - "System crashes or critical errors"
+      - "Security vulnerabilities identified"
+    
+    MinorIssues:
+      - "Slow response times"
+      - "Minor UI inconsistencies"
+      - "Non-critical validation warnings"
+      - "Cosmetic display issues"
+
+  TestNotes:
+    TechnicalRequirements:
+      - "Chrome browser with latest updates"
+      - "Salesforce UAT sandbox access"
+      - "Proper network connectivity"
+      - "MFA/OTP capabilities available"
+      - "Sufficient test data available"
+    
+    WorkflowSpecifics:
+      - "8-phase workflow execution required"
+      - "Multiple user authentication scenarios"
+      - "Both approval and rejection testing"
+      - "Data integrity validation throughout"
+      - "Comprehensive system state verification"
+    
+    TestingTips:
+      - "Execute phases in exact sequence as defined"
+      - "Verify each ScopeGuid transition properly"
+      - "Document any deviations from expected behavior"
+      - "Take screenshots at each major phase transition"
+      - "Monitor system performance throughout execution"
+      - "Verify all NApplicationCard instances function correctly"
+
+# ===============================================================================
+# END OF TEST CASE TC03
+# ===============================================================================
