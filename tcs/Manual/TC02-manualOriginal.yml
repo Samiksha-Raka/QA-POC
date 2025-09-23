@@ -21,7 +21,7 @@ test_case:
       expected: "Login page is displayed."
 
     - step: 2
-      action: "Login as Original User (tracy.berry@.com / Test@12345) and complete MFA."
+      action: "Login as Original User (tracy.berry@.com / Test@12345)."
       expected: "User is logged in and 'View profile' button is visible."
 
     - step: 3
@@ -66,17 +66,17 @@ test_case:
 
     - step: 13
       action: "Open Notifications and select reassignment request for 4C CONSULTING."
-      expected: "Approval request is opened."
+      expected: " request is opened."
 
     - step: 14
-      action: "Click Approve, enter comment 'Approved for Ava Kim' and reason 'wrong vertical'."
-      expected: "Reassignment request is approved successfully."
+      action: "Click Reject, enter comment 'Rejected for Ava Kim'."
+      expected: "Reassignment request is rejected successfully."
 
   postconditions:
     - Account '4C CONSULTING' is reassigned to Ava Kim.
-    - Approval status shows as Approved in Salesforce.
+    - Approval status shows as Rejected in Salesforce.
 
   expected_results:
     - Original user can submit reassignment request.
-    - Approver can log in and approve request.
+    - Approver can log in and reject request.
     - Impersonated user (Neha Verma) can confirm reassignment success.

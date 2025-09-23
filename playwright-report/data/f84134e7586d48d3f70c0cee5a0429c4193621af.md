@@ -1,0 +1,268 @@
+# Page snapshot
+
+```yaml
+- generic:
+  - generic:
+    - generic [ref=e2]:
+      - generic [ref=e3]:
+        - link [ref=e4] [cursor=pointer]:
+          - /url: javascript:void(0);
+          - text: Skip to Navigation
+        - link [ref=e5] [cursor=pointer]:
+          - /url: javascript:void(0);
+          - text: Skip to Main Content
+        - generic [ref=e8]:
+          - generic [ref=e9]: "Sandbox: UAT |"
+          - link [ref=e10] [cursor=pointer]:
+            - /url: /secur/logout.jsp
+            - text: Log out
+        - generic [ref=e11]:
+          - button [ref=e17]:
+            - img [ref=e19]
+            - text: Search...
+          - navigation [ref=e22]:
+            - list [ref=e24]:
+              - listitem [ref=e25]:
+                - group [ref=e26]:
+                  - button [ref=e28] [cursor=pointer]:
+                    - img [ref=e33] [cursor=pointer]
+                  - button [ref=e37] [cursor=pointer]:
+                    - img [ref=e42] [cursor=pointer]
+              - listitem [ref=e45]:
+                - button [ref=e51] [cursor=pointer]:
+                  - img [ref=e56] [cursor=pointer]
+              - listitem [ref=e59]:
+                - button [ref=e61] [cursor=pointer]:
+                  - img [ref=e66] [cursor=pointer]
+              - listitem [ref=e69]:
+                - button [ref=e72] [cursor=pointer]:
+                  - img [ref=e77] [cursor=pointer]
+              - listitem [ref=e80]:
+                - button [ref=e86] [cursor=pointer]:
+                  - img [ref=e91] [cursor=pointer]
+              - listitem [ref=e94]:
+                - button [ref=e97] [cursor=pointer]:
+                  - img [ref=e103] [cursor=pointer]
+              - listitem [ref=e107]:
+                - button [ref=e110] [cursor=pointer]
+      - generic [ref=e115]:
+        - generic [ref=e118]:
+          - generic [ref=e120]:
+            - navigation [ref=e121]:
+              - button [ref=e123] [cursor=pointer]:
+                - generic [ref=e134] [cursor=pointer]: App Launcher
+            - heading [level=1] [ref=e135]:
+              - generic [ref=e136]: Freshworks CRM
+          - navigation [ref=e139]:
+            - list [ref=e140]:
+              - listitem [ref=e141]:
+                - link [ref=e142] [cursor=pointer]:
+                  - /url: /lightning/page/home
+                  - generic [ref=e143] [cursor=pointer]: Home
+              - listitem [ref=e144] [cursor=pointer]:
+                - link [ref=e145] [cursor=pointer]:
+                  - /url: /lightning/o/Lead/home
+                  - generic [ref=e146] [cursor=pointer]: Leads
+                - button [ref=e150] [cursor=pointer]:
+                  - img [ref=e154] [cursor=pointer]
+                  - generic [ref=e157] [cursor=pointer]: Leads List
+              - listitem [ref=e158]:
+                - link [ref=e159] [cursor=pointer]:
+                  - /url: /lightning/o/Account/home
+                  - generic [ref=e160] [cursor=pointer]: Accounts
+                - button [ref=e164] [cursor=pointer]:
+                  - img [ref=e168] [cursor=pointer]
+                  - generic [ref=e171] [cursor=pointer]: Accounts List
+              - listitem [ref=e172]:
+                - link [ref=e173] [cursor=pointer]:
+                  - /url: /lightning/o/Contact/home
+                  - generic [ref=e174] [cursor=pointer]: Contacts
+                - button [ref=e178] [cursor=pointer]:
+                  - img [ref=e182] [cursor=pointer]
+                  - generic [ref=e185] [cursor=pointer]: Contacts List
+              - listitem [ref=e186]:
+                - link [ref=e187] [cursor=pointer]:
+                  - /url: /lightning/o/Opportunity/home
+                  - generic [ref=e188] [cursor=pointer]: Opportunities
+                - button [ref=e192] [cursor=pointer]:
+                  - img [ref=e196] [cursor=pointer]
+                  - generic [ref=e199] [cursor=pointer]: Opportunities List
+              - listitem [ref=e200]:
+                - link [ref=e201] [cursor=pointer]:
+                  - /url: /lightning/o/Campaign/home
+                  - generic [ref=e202] [cursor=pointer]: Campaigns
+                - button [ref=e206] [cursor=pointer]:
+                  - img [ref=e210] [cursor=pointer]
+                  - generic [ref=e213] [cursor=pointer]: Campaigns List
+              - listitem [ref=e214]:
+                - link [ref=e215] [cursor=pointer]:
+                  - /url: /lightning/o/Report/home
+                  - generic [ref=e216] [cursor=pointer]: Reports
+                - button [ref=e220] [cursor=pointer]:
+                  - img [ref=e224] [cursor=pointer]
+                  - generic [ref=e227] [cursor=pointer]: Reports List
+              - listitem [ref=e228]:
+                - link [ref=e229] [cursor=pointer]:
+                  - /url: /lightning/o/Dashboard/home
+                  - generic [ref=e230] [cursor=pointer]: Dashboards
+                - button [ref=e234] [cursor=pointer]:
+                  - img [ref=e238] [cursor=pointer]
+                  - generic [ref=e241] [cursor=pointer]: Dashboards List
+              - listitem [ref=e242]:
+                - button [ref=e244] [cursor=pointer]:
+                  - img [ref=e246] [cursor=pointer]
+                  - generic [ref=e249] [cursor=pointer]: Edit nav items
+        - main [ref=e251]:
+          - generic [ref=e258]:
+            - generic [ref=e259]:
+              - generic [ref=e260]:
+                - generic [ref=e263]:
+                  - navigation [ref=e265]:
+                    - list [ref=e266]:
+                      - listitem [ref=e267]:
+                        - link [ref=e268] [cursor=pointer]:
+                          - /url: /lightning/o/Lead/home
+                          - text: Leads
+                      - listitem [ref=e269]:
+                        - text: ">"
+                        - link [ref=e270] [cursor=pointer]:
+                          - /url: /lightning/r/00QDG00000EYffx2AD/view
+                          - text: August 2025
+                  - heading [level=1] [ref=e271]: Campaign History
+                - list [ref=e273]:
+                  - listitem [ref=e274]:
+                    - button [ref=e275] [cursor=pointer]:
+                      - generic [ref=e276] [cursor=pointer]: Add to Campaign
+              - generic [ref=e277]:
+                - paragraph [ref=e279]:
+                  - generic [ref=e281]:
+                    - status [ref=e282]: 0 items • Sorted by Created Date •
+                    - generic [ref=e283]: Updated a few seconds ago
+                - generic [ref=e284]:
+                  - button [ref=e288] [cursor=pointer]:
+                    - img [ref=e290] [cursor=pointer]
+                    - img [ref=e294] [cursor=pointer]
+                    - generic [ref=e297] [cursor=pointer]: List View Controls
+                  - generic [ref=e299]:
+                    - button [ref=e302] [cursor=pointer]:
+                      - img [ref=e304] [cursor=pointer]
+                      - generic [ref=e307] [cursor=pointer]: Refresh
+                    - group [ref=e308]:
+                      - button [ref=e313] [cursor=pointer]:
+                        - img [ref=e315] [cursor=pointer]
+                        - generic [ref=e318] [cursor=pointer]: Show quick filters
+            - generic [ref=e323]:
+              - grid [ref=e327]:
+                - generic [ref=e330]: Item Number
+                - generic [ref=e331]:
+                  - button [ref=e332] [cursor=pointer]:
+                    - generic [ref=e333] [cursor=pointer]: Sort
+                    - generic [ref=e334] [cursor=pointer]: Campaign Name
+                  - button [ref=e337] [cursor=pointer]:
+                    - img [ref=e339] [cursor=pointer]
+                    - generic [ref=e342] [cursor=pointer]: Show Campaign Name Column Actions
+                  - slider [ref=e343]: "298"
+                - generic [ref=e346]:
+                  - button [ref=e347] [cursor=pointer]:
+                    - generic [ref=e348] [cursor=pointer]: Sort
+                    - generic [ref=e349] [cursor=pointer]: Start Date
+                  - button [ref=e352] [cursor=pointer]:
+                    - img [ref=e354] [cursor=pointer]
+                    - generic [ref=e357] [cursor=pointer]: Show Start Date Column Actions
+                  - slider [ref=e358]: "295"
+                - generic [ref=e361]:
+                  - button [ref=e362] [cursor=pointer]:
+                    - generic [ref=e363] [cursor=pointer]: Sort
+                    - generic [ref=e364] [cursor=pointer]: Type
+                  - button [ref=e367] [cursor=pointer]:
+                    - img [ref=e369] [cursor=pointer]
+                    - generic [ref=e372] [cursor=pointer]: Show Type Column Actions
+                  - slider [ref=e373]: "295"
+                - generic [ref=e376]:
+                  - button [ref=e377] [cursor=pointer]:
+                    - generic [ref=e378] [cursor=pointer]: Sort
+                    - generic [ref=e379] [cursor=pointer]: Status
+                  - button [ref=e382] [cursor=pointer]:
+                    - img [ref=e384] [cursor=pointer]
+                    - generic [ref=e387] [cursor=pointer]: Show Status Column Actions
+                  - slider [ref=e388]: "295"
+                - generic [ref=e391]:
+                  - button [ref=e392] [cursor=pointer]:
+                    - generic [ref=e393] [cursor=pointer]: Sort
+                    - generic [ref=e394] [cursor=pointer]: End Date
+                  - button [ref=e397] [cursor=pointer]:
+                    - img [ref=e399] [cursor=pointer]
+                    - generic [ref=e402] [cursor=pointer]: Show End Date Column Actions
+                  - slider [ref=e403]: "295"
+                - generic [ref=e406]:
+                  - button [ref=e407] [cursor=pointer]:
+                    - generic [ref=e408] [cursor=pointer]: Sort
+                    - generic [ref=e409] [cursor=pointer]: Member Status Updated
+                  - button [ref=e412] [cursor=pointer]:
+                    - img [ref=e414] [cursor=pointer]
+                    - generic [ref=e417] [cursor=pointer]: Show Member Status Updated Column Actions
+                  - slider [ref=e418]: "295"
+                - generic [ref=e423]: Action
+              - alert [ref=e425]:
+                - paragraph [ref=e427]:
+                  - generic [ref=e429]: No items to display.
+      - list [ref=e432]:
+        - listitem [ref=e433]:
+          - button [ref=e436] [cursor=pointer]:
+            - img [ref=e440] [cursor=pointer]
+            - generic [ref=e443] [cursor=pointer]: Notes
+        - listitem [ref=e444]:
+          - button [ref=e447] [cursor=pointer]:
+            - img [ref=e451] [cursor=pointer]
+            - generic [ref=e454] [cursor=pointer]: To Do List
+    - dialog "New Campaign Member" [ref=e457]:
+      - generic [ref=e458]:
+        - button "Cancel and close" [ref=e459] [cursor=pointer]:
+          - img [ref=e461] [cursor=pointer]
+          - generic [ref=e464] [cursor=pointer]: Cancel and close
+        - generic [ref=e467]:
+          - article [ref=e470]:
+            - heading "New Campaign Member" [level=2] [ref=e471]
+            - generic [ref=e472]:
+              - generic [ref=e473]: "*"
+              - text: = Required Information
+            - group "Campaign Member Information" [ref=e476]:
+              - heading "Campaign Member Information" [level=3] [ref=e478]:
+                - generic [ref=e479]: Campaign Member Information
+              - list [ref=e481]:
+                - listitem [ref=e483]:
+                  - generic [ref=e484]:
+                    - generic [ref=e486]: Campaign
+                    - generic [ref=e489]: Widgets Webinar (Sample)
+                - listitem [ref=e495]:
+                  - generic [ref=e498]: Contact
+                - listitem [ref=e506]:
+                  - generic [ref=e507]:
+                    - generic [ref=e509]: Lead
+                    - generic [ref=e512]: August 2025
+                - generic [ref=e521]:
+                  - generic [ref=e522]:
+                    - generic [ref=e523]: Status
+                    - generic "required" [ref=e524]: "*"
+                  - generic [ref=e527]:
+                    - generic [ref=e532]:
+                      - combobox [active] [ref=e533] [cursor=pointer]:
+                        - generic [ref=e534] [cursor=pointer]: Sent
+                      - img [ref=e538]
+                    - status
+                - generic [ref=e549]:
+                  - generic [ref=e550]:
+                    - generic [ref=e551]: Campaign Member Currency
+                    - generic "required" [ref=e552]: "*"
+                  - combobox "Campaign Member Currency" [ref=e557] [cursor=pointer]:
+                    - text: USD - U.S. Dollar
+                    - img [ref=e561] [cursor=pointer]
+          - generic [ref=e607]:
+            - button "Cancel" [ref=e608] [cursor=pointer]:
+              - generic [ref=e609] [cursor=pointer]: Cancel
+            - button "Save" [ref=e610] [cursor=pointer]:
+              - generic [ref=e611] [cursor=pointer]: Save
+        - status [ref=e612]
+  - generic:
+    - status
+```

@@ -1,0 +1,573 @@
+---
+test_case:
+  id: "TC_LeadConversion_002"
+  title: "Complete Lead Creation and Conversion Process in Salesforce CRM"
+  
+  metadata:
+    created_date: "September 17, 2025"
+    version: "1.0"
+    created_by: "Automated Test Documentation System"
+    review_required: true
+    review_note: "Business stakeholder and technical review needed"
+    estimated_execution_time: "25-35 minutes (depending on system performance and user familiarity)"
+    test_category: "End-to-End Functional Testing"
+    business_process: "Lead Management and Conversion"
+    automation_compatibility: "Compatible with UiPath automation framework"
+
+  test_objective: |
+    Verify that a user can successfully log into Salesforce, navigate to the Leads module, 
+    create a new lead record with required information, and convert the lead to an opportunity 
+    through the complete end-to-end workflow.
+
+  prerequisites:
+    - "Valid Salesforce UAT credentials (Tracy Berry profile)"
+    - "Chrome browser installed and properly configured"
+    - "Access to Freshworks Salesforce sandbox environment"
+    - "Understanding of Salesforce lead creation and conversion process"
+    - "Stable internet connection for uninterrupted workflow execution"
+
+  test_data:
+    url: "https://freshworks--uat.sandbox.my.salesforce.com/"
+    username: "tracy.berry@freshworks.com.uat"
+    password: "Test@12345"
+    lead_last_name: "Demo_01"
+    lead_last_name_note: "Required field"
+    company: "JG"
+    company_note: "Required field"
+    lead_status: "Working - Contacted"
+    lead_status_note: "Default"
+
+  application_scope_information:
+    login_scope_guid: "2692e933-aae5-4fb5-9fab-ad55d93b255b"
+    lead_creation_scope_guid: "21f01509-69e7-4a22-8c2b-50b3b3d4fa36"
+    lead_conversion_scope_guid: "80bcfb18-4911-468d-846b-6e5a2ca48b12"
+
+  browser_configuration:
+    target_application: "Chrome jBuzz (Google Chrome)"
+    interaction_mode: "Hardware Events for login, Mixed modes for CRM operations"
+    wait_strategy: "Interactive ready state verification"
+
+  test_steps:
+    phase_1_salesforce_login_and_authentication:
+      name: "SALESFORCE LOGIN AND AUTHENTICATION"
+      
+      step_1:
+        title: "Launch Chrome Browser and Initialize Session"
+        detailed_action:
+          - "Open Chrome browser from desktop, taskbar, or start menu"
+          - "Ensure the browser window is fully loaded and responsive"
+          - "Verify that the address bar is visible and accessible for input"
+          - "Check that the browser is not in incognito mode (unless specifically required)"
+          - "Clear any existing browser sessions or cached data if necessary"
+        expected_result:
+          - "Chrome browser launches successfully without errors"
+          - "Browser window is properly sized and functional"
+          - "Address bar is ready to accept URL input"
+          - "No error dialogs or security warnings appear"
+          - "Browser performance is acceptable without lag"
+        validation_checkpoints:
+          - "Browser title shows \"New Tab\" or equivalent default state"
+          - "Address bar cursor appears when clicked"
+          - "Navigation controls (back, forward, refresh) are visible and enabled"
+          - "Browser extensions load properly without conflicts"
+
+      step_2:
+        title: "Navigate to Salesforce Login Portal"
+        detailed_action:
+          - "Click on the address bar to ensure proper focus"
+          - "Clear any existing content in the address bar (Ctrl+A, Delete)"
+          - "Type \"https://freshworks--uat.sandbox.my.salesforce.com/\" exactly as specified"
+          - "Verify the URL appears correctly without typos or formatting issues"
+          - "Press Enter key to initiate navigation to the Salesforce login page"
+        expected_result:
+          - "URL is entered accurately in the address bar"
+          - "Browser begins loading the Salesforce login page"
+          - "Page loading indicators show progress"
+          - "No DNS resolution errors or connection failures occur"
+          - "SSL certificate validation passes without warnings"
+        validation_checkpoints:
+          - "Address bar displays the complete Salesforce URL"
+          - "Loading spinner or progress indicator is active"
+          - "No \"This site can't be reached\" or similar network errors"
+          - "SSL padlock icon appears indicating secure connection"
+
+      step_3:
+        title: "Wait for Complete Page Load"
+        detailed_action:
+          - "Allow sufficient time for the Salesforce login page to load completely (typically 3-8 seconds)"
+          - "Verify that the Salesforce logo and branding elements appear correctly"
+          - "Confirm that all form elements (username, password fields) are visible and functional"
+          - "Check that the page layout renders properly without missing elements"
+          - "Ensure JavaScript components have loaded and are interactive"
+        expected_result:
+          - "Salesforce login page loads completely without errors"
+          - "All visual elements render correctly and are properly aligned"
+          - "Form fields are accessible and ready for input"
+          - "Page performance is acceptable without excessive loading time"
+          - "No JavaScript errors appear in the browser console"
+        validation_checkpoints:
+          - "Salesforce logo is displayed prominently at the top"
+          - "Username and password fields are visible and properly labeled"
+          - "\"Log In to Sandbox\" button is present and appears enabled"
+          - "Page footer and legal information display correctly"
+
+      step_4:
+        title: "Enter Username Credentials"
+        detailed_action:
+          - "Locate the username/email input field on the login form"
+          - "Click directly on the username field to ensure proper focus"
+          - "Clear any pre-filled or cached username data (if present)"
+          - "Type \"tracy.berry@freshworks.com.uat\" character by character"
+          - "Verify that the text appears correctly as you type without formatting issues"
+          - "Confirm the complete email address is entered accurately"
+        expected_result:
+          - "Username field accepts input without errors or restrictions"
+          - "Text appears clearly and legibly in the input field"
+          - "Email format is recognized and properly formatted"
+          - "Field validation (if any) passes for the email format"
+          - "Cursor remains active within the username field"
+        validation_checkpoints:
+          - "Complete email address \"tracy.berry@freshworks.com.uat\" appears exactly as entered"
+          - "No character truncation or formatting corruption occurs"
+          - "Field does not show validation errors for invalid email format"
+          - "Text is visible and not obscured by field styling"
+
+      step_5:
+        title: "Enter Password Credentials"
+        detailed_action:
+          - "Navigate to the password field by clicking directly on it or using Tab key"
+          - "Ensure the password field is properly focused and ready for secure input"
+          - "Verify that the field displays masked characters (dots or asterisks) for security"
+          - "Type \"Test@12345\" carefully, paying attention to case sensitivity and special characters"
+          - "Confirm that each character appears as a masked symbol"
+          - "Verify that the password length matches the expected character count (9 characters)"
+        expected_result:
+          - "Password field accepts secure input and masks characters appropriately"
+          - "Each typed character appears as a dot, asterisk, or similar security symbol"
+          - "Special characters (@) and numbers are properly accepted"
+          - "Field maintains focus throughout password entry"
+          - "No visible password text appears on screen"
+        validation_checkpoints:
+          - "Password field shows exactly 9 masked characters"
+          - "No autocomplete or browser password suggestions interfere"
+          - "Caps Lock status is appropriate for the password requirements"
+          - "Field security styling (masking) functions correctly"
+
+      step_6:
+        title: "Submit Login Credentials and Handle Authentication"
+        detailed_action:
+          - "Locate the \"Log In to Sandbox\" button on the login form"
+          - "Verify that the button is enabled and clickable (not grayed out or disabled)"
+          - "Click the login button once to submit the authentication request"
+          - "Alternatively, press Enter while focused on the password field"
+          - "Wait for the authentication process to begin and show loading indicators"
+          - "Monitor for any immediate validation errors or authentication failures"
+        expected_result:
+          - "Login button responds immediately to click action"
+          - "Authentication process initiates without delay"
+          - "Loading indicators or progress messages appear"
+          - "No immediate credential validation errors occur"
+          - "Browser begins navigation to the next authentication step or main interface"
+        validation_checkpoints:
+          - "Button click registers properly (button may show loading state)"
+          - "Page begins transitioning away from login form"
+          - "No \"Invalid username or password\" messages appear immediately"
+          - "Loading indicators show that authentication is processing"
+
+      step_7:
+        title: "Complete Authentication and Verify Access"
+        detailed_action:
+          - "Wait for Salesforce to complete the authentication process (may take 5-15 seconds)"
+          - "Handle any Multi-Factor Authentication (MFA) prompts if they appear"
+          - "If MFA is required, enter the verification code from your registered device"
+          - "Wait for the Salesforce home page or main interface to load completely"
+          - "Verify that you have successfully accessed the Salesforce environment"
+        expected_result:
+          - "Authentication completes successfully"
+          - "Salesforce main interface loads without errors"
+          - "User profile information appears in the top navigation area"
+          - "Standard Salesforce navigation elements are visible and functional"
+          - "No session timeout or authentication error messages appear"
+        validation_checkpoints:
+          - "Page URL changes to show Salesforce domain (not login page)"
+          - "User name \"Tracy Berry\" or similar appears in profile area"
+          - "App Launcher (9-dot grid) is visible and accessible"
+          - "Standard Salesforce tabs and navigation are present"
+
+    phase_2_lead_creation_workflow:
+      name: "LEAD CREATION WORKFLOW"
+
+      step_8:
+        title: "Navigate to Leads Module"
+        detailed_action:
+          - "Look for the \"Leads\" tab in the main Salesforce navigation bar"
+          - "If the Leads tab is not immediately visible, click on the App Launcher (9-dot grid icon)"
+          - "In the App Launcher, type \"Leads\" in the search field to locate the module"
+          - "Click on \"Leads\" from the search results or direct navigation menu"
+          - "Wait for the Leads list view to load completely with all data and controls"
+        expected_result:
+          - "Leads module loads successfully and displays the default list view"
+          - "Page header clearly shows \"Leads\" as the current module"
+          - "List view displays existing leads (if any) in a tabular format"
+          - "Standard lead management controls (New, Import, etc.) are visible and enabled"
+          - "Page performance is acceptable without excessive loading time"
+        validation_checkpoints:
+          - "URL path includes \"Lead\" or \"Leads\" indicating correct module"
+          - "\"New\" button is visible and enabled for creating new leads"
+          - "List view columns show appropriate lead fields (Name, Company, Status, etc.)"
+          - "Search and filter controls are available and functional"
+
+      step_9:
+        title: "Access Freshworks CRM Application"
+        detailed_action:
+          - "Locate the Freshworks CRM navigation element or app tile"
+          - "Look for \"Freshworks CRM\" in the app navigation or app launcher"
+          - "Click on the Freshworks CRM option to access the CRM functionality"
+          - "Wait for the CRM interface to load and become fully functional"
+          - "Verify that you have proper access to CRM lead management features"
+        expected_result:
+          - "Freshworks CRM interface loads successfully"
+          - "CRM-specific navigation and controls become available"
+          - "Lead management features are accessible within the CRM context"
+          - "Page layout adjusts to show CRM-specific functionality"
+          - "No access denied or permission error messages appear"
+        validation_checkpoints:
+          - "CRM branding or interface elements are visible"
+          - "Lead-related functionality is available and enabled"
+          - "Navigation reflects CRM context rather than standard Salesforce"
+          - "User has appropriate permissions for CRM operations"
+
+      step_10:
+        title: "Initiate New Lead Creation"
+        detailed_action:
+          - "Look for the \"New\" button in the leads interface (typically in the top-right area)"
+          - "Verify that the \"New\" button is enabled and accessible"
+          - "Click the \"New\" button to start the lead creation process"
+          - "Wait for the new lead creation form to appear and load completely"
+          - "Verify that the form displays all required and optional fields properly"
+        expected_result:
+          - "New lead creation form opens successfully"
+          - "Form displays in modal dialog or full-page layout as configured"
+          - "All form fields are visible and properly labeled"
+          - "Required fields are clearly marked with red asterisks (*) or similar indicators"
+          - "Form is ready to accept data input without errors"
+        validation_checkpoints:
+          - "Form title shows \"New Lead\" or similar creation context"
+          - "Required field indicators are clearly visible"
+          - "Save and Cancel buttons are present at the form bottom"
+          - "Form layout is properly formatted and user-friendly"
+
+      step_11:
+        title: "Configure Lead Salutation (Optional)"
+        detailed_action:
+          - "Locate the \"Salutation\" field on the new lead form (typically near the top)"
+          - "Click on the Salutation dropdown to view available options"
+          - "Review the available salutation choices (Mr., Ms., Dr., etc.)"
+          - "Select an appropriate salutation for the test lead or leave blank if optional"
+          - "Verify that the selected salutation appears correctly in the field"
+        expected_result:
+          - "Salutation dropdown opens and displays standard options"
+          - "Selection can be made without errors or restrictions"
+          - "Selected value appears properly in the field after selection"
+          - "Field validation (if any) passes for the selected option"
+          - "Form continues to function normally after salutation selection"
+        validation_checkpoints:
+          - "Dropdown includes expected salutation values"
+          - "Selection process works smoothly without errors"
+          - "Selected value is retained and displayed correctly"
+          - "No validation errors occur for salutation selection"
+
+      step_12:
+        title: "Enter Required Last Name Information"
+        detailed_action:
+          - "Locate the \"Last Name\" field on the form (marked as required with *)"
+          - "Click directly on the Last Name input field to ensure proper focus"
+          - "Clear any existing content in the field if present"
+          - "Type \"Demo_01\" exactly as specified in the test data"
+          - "Verify that the text appears correctly as you type"
+          - "Confirm that the required field validation is satisfied"
+        expected_result:
+          - "Last Name field accepts the input \"Demo_01\" without errors"
+          - "Text appears clearly and correctly formatted in the field"
+          - "Required field validation indicator (red asterisk) behavior updates appropriately"
+          - "Field accepts alphanumeric characters and underscores"
+          - "No character limits are exceeded or validation errors occur"
+        validation_checkpoints:
+          - "Field displays \"Demo_01\" exactly as entered"
+          - "Required field validation is satisfied (red indicator may disappear)"
+          - "Text formatting and case preservation are maintained"
+          - "Field retains focus appropriately during input"
+
+      step_13:
+        title: "Scroll Down to Access Additional Form Fields"
+        detailed_action:
+          - "Scroll down on the lead creation form to access fields below the fold"
+          - "Use mouse wheel, scrollbar, or keyboard navigation to scroll smoothly"
+          - "Verify that scrolling works properly and reveals additional form sections"
+          - "Look for the \"Company\" field which should become visible after scrolling"
+          - "Ensure that all form elements remain functional during and after scrolling"
+        expected_result:
+          - "Form scrolling works smoothly without layout issues"
+          - "Additional form fields become visible as you scroll down"
+          - "Form maintains proper formatting and alignment during scrolling"
+          - "Company field and other lower fields are accessible and functional"
+          - "No visual artifacts or display problems occur during scrolling"
+        validation_checkpoints:
+          - "Scrolling behavior is smooth and responsive"
+          - "Form layout remains consistent throughout the scroll"
+          - "Company field is visible and ready for input"
+          - "No form elements are cut off or improperly displayed"
+
+      step_14:
+        title: "Enter Required Company Information"
+        detailed_action:
+          - "Locate the \"Company\" field on the form (marked as required with *)"
+          - "Click on the Company input field to position the cursor properly"
+          - "Clear any existing or placeholder content in the field"
+          - "Type \"JG\" exactly as specified in the test data"
+          - "Verify that the company name appears correctly in the field"
+          - "Confirm that the required field validation is satisfied"
+        expected_result:
+          - "Company field accepts the input \"JG\" without errors or restrictions"
+          - "Text appears clearly and correctly in the designated field"
+          - "Required field validation is satisfied for the company information"
+          - "Field accepts the abbreviated company name format"
+          - "No validation errors or warnings appear"
+        validation_checkpoints:
+          - "Field displays \"JG\" exactly as entered"
+          - "Required field indicator behavior updates appropriately"
+          - "Company name format is accepted without validation issues"
+          - "Field maintains proper focus and formatting"
+
+      step_15:
+        title: "Save the New Lead Record"
+        detailed_action:
+          - "Review all entered information to ensure accuracy and completeness"
+          - "Verify that all required fields (Last Name, Company) contain appropriate data"
+          - "Locate the \"Save\" button at the bottom of the form"
+          - "Click the \"Save\" button to create the lead record in the system"
+          - "Wait for the save operation to complete and show confirmation"
+          - "Monitor for any validation errors or save failures"
+        expected_result:
+          - "Save operation completes successfully without errors"
+          - "Lead record is created and assigned a unique Lead ID"
+          - "User is redirected to the lead detail page showing the new record"
+          - "Success message or confirmation appears indicating successful creation"
+          - "All entered data is preserved and displayed correctly on the detail page"
+        validation_checkpoints:
+          - "No validation error messages appear during save"
+          - "Page URL changes to show the new lead record ID"
+          - "Lead detail page displays all entered information accurately"
+          - "Created date, owner, and other system fields are populated"
+
+    phase_3_lead_conversion_workflow:
+      name: "LEAD CONVERSION WORKFLOW"
+
+      step_16:
+        title: "Access Recently Created Lead Record"
+        detailed_action:
+          - "Navigate to the recently created lead record if not already on the detail page"
+          - "Verify that you are viewing the \"Demo_01\" lead that was just created"
+          - "Look for the lead in the \"Recently Viewed\" leads list if navigation is needed"
+          - "Click on \"Demo_01\" in the leads list to access the detailed lead record"
+          - "Confirm that the lead detail page loads completely with all information"
+        expected_result:
+          - "Lead detail page displays the newly created \"Demo_01\" record"
+          - "All previously entered information (Last Name: Demo_01, Company: JG) is visible"
+          - "Lead record shows proper ownership and creation details"
+          - "Page layout displays all standard lead fields and related information"
+          - "Lead conversion options are available and accessible"
+        validation_checkpoints:
+          - "Lead name \"Demo_01\" appears prominently in the page header"
+          - "Company field shows \"JG\" as entered"
+          - "Lead status and other system fields are properly populated"
+          - "Convert button or conversion options are visible"
+
+      step_17:
+        title: "Initiate Lead Conversion Process"
+        detailed_action:
+          - "Look for the \"Convert\" button on the lead detail page (typically in the top action area)"
+          - "Verify that the Convert button is enabled and accessible"
+          - "Click the \"Convert\" button to start the lead conversion process"
+          - "Wait for the lead conversion dialog or modal to appear"
+          - "Review the conversion options and default settings presented"
+        expected_result:
+          - "Lead conversion interface opens successfully"
+          - "Conversion modal or page displays all available conversion options"
+          - "Default settings for Account, Contact, and Opportunity creation are shown"
+          - "Conversion form is properly formatted and ready for input"
+          - "All conversion options are accessible and functional"
+        validation_checkpoints:
+          - "Conversion modal title indicates \"Convert Lead\" or similar"
+          - "Account creation option is available and enabled"
+          - "Contact creation option is available and enabled"
+          - "Opportunity creation option is available with appropriate defaults"
+
+      step_18:
+        title: "Configure Conversion Settings"
+        detailed_action:
+          - "Review the default conversion settings in the conversion modal"
+          - "Verify that \"Create Account\" option is selected (should be default)"
+          - "Confirm that \"Create Contact\" option is selected (should be default)"
+          - "Check the \"Create Opportunity\" option and select if required"
+          - "Review any additional conversion settings or field mappings"
+          - "Ensure all required conversion fields are properly populated"
+        expected_result:
+          - "Default conversion settings are appropriate for the test scenario"
+          - "Account creation is enabled to create a new account from lead data"
+          - "Contact creation is enabled to create a contact record"
+          - "Opportunity creation settings are configured appropriately"
+          - "Field mapping between lead and converted records is proper"
+        validation_checkpoints:
+          - "Account name defaults to the lead's company name \"JG\""
+          - "Contact name defaults to lead name information"
+          - "Opportunity name and other details are properly defaulted"
+          - "No required conversion fields are missing or invalid"
+
+      step_19:
+        title: "Complete Lead Conversion"
+        detailed_action:
+          - "Review all conversion settings one final time for accuracy"
+          - "Verify that all required fields for conversion are completed"
+          - "Locate the \"Convert\" button in the conversion modal"
+          - "Click the \"Convert\" button to execute the lead conversion process"
+          - "Wait for the conversion process to complete (may take several seconds)"
+          - "Monitor for success confirmation or any error messages"
+        expected_result:
+          - "Lead conversion process executes successfully without errors"
+          - "System creates new Account, Contact, and Opportunity records as configured"
+          - "Success message appears confirming successful lead conversion"
+          - "User is redirected to one of the newly created records (typically the opportunity)"
+          - "Lead status is updated to \"Converted\" and is no longer editable"
+        validation_checkpoints:
+          - "Success message confirms \"Lead was converted successfully\" or similar"
+          - "New opportunity record is created and accessible"
+          - "New account record \"JG\" is created and linked"
+          - "New contact record \"Demo_01\" is created and linked"
+          - "Original lead record shows \"Converted\" status"
+
+      step_20:
+        title: "Verify Conversion Results"
+        detailed_action:
+          - "Navigate to the newly created opportunity record"
+          - "Verify that the opportunity contains correct information from the lead"
+          - "Check that the account \"JG\" was created properly with lead data"
+          - "Confirm that the contact \"Demo_01\" was created with appropriate details"
+          - "Verify that all record relationships are properly established"
+        expected_result:
+          - "Opportunity record contains data transferred from the converted lead"
+          - "Account record \"JG\" exists with proper company information"
+          - "Contact record \"Demo_01\" exists with appropriate contact details"
+          - "All three records (Account, Contact, Opportunity) are properly linked"
+          - "Lead conversion history is recorded and accessible"
+        validation_checkpoints:
+          - "Opportunity shows linked account and primary contact"
+          - "Account record can be accessed and shows correct information"
+          - "Contact record can be accessed and shows correct information"
+          - "Lead record shows conversion history and related record links"
+
+    final_validation_and_verification:
+      name: "FINAL VALIDATION AND VERIFICATION"
+
+      step_21:
+        title: "Comprehensive End-to-End Validation"
+        detailed_action:
+          - "Navigate through all created records to verify data integrity"
+          - "Check that the original lead shows proper conversion status"
+          - "Verify that Account, Contact, and Opportunity records are accessible"
+          - "Confirm that all relationships between records are functioning correctly"
+          - "Test basic functionality on each of the newly created records"
+        expected_result:
+          - "All created records are accessible and functional"
+          - "Data integrity is maintained across all converted records"
+          - "Record relationships work properly for navigation and reporting"
+          - "Conversion process completed without data loss or corruption"
+          - "All business rules and validation requirements are satisfied"
+        validation_checkpoints:
+          - "Lead record shows \"Converted\" status permanently"
+          - "Account record is fully functional for business operations"
+          - "Contact record is complete and properly linked"
+          - "Opportunity record is ready for sales process management"
+
+      step_22:
+        title: "Test Case Completion and Documentation"
+        detailed_action:
+          - "Document the final state of all created records"
+          - "Record the Lead ID, Account ID, Contact ID, and Opportunity ID for reference"
+          - "Note any observations or deviations from expected behavior"
+          - "Capture screenshots of key records if required for documentation"
+          - "Prepare test results summary and completion report"
+        expected_result:
+          - "Complete documentation of test execution and results"
+          - "All record IDs are captured for future reference or cleanup"
+          - "Test results clearly indicate success or failure of each step"
+          - "Any issues or observations are properly documented"
+          - "Test environment is left in appropriate state for subsequent testing"
+        validation_checkpoints:
+          - "All test objectives have been successfully completed"
+          - "Test data is complete and properly documented"
+          - "No unresolved issues or errors remain"
+          - "Test results meet all acceptance criteria"
+
+  expected_final_result:
+    - "Demo_01 lead is successfully created with company \"JG\""
+    - "Lead conversion process completes successfully"
+    - "New Account record \"JG\" is created and accessible"
+    - "New Contact record \"Demo_01\" is created and linked to account"
+    - "New Opportunity record is created and ready for sales process"
+    - "All record relationships are properly established and functional"
+    - "Lead shows \"Converted\" status and is no longer editable"
+
+  success_criteria:
+    authentication: "User successfully logs into Salesforce with Tracy Berry credentials"
+    navigation: "Leads module is accessible and functional"
+    lead_creation: "New lead \"Demo_01\" is created with all required information"
+    data_validation: "All required fields are properly completed and validated"
+    lead_conversion: "Conversion process executes without errors"
+    record_creation: "Account, Contact, and Opportunity records are created successfully"
+    data_integrity: "All data relationships and mappings are correct"
+    business_process: "Complete lead-to-opportunity workflow functions properly"
+
+  test_environment:
+    browser: "Chrome (latest stable version)"
+    environment: "Freshworks UAT Sandbox"
+    salesforce_org: "freshworks--uat.sandbox.my.salesforce.com"
+    user_profile: "Tracy Berry (Standard User with lead management permissions)"
+    crm_context: "Freshworks CRM integration enabled"
+    data_access: "Full CRUD access to Leads, Accounts, Contacts, and Opportunities"
+
+  notes_and_considerations:
+    session_management: "Ensure browser session remains active throughout the test"
+    data_persistence: "Verify that all created records persist correctly"
+    error_handling: "Capture detailed screenshots if any step fails"
+    browser_performance: "Monitor for any performance issues during form interactions"
+    network_stability: "Ensure stable internet connection for uninterrupted execution"
+    field_validation: "All required field validations must pass before save operations"
+    record_relationships: "Verify that parent-child relationships are properly established"
+
+  risk_factors:
+    - "Network connectivity issues during multi-step workflow execution"
+    - "Browser session timeouts during extended testing periods"
+    - "Data validation rules that may restrict lead conversion"
+    - "Permission or sharing rule issues affecting record creation or access"
+    - "System performance issues during peak usage times"
+    - "Integration conflicts between Salesforce and Freshworks CRM"
+
+  pre_test_checklist:
+    - "Verify Salesforce UAT environment is available and stable"
+    - "Confirm Tracy Berry test credentials are valid and have appropriate permissions"
+    - "Ensure Chrome browser is updated to latest stable version"
+    - "Clear browser cache and cookies for clean testing environment"
+    - "Verify Freshworks CRM integration is active and functioning"
+    - "Check that lead conversion settings are properly configured"
+    - "Confirm that required custom fields and validation rules are active"
+
+  post_test_checklist:
+    - "Verify all test records were created successfully with correct data"
+    - "Confirm lead conversion completed without errors or data loss"
+    - "Check that all record relationships are properly established"
+    - "Validate that converted lead shows appropriate status"
+    - "Document any deviations from expected behavior or process"
+    - "Clean up test data if required by organizational policy"
+    - "Record test completion time and performance observations"
+    - "Prepare summary report for stakeholder review"

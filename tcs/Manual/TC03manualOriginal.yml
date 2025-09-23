@@ -21,7 +21,7 @@ test_case:
 
     - step: 2
       action: "Log in as the Standard User (tracy.com / Test@12345) and complete any required identity verification."
-      expected: "The user is successfully logged into Salesforce, and the main dashboard is visible. The 'View profile' button is present."
+      expected: "The user is successfully logged into Salesforce, and the main dashboard is visible."
 
     - step: 3
       action: "Navigate to the 'Accounts' tab and click the 'New' button."

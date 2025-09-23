@@ -1,0 +1,157 @@
+id: TC012
+  title: "Forecast Category Auto-Assignment and Access Validation"
+  objective: >
+    To verify that the Forecast Category field is auto-populated correctly based on Opportunity
+    Stage, that AE/AM users cannot override the field, that Forecast reports and dashboards
+    reflect accurate data, that only Managers can edit Leader Commit, and that all changes are
+    properly tracked in audit logs.
+
+
+  preconditions:
+    - Salesforce instance is accessible.
+    - Valid credentials are available for both roles:
+        ae_user: "tracy.com / Test@12345"
+        manager_user: "sales_manager.com / Manager@12345"
+    - Forecast feature is enabled in the Salesforce org.
+    - The Forecast Category field is present on the Opportunity layout.
+    - Test Opportunities exist OR can be created for validation.
+  
+
+  steps:
+    - step: 1
+      action: "Navigate to the Salesforce login page."
+      expected: "The login page is displayed with fields for Username and Password."
+
+    - step: 2
+      action: "Enter AE username (tracy.com) and password (Test@12345), then click 'Log In'"
+      expected: "AE is successfully logged into Salesforce and the homepage/dashboard is displayed."
+
+    - step: 3
+      action: "From the navigation bar, click on the 'Opportunities' tab."
+      expected: "The Opportunities list view is displayed."
+
+    - step: 4
+      action: "Click on any existing Opportunity record." Name='Opportunity QA_check_26'.
+      expected: "The Opportunity detail page opens."
+
+    - step: 5
+      action: "Locate the 'Forecast Category'  field on the record by scrolling down ."
+      expected: "Forecast Category field is visible on the Opportunity page layout."
+
+    - step: 6
+      action: "Click the Forecast Category field dropdown to view available options."
+      expected: "Picklist options are displayed: Pipeline, Best Case, Commit, Closed."
+
+    - step: 7
+      action: "Click 'New' to create a new Opportunity."
+      expected: "The Opportunity creation modal/page is displayed."
+
+    - step: 8
+      action: "Enter mandatory Opportunity details (e.g., Name = Test Opportunity, Account = Acme Corp, Close Date, Amount). Set Stage = Prospecting and click 'Save'."
+      expected: "Opportunity is created and displayed in detail view. Forecast Category auto-populates as 'Pipeline'."
+
+    - step: 9
+      action: "Edit the same Opportunity and update Stage = Proposal, then click 'Save'."
+      expected: "Forecast Category automatically updates to 'Best Case'."
+
+    - step: 10
+      action: "Edit the Opportunity and update Stage = Closing, then click 'Save'."
+      expected: "Forecast Category automatically updates to 'Commit'."
+
+    - step: 11
+      action: "Edit the Opportunity and update Stage = Closed Won, then click 'Save'."
+      expected: "Forecast Category automatically updates to 'Closed'."
+
+    - step: 12
+      action: "As AE, try to manually edit the Forecast Category field directly (without changing Stage) and click 'Save'."
+      expected: "Change is blocked. Forecast Category reverts to system-assigned value."
+
+    - step: 13
+      action: "Navigate to 'Reports' tab from the navigation bar."
+      expected: "Reports list view is displayed."
+
+    - step: 14
+      action: "Open the Forecasting Report."
+      expected: >
+        Report loads successfully and displays:
+        - Total revenue grouped by Forecast Category
+        - Segmentation by Opportunity Stage within each category
+
+    - step: 15
+      action: "Apply a filter/grouping by Close Date (Quarter)."
+      expected: "Revenue breakdown is accurate per quarter."
+
+    - step: 16
+      action: "Navigate to the 'Dashboards' tab."
+      expected: "Dashboards list view is displayed."
+
+    - step: 17
+      action: "Open the Forecast Dashboard."
+      expected: >
+        Dashboard displays visual graphs including:
+        - Pipeline by Stage
+        - Forecast by Category
+
+    - step: 18
+      action: "Log out as AE by clicking on profile avatar → 'Log Out'."
+      expected: "User is logged out and returned to the Salesforce login page."
+
+    - step: 19
+      action: "Log in as Manager (sales_manager.com / Manager@12345). Complete MFA if prompted."
+      expected: "Manager is successfully logged into Salesforce."
+
+    - step: 20
+      action: "Open the same Opportunity created earlier."
+      expected: "Opportunity detail page opens."
+
+    - step: 21
+      action: "Locate the 'Leader Commit' field on the Opportunity record."
+      expected: "Field is visible on the record layout."
+
+    - step: 22
+      action: "Try to edit 'Leader Commit' field as AE (should have been restricted earlier)."
+      expected: "AE is restricted and cannot edit the field."
+
+    - step: 23
+      action: "As Manager, edit the 'Leader Commit' field value and click 'Save'."
+      expected: "Manager successfully updates Leader Commit field."
+
+    - step: 24
+      action: "Set different Leader Commit values across multiple Opportunities."
+      expected: "Values are saved without errors."
+
+    - step: 25
+      action: "Refresh the Forecast Report and Dashboard."
+      expected: "Leader Commit values are included in Forecast calculations."
+
+    - step: 26
+      action: "Change an Opportunity Stage again (e.g., Proposal → Closing) and Save."
+      expected: "Forecast Category auto-updates accordingly."
+
+    - step: 27
+      action: "Navigate to the 'Related' tab → 'Record History' (Audit Log)."
+      expected: >
+        Audit log displays details:
+        - Date/Time of update
+        - Old and New Values
+        - User who made the change
+
+    - step: 28
+      action: "Validate AE and Manager access permissions against the permissions matrix."
+      expected: >
+        - AE cannot edit Forecast Category or Leader Commit.
+        - Manager can edit Leader Commit.
+        - Audit logs track all changes.
+
+  postconditions:
+    - Opportunities exist with correct Forecast Category values assigned based on Stage.
+    - Forecast Reports and Dashboards accurately display updated data.
+    - Only Managers can edit Leader Commit field.
+    - Audit trail contains a complete log of Forecast Category and Leader Commit changes.
+
+  expected_results:
+    - Forecast Category always auto-populates correctly according to Opportunity Stage.
+    - AE cannot override Forecast Category or Leader Commit field.
+    - Forecast Reports and Dashboards are updated with accurate values.
+    - Manager can edit Leader Commit field.
+    - All changes are logged in Record History (Audit Trail).

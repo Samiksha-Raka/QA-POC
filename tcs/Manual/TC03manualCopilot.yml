@@ -165,7 +165,7 @@ TestCase:
           Description: "Fill all required fields in the TAM request form"
           ExpectedResult: "Form completed with valid data"
           FormFields:
-            - "TAM Account Name: [Enter appropriate account name]"
+            - "TAM Account Name: [Pr2]"
             - "TAM Website: https://www.example.com"
             - "TAM State: [Enter state information]"
             - "TAM Company Size: [Enter company size]"

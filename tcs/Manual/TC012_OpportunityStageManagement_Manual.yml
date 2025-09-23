@@ -1,0 +1,745 @@
+---
+test_case:
+  id: "TC012_OpportunityStageManagement_001"
+  title: "Complete Opportunity Creation and Stage Progression Management in Salesforce"
+  
+  metadata:
+    created_date: "Current Date"
+    version: "1.0"
+    created_by: "Automated Test Documentation System"
+    review_required: true
+    review_note: "Business stakeholder approval needed"
+    estimated_execution_time: "45-60 minutes (depending on system performance)"
+
+  test_objective: |
+    Verify that a user can successfully log into Salesforce, navigate to opportunities, 
+    create a new opportunity, configure all required fields, manage contact roles, 
+    and verify proper stage progression through the complete opportunity lifecycle.
+
+  prerequisites:
+    - "Valid Salesforce UAT credentials for multiple user profiles"
+    - "Chrome browser installed and configured"
+    - "Access to Freshworks Salesforce sandbox environment"
+    - "Understanding of Salesforce opportunity stages and sales process"
+    - "Administrative privileges to manage opportunity stages"
+
+  test_data:
+    url: "https://freshworks--uat.sandbox.my.salesforce.com/"
+    primary_username: "tracy.berry@freshworks.com.uat"
+    primary_password: "Test@12345"
+    opportunity_name: "QA_TestCase"
+    account_name: "Test Business Account"
+    close_date: "Current Date + 30 days"
+    amount: "$50,000"
+    stage: "Initial stage in sales process"
+    contact_role: "Decision Maker"
+
+  application_scope_information:
+    login_seq_scope_guid: "66994196-93d4-401e-a092-62fee3d2e988"
+    open_opportunity_scope_guid: "d5f8eb81-0e01-45ad-8ad2-ba74a7e3b5ec"
+    create_new_oppo_scope_guid: "34c56a97-671c-429d-8912-cb00e6ce6a29"
+    stage_check_scope_guid: "1a239b61-2dcc-4545-8731-5926c393b457"
+    check_stage_step_wise_scope_guid: "c86564d3-1c2b-4d00-887d-ae3ed96047ae"
+    verify_stage_scope_guid: "ac0cd2d5-8ad0-446a-89d7-ff4281e9a187"
+    commit_leader_edit_scope_guid: "83772dd1-73d3-45b3-b8fb-acc72c2e007d"
+
+  test_steps:
+    phase_1_login_sequence:
+      name: "LOGIN SEQUENCE (LoginSeq)"
+      
+      step_1:
+        title: "Launch Chrome Browser and Initialize Session"
+        detailed_action:
+          - "Open Chrome browser from desktop or start menu"
+          - "Ensure browser is fully loaded and ready for navigation"
+          - "Verify that the browser window is maximized and address bar is accessible"
+          - "Wait for any browser extensions or startup processes to complete"
+        expected_result:
+          - "Chrome browser launches successfully"
+          - "Address bar is visible and clickable"
+          - "Browser is ready to accept URL input"
+          - "No error messages or loading indicators are present"
+        validation_checkpoints:
+          - "Browser title shows \"New Tab\" or similar"
+          - "Address bar cursor is visible when clicked"
+          - "Navigation buttons (back/forward) are available"
+
+      step_2:
+        title: "Navigate to Salesforce Login Portal"
+        detailed_action:
+          - "Click on the address bar to ensure it's focused"
+          - "Clear any existing content in the address bar"
+          - "Type \"https://freshworks--uat.sandbox.my.salesforce.com/\" exactly as provided"
+          - "Double-check the URL for typos before proceeding"
+          - "Press Enter key to initiate navigation"
+        expected_result:
+          - "URL is correctly entered in the address bar"
+          - "Browser begins loading the Salesforce login page"
+          - "Progress indicator shows page is loading"
+          - "No SSL certificate warnings appear"
+        validation_checkpoints:
+          - "URL bar shows the correct Salesforce domain"
+          - "Page loading indicator is active"
+          - "No \"This site can't be reached\" errors occur"
+
+      step_3:
+        title: "Wait for Salesforce Login Page to Load"
+        detailed_action:
+          - "Wait for the complete page load (usually 3-5 seconds)"
+          - "Verify that the Salesforce logo appears on the page"
+          - "Confirm that the username and password fields are visible"
+          - "Check that the \"Log In to Sandbox\" button is present and clickable"
+          - "Ensure no JavaScript errors are displayed in the console"
+        expected_result:
+          - "Salesforce login page loads completely"
+          - "All form elements are visible and functional"
+          - "Page layout is properly rendered"
+          - "No broken images or missing elements"
+        validation_checkpoints:
+          - "Salesforce logo is displayed at the top of the page"
+          - "Username field placeholder text is visible"
+          - "Password field is present with masking functionality"
+          - "Remember username checkbox is available (if applicable)"
+
+      step_4:
+        title: "Enter Username Credentials"
+        detailed_action:
+          - "Click on the username/email field to ensure it's focused"
+          - "Clear any pre-filled content in the field"
+          - "Type \"tracy.berry@freshworks.com.uat\" character by character"
+          - "Verify the text appears correctly in the field as you type"
+          - "Tab to the next field or click outside to confirm entry"
+        expected_result:
+          - "Username is entered accurately in the designated field"
+          - "Text appears clearly without any formatting issues"
+          - "Field accepts the input without errors"
+          - "Cursor moves to the next field after tab key press"
+        validation_checkpoints:
+          - "Email format is recognized by the browser"
+          - "No error highlighting appears around the username field"
+          - "Text is not truncated or cut off"
+
+      step_5:
+        title: "Enter Password Credentials"
+        detailed_action:
+          - "Click on the password field to focus the cursor"
+          - "Ensure the field is ready for secure input (shows masked characters)"
+          - "Type \"Test@12345\" carefully, verifying each character"
+          - "Confirm that the password appears as masked dots or asterisks"
+          - "Verify that caps lock is in the correct state for the password"
+        expected_result:
+          - "Password is entered successfully in the password field"
+          - "Characters are masked for security (showing as ● or *)"
+          - "Field accepts all special characters in the password"
+          - "No visible password text is displayed on screen"
+        validation_checkpoints:
+          - "Password field shows the correct number of masked characters (9)"
+          - "No autocomplete or password manager conflicts occur"
+          - "Field remains focused until login is initiated"
+
+      step_6:
+        title: "Submit Login Credentials"
+        detailed_action:
+          - "Locate the \"Log In to Sandbox\" button on the login form"
+          - "Verify the button is enabled and clickable (not grayed out)"
+          - "Click the login button once to submit the credentials"
+          - "Alternatively, press Enter key while focused on the password field"
+          - "Wait for the authentication process to begin"
+        expected_result:
+          - "Login button responds to click action"
+          - "Authentication process starts immediately"
+          - "Page begins loading the next screen or MFA prompt"
+          - "No immediate error messages appear"
+        validation_checkpoints:
+          - "Button click is registered (button may show loading state)"
+          - "Browser navigation starts to the next page"
+          - "No \"Invalid username or password\" errors appear immediately"
+
+      step_7:
+        title: "Handle Multi-Factor Authentication (if required)"
+        detailed_action:
+          - "If MFA prompt appears, wait for the verification code input field"
+          - "Check your registered mobile device or authenticator app for the code"
+          - "Enter the 6-digit verification code in the provided field"
+          - "Ensure each digit is entered correctly"
+          - "Click \"Verify\" button or press Enter to submit the code"
+        expected_result:
+          - "MFA prompt loads if account has MFA enabled"
+          - "Verification code field accepts 6-digit input"
+          - "Code submission processes successfully"
+          - "User proceeds to the main Salesforce interface"
+        validation_checkpoints:
+          - "MFA code field is properly formatted (may show digit separators)"
+          - "\"Verify\" button becomes enabled after code entry"
+          - "No \"Invalid verification code\" errors occur"
+
+      step_8:
+        title: "Complete Login and Verify Access"
+        detailed_action:
+          - "Wait for Salesforce home page to load completely (may take 10-15 seconds)"
+          - "Verify that the Salesforce header navigation is visible"
+          - "Check that the user profile name appears in the top-right corner"
+          - "Confirm that the App Launcher (9-dot grid) is accessible"
+          - "Verify that standard Salesforce tabs (Home, Leads, Accounts, etc.) are present"
+        expected_result:
+          - "Salesforce home page loads successfully"
+          - "User is fully authenticated and logged in"
+          - "All navigation elements are functional"
+          - "User has appropriate permissions and access"
+        validation_checkpoints:
+          - "Page URL shows Salesforce domain (not login page)"
+          - "User name \"Tracy Berry\" or similar appears in profile area"
+          - "Navigation tabs are clickable and responsive"
+          - "No session timeout or authentication warnings appear"
+
+    phase_2_open_opportunity_section:
+      name: "OPEN OPPORTUNITY SECTION (openOpportunity)"
+
+      step_9:
+        title: "Navigate to Opportunities Module"
+        detailed_action:
+          - "Look for the \"Opportunities\" tab in the main navigation bar"
+          - "If not visible, click on the App Launcher (9-dot grid icon) in the top-left"
+          - "In the App Launcher search, type \"Opportunities\" to find the module"
+          - "Click on \"Opportunities\" from the search results or navigation menu"
+          - "Wait for the Opportunities list view to load completely"
+        expected_result:
+          - "Opportunities module loads successfully"
+          - "Default list view shows existing opportunities (if any)"
+          - "Page header shows \"Opportunities\" title"
+          - "Standard opportunity actions are available (New, Import, etc.)"
+        validation_checkpoints:
+          - "URL changes to include \"Opportunity\" in the path"
+          - "List view displays properly with column headers"
+          - "\"New\" button is visible and enabled for creating opportunities"
+
+      step_10:
+        title: "Verify Opportunities List View"
+        detailed_action:
+          - "Examine the opportunities list to understand current data"
+          - "Check the list view controls (filters, search, view selector)"
+          - "Verify that column headers are displayed (Name, Amount, Close Date, Stage, etc.)"
+          - "Note any existing opportunities and their current stages"
+          - "Confirm that the page is fully loaded with no spinning indicators"
+        expected_result:
+          - "Opportunities list view displays properly formatted data"
+          - "All standard columns are visible and properly aligned"
+          - "View controls (search, filters) are functional"
+          - "Page performance is acceptable without lag"
+        validation_checkpoints:
+          - "Column sorting works when clicking column headers"
+          - "Search functionality is available at the top of the list"
+          - "View selector shows different list view options"
+
+    phase_3_create_new_opportunity:
+      name: "CREATE NEW OPPORTUNITY (Create_new_oppo)"
+
+      step_11:
+        title: "Initiate New Opportunity Creation"
+        detailed_action:
+          - "Locate the \"New\" button in the opportunities list view (usually top-right area)"
+          - "Verify the button is enabled and accessible"
+          - "Click the \"New\" button to start opportunity creation process"
+          - "Wait for the New Opportunity form to load completely"
+          - "Verify that the form layout appears correctly with all required fields"
+        expected_result:
+          - "New Opportunity creation form opens"
+          - "Form displays in modal dialog or full-page layout"
+          - "Required fields are marked with red asterisks (*)"
+          - "Form is ready for data input"
+        validation_checkpoints:
+          - "Page title or header shows \"New Opportunity\""
+          - "Form fields are properly labeled and accessible"
+          - "Save and Cancel buttons are visible at bottom of form"
+
+      step_12:
+        title: "Enter Opportunity Name"
+        detailed_action:
+          - "Locate the \"Opportunity Name\" field (usually first field, marked as required)"
+          - "Click in the field to focus the cursor"
+          - "Type \"QA_TestCase\" as the opportunity name"
+          - "Verify the text appears correctly as you type"
+          - "Ensure the field accepts the input without formatting issues"
+        expected_result:
+          - "Opportunity name is entered successfully"
+          - "Field accepts alphanumeric characters and underscores"
+          - "Text displays clearly in the input field"
+          - "Required field validation is satisfied"
+        validation_checkpoints:
+          - "Field shows \"QA_TestCase\" exactly as entered"
+          - "No character limits are exceeded"
+          - "Red asterisk indicator (if present) remains or disappears appropriately"
+
+      step_13:
+        title: "Select Account Association"
+        detailed_action:
+          - "Find the \"Account Name\" field (required field for opportunity)"
+          - "Click on the account lookup field or search icon"
+          - "Type \"Test Business Account\" in the search field"
+          - "Wait for search results to appear (may take 2-3 seconds)"
+          - "Select the appropriate account from the dropdown results"
+          - "If account doesn't exist, note this for account creation process"
+        expected_result:
+          - "Account lookup field opens search interface"
+          - "Search returns relevant account matches"
+          - "Selected account populates the field correctly"
+          - "Account relationship is established for the opportunity"
+        validation_checkpoints:
+          - "Account name appears in the field after selection"
+          - "Account lookup icon shows account is properly linked"
+          - "No error messages about account access or permissions"
+
+      step_14:
+        title: "Set Opportunity Amount"
+        detailed_action:
+          - "Locate the \"Amount\" field in the opportunity form"
+          - "Click in the amount field to position the cursor"
+          - "Enter \"50000\" (for $50,000) in the amount field"
+          - "Verify the system formats the number correctly (adds commas, currency symbol)"
+          - "Confirm the amount appears as expected"
+        expected_result:
+          - "Amount is entered successfully in the designated field"
+          - "System applies appropriate currency formatting"
+          - "Number displays as $50,000.00 or similar format"
+          - "Field validation accepts the numeric input"
+        validation_checkpoints:
+          - "Currency symbol appears correctly ($ for USD)"
+          - "Decimal places are handled appropriately"
+          - "No error messages about invalid amount format"
+
+      step_15:
+        title: "Set Close Date"
+        detailed_action:
+          - "Find the \"Close Date\" field (required field)"
+          - "Click on the date field to open the date picker"
+          - "Navigate to a date approximately 30 days from current date"
+          - "Select the target close date by clicking on the calendar"
+          - "Verify the selected date appears correctly in the field format"
+        expected_result:
+          - "Date picker opens when field is clicked"
+          - "Calendar navigation works properly (month/year selection)"
+          - "Selected date populates the field in correct format"
+          - "Date is within acceptable business parameters"
+        validation_checkpoints:
+          - "Date appears in MM/DD/YYYY or DD/MM/YYYY format (based on org settings)"
+          - "Date picker closes after selection"
+          - "No error messages about invalid date selection"
+
+      step_16:
+        title: "Select Opportunity Stage"
+        detailed_action:
+          - "Locate the \"Stage\" field (required field with dropdown)"
+          - "Click on the stage dropdown to view available options"
+          - "Review the available stages in the sales process"
+          - "Select an appropriate initial stage (e.g., \"Prospecting\", \"Qualification\")"
+          - "Verify the selected stage appears in the field"
+        expected_result:
+          - "Stage dropdown displays all available sales process stages"
+          - "Stages are listed in logical progression order"
+          - "Selected stage populates the field correctly"
+          - "Stage selection is consistent with opportunity type"
+        validation_checkpoints:
+          - "Dropdown includes expected stages for the sales process"
+          - "Selected stage is appropriate for a new opportunity"
+          - "No access errors for stage selection"
+
+      step_17:
+        title: "Add Additional Opportunity Details (Optional)"
+        detailed_action:
+          - "Review optional fields such as \"Lead Source\", \"Type\", \"Description\""
+          - "Fill in relevant information if required by business process"
+          - "For \"Lead Source\", select appropriate source (e.g., \"Web\", \"Phone Inquiry\")"
+          - "For \"Type\", select relevant type (e.g., \"New Business\", \"Existing Business\")"
+          - "Add description if needed for tracking purposes"
+        expected_result:
+          - "Optional fields accept input appropriately"
+          - "Dropdown fields show relevant options"
+          - "Text fields accept free-form input"
+          - "All entered data is retained in the form"
+        validation_checkpoints:
+          - "Picklist values are relevant to business context"
+          - "Text areas allow sufficient character input"
+          - "No mandatory validation on optional fields"
+
+      step_18:
+        title: "Save the New Opportunity"
+        detailed_action:
+          - "Review all entered information for accuracy"
+          - "Ensure all required fields (marked with *) are completed"
+          - "Locate the \"Save\" button at the bottom of the form"
+          - "Click \"Save\" to create the opportunity record"
+          - "Wait for the save process to complete (may show loading indicator)"
+        expected_result:
+          - "Opportunity is saved successfully to the database"
+          - "User is redirected to the opportunity detail page"
+          - "Success message appears confirming creation"
+          - "Opportunity appears in the opportunities list view"
+        validation_checkpoints:
+          - "No validation error messages appear"
+          - "Page URL changes to show the new opportunity ID"
+          - "Opportunity detail page displays all entered information correctly"
+
+    phase_4_stage_check_and_validation:
+      name: "STAGE CHECK AND VALIDATION (StageCheck_TestCase_12)"
+
+      step_19:
+        title: "Verify Opportunity Detail Page"
+        detailed_action:
+          - "Confirm that the opportunity detail page has loaded completely"
+          - "Verify that the opportunity name \"QA_TestCase\" appears in the page header"
+          - "Check that all previously entered information is displayed correctly"
+          - "Review the opportunity record layout and available related lists"
+          - "Confirm that the current stage is displayed prominently"
+        expected_result:
+          - "Opportunity detail page displays all information accurately"
+          - "Page layout is properly formatted and readable"
+          - "Related lists (if any) are accessible"
+          - "Current stage is clearly visible"
+        validation_checkpoints:
+          - "Opportunity ID is generated and visible"
+          - "Created date and time are recorded"
+          - "Owner information shows current user"
+          - "All custom fields display correctly"
+
+      step_20:
+        title: "Navigate to Contact Roles Section"
+        detailed_action:
+          - "Scroll down on the opportunity detail page to find related lists"
+          - "Locate the \"Contact Roles\" related list section"
+          - "If Contact Roles section is not visible, check for \"Related\" tab"
+          - "Click on \"Contact Roles\" section or related list"
+          - "Verify that the Contact Roles interface loads properly"
+        expected_result:
+          - "Contact Roles section is accessible and functional"
+          - "Interface allows for adding new contact roles"
+          - "Any existing contact roles are displayed"
+          - "\"New\" or \"Add Contact Role\" button is visible"
+        validation_checkpoints:
+          - "Contact Roles related list shows proper column headers"
+          - "Add/Edit functionality is available and enabled"
+          - "Related list displays without errors"
+
+      step_21:
+        title: "Add Primary Contact Role"
+        detailed_action:
+          - "Click \"New\" or \"Add Contact Role\" button in the Contact Roles section"
+          - "Wait for the contact role creation form to appear"
+          - "Search for and select an appropriate contact from the contact lookup"
+          - "If no suitable contact exists, note this for contact creation process"
+          - "Select \"Decision Maker\" as the role from the role dropdown"
+        expected_result:
+          - "Contact role creation interface opens successfully"
+          - "Contact lookup field allows searching for contacts"
+          - "Role dropdown shows standard contact role options"
+          - "Selected contact and role are properly captured"
+        validation_checkpoints:
+          - "Contact search returns relevant results"
+          - "Role picklist includes \"Decision Maker\" option"
+          - "Primary checkbox (if available) can be selected"
+
+      step_22:
+        title: "Save Contact Role Assignment"
+        detailed_action:
+          - "Verify that contact and role selections are correct"
+          - "Mark as \"Primary\" contact role if option is available"
+          - "Click \"Save\" button to create the contact role record"
+          - "Wait for the save operation to complete"
+          - "Verify that the contact role appears in the related list"
+        expected_result:
+          - "Contact role is saved successfully"
+          - "Contact appears in the Contact Roles related list"
+          - "Role assignment is displayed correctly"
+          - "Primary indicator shows if applicable"
+        validation_checkpoints:
+          - "Contact role record shows correct contact name"
+          - "Role field displays \"Decision Maker\""
+          - "Primary flag is set appropriately"
+
+    phase_5_step_wise_stage_verification:
+      name: "STEP-WISE STAGE VERIFICATION (CheckStageStepVise)"
+
+      step_23:
+        title: "Verify Current Stage Status"
+        detailed_action:
+          - "Return to the main opportunity record view"
+          - "Locate the current stage field on the opportunity"
+          - "Note the current stage value and any stage indicators"
+          - "Check if stage progress indicators or path are visible"
+          - "Verify that stage information is consistent across the page"
+        expected_result:
+          - "Current stage is clearly displayed and accurate"
+          - "Stage information is consistent in all locations"
+          - "Any stage progress indicators show correct position"
+          - "Stage-related fields are populated appropriately"
+        validation_checkpoints:
+          - "Stage field shows the initially selected stage"
+          - "No conflicting stage information appears"
+          - "Stage probability (if shown) is appropriate for the stage"
+
+      step_24:
+        title: "Access Stage Progression Controls"
+        detailed_action:
+          - "Look for \"Edit\" button or stage progression controls on the opportunity"
+          - "If stage path is visible, examine the available stage options"
+          - "Click \"Edit\" to access opportunity editing mode"
+          - "Locate the Stage field in the edit form"
+          - "Verify that stage dropdown shows progression options"
+        expected_result:
+          - "Edit functionality is accessible for opportunity modification"
+          - "Stage field is editable and shows current selection"
+          - "Dropdown includes next logical stages in the sales process"
+          - "Edit form maintains all previously entered data"
+        validation_checkpoints:
+          - "Edit mode loads without errors"
+          - "All fields retain their previously saved values"
+          - "Stage field shows appropriate progression options"
+
+      step_25:
+        title: "Progress to Next Stage"
+        detailed_action:
+          - "In the edit form, click on the Stage dropdown field"
+          - "Review available stage options for progression"
+          - "Select the next logical stage in the sales process (e.g., from \"Prospecting\" to \"Qualification\")"
+          - "Update any stage-required fields that appear"
+          - "Verify that the new stage selection is captured"
+        expected_result:
+          - "Stage progression is allowed to next logical stage"
+          - "Any additional required fields for the new stage are presented"
+          - "Stage change is captured in the form"
+          - "No validation errors prevent stage progression"
+        validation_checkpoints:
+          - "New stage appears in the dropdown selection"
+          - "Required stage fields (if any) are marked appropriately"
+          - "Stage progression follows business logic rules"
+
+      step_26:
+        title: "Save Stage Progression"
+        detailed_action:
+          - "Review all changes made during the edit session"
+          - "Ensure any new stage-required fields are completed"
+          - "Click \"Save\" button to commit the stage change"
+          - "Wait for the save operation to complete"
+          - "Verify that the opportunity detail page reflects the new stage"
+        expected_result:
+          - "Stage change is saved successfully to the opportunity"
+          - "Opportunity detail page shows updated stage information"
+          - "Any stage-related field updates are preserved"
+          - "Success confirmation appears"
+        validation_checkpoints:
+          - "Stage field shows the newly selected stage"
+          - "Last modified date and user are updated"
+          - "No error messages during save operation"
+
+    phase_6_stage_verification_and_validation:
+      name: "STAGE VERIFICATION AND VALIDATION (verify_stage)"
+
+      step_27:
+        title: "Comprehensive Stage Verification"
+        detailed_action:
+          - "Navigate back to the opportunity list view to see the updated record"
+          - "Locate the \"QA_TestCase\" opportunity in the list"
+          - "Verify that the stage column shows the updated stage"
+          - "Click on the opportunity name to return to the detail page"
+          - "Confirm that all stage-related information is consistent"
+        expected_result:
+          - "Opportunity list view reflects the stage change"
+          - "Detail page consistently shows the new stage"
+          - "All stage-related fields are properly updated"
+          - "Stage progression is recorded in opportunity history"
+        validation_checkpoints:
+          - "List view stage column matches detail page"
+          - "Stage probability (if applicable) is updated"
+          - "Opportunity history shows stage change record"
+
+      step_28:
+        title: "Verify Stage-Related Field Updates"
+        detailed_action:
+          - "Review all fields that may be influenced by stage changes"
+          - "Check if probability, forecast category, or other fields updated automatically"
+          - "Verify that stage-specific page layouts or field visibility changes applied"
+          - "Review any workflow rules or automation that may have triggered"
+          - "Confirm that all related data is consistent with the new stage"
+        expected_result:
+          - "Stage-dependent fields are updated appropriately"
+          - "Page layout reflects any stage-specific configurations"
+          - "Automated processes (if any) have executed successfully"
+          - "Data integrity is maintained across all related fields"
+        validation_checkpoints:
+          - "Probability field matches stage-appropriate percentage"
+          - "Forecast category aligns with stage requirements"
+          - "No orphaned or inconsistent data remains"
+
+    phase_7_leader_edit_and_final_validation:
+      name: "LEADER EDIT AND FINAL VALIDATION (commitLeaderEdit)"
+
+      step_29:
+        title: "Access Advanced Opportunity Management"
+        detailed_action:
+          - "Navigate to the opportunity detail page if not already there"
+          - "Look for advanced editing options or leadership assignment fields"
+          - "Check for opportunity team or partner-related functionality"
+          - "Verify access to opportunity splitting or territory assignment features"
+          - "Review any advanced opportunity configuration options"
+        expected_result:
+          - "Advanced opportunity features are accessible as appropriate"
+          - "Leadership or team assignment options are available if configured"
+          - "Opportunity territory or ownership can be managed"
+          - "All advanced features function without errors"
+        validation_checkpoints:
+          - "Opportunity team section is available if configured"
+          - "Territory assignment reflects organizational rules"
+          - "Ownership changes (if made) are properly recorded"
+
+      step_30:
+        title: "Final Opportunity Validation and Testing"
+        detailed_action:
+          - "Perform a comprehensive review of the entire opportunity record"
+          - "Verify that all data entered throughout the test is accurate and complete"
+          - "Check that all stage progressions are properly recorded in the history"
+          - "Confirm that contact roles, account relationships, and other associations are correct"
+          - "Test any additional functionality specific to the opportunity record type"
+        expected_result:
+          - "Complete opportunity record is accurate and comprehensive"
+          - "All relationships and associations function properly"
+          - "Stage progression history is complete and accurate"
+          - "Opportunity meets all business requirements and validation rules"
+        validation_checkpoints:
+          - "All required fields contain appropriate data"
+          - "Related records (account, contacts) are properly linked"
+          - "Opportunity history shows complete audit trail of changes"
+          - "Record meets all organizational data quality standards"
+
+      step_31:
+        title: "Generate and Verify Reports (if applicable)"
+        detailed_action:
+          - "Navigate to the Reports section of Salesforce"
+          - "Look for opportunity-related reports or create a simple opportunity report"
+          - "Verify that the \"QA_TestCase\" opportunity appears in relevant reports"
+          - "Check that all opportunity data is reportable and accurate"
+          - "Confirm that stage changes are reflected in stage progression reports"
+        expected_result:
+          - "Opportunity data is properly reportable"
+          - "All fields and relationships appear correctly in reports"
+          - "Stage progression data is available for analysis"
+          - "Reports reflect real-time opportunity information"
+        validation_checkpoints:
+          - "Opportunity appears in standard opportunity reports"
+          - "Custom fields (if any) are reportable"
+          - "Stage history is available for reporting"
+
+      step_32:
+        title: "Test Opportunity Search and Visibility"
+        detailed_action:
+          - "Use the global search function to search for \"QA_TestCase\""
+          - "Verify that the opportunity appears in search results"
+          - "Test list view filters to ensure opportunity is discoverable"
+          - "Check that opportunity appears in recently viewed items"
+          - "Confirm appropriate visibility based on sharing rules"
+        expected_result:
+          - "Opportunity is discoverable through search functionality"
+          - "List view filters work correctly to show the opportunity"
+          - "Recently viewed lists include the opportunity"
+          - "Sharing and visibility rules are properly applied"
+        validation_checkpoints:
+          - "Global search returns the opportunity as a result"
+          - "List view filtering includes the opportunity when appropriate"
+          - "Recently viewed items show the opportunity"
+
+    final_validation_and_cleanup:
+      name: "FINAL VALIDATION AND CLEANUP"
+
+      step_33:
+        title: "Complete End-to-End Validation"
+        detailed_action:
+          - "Navigate through all major sections of the opportunity record one final time"
+          - "Verify that all test objectives have been met successfully"
+          - "Check that no errors or inconsistencies remain in the record"
+          - "Confirm that all business process requirements have been satisfied"
+          - "Document any observations or issues encountered during testing"
+        expected_result:
+          - "All test objectives are completely satisfied"
+          - "Opportunity record is fully functional and complete"
+          - "No technical errors or data inconsistencies remain"
+          - "Test case execution is successful and complete"
+        validation_checkpoints:
+          - "All required functionality has been tested successfully"
+          - "Test data is complete and accurate"
+          - "No unresolved issues or errors remain"
+
+      step_34:
+        title: "Test Case Completion and Documentation"
+        detailed_action:
+          - "Document the final state of the opportunity record"
+          - "Note the opportunity ID for future reference"
+          - "Record any deviations from expected behavior"
+          - "Capture screenshots of key stages if required for documentation"
+          - "Clean up test data if required by organizational policy"
+        expected_result:
+          - "Test case execution is fully documented"
+          - "Test results are clearly recorded"
+          - "Any issues or observations are properly noted"
+          - "Test environment is left in appropriate state"
+        validation_checkpoints:
+          - "All test steps have been completed successfully"
+          - "Test results meet acceptance criteria"
+          - "Documentation is complete and accurate"
+
+  expected_final_result:
+    - "QA_TestCase opportunity is successfully created with all required information"
+    - "Opportunity progression through multiple stages is validated and working correctly"
+    - "Contact roles are properly assigned and functional"
+    - "All opportunity-related functionality is tested and validated"
+    - "Stage progression history is complete and accurate"
+    - "Opportunity data is reportable and searchable"
+    - "All business process requirements are satisfied"
+
+  success_criteria:
+    login_process: "User successfully authenticates to Salesforce environment"
+    navigation: "Opportunity module is accessible and functional"
+    creation: "New opportunity is created with complete and accurate data"
+    stage_management: "Opportunity stages can be progressed and validated"
+    contact_roles: "Contact roles can be added and managed effectively"
+    data_integrity: "All data relationships and validations work correctly"
+    reporting: "Opportunity data is properly reportable and searchable"
+    audit_trail: "Complete history of changes is maintained"
+
+  test_environment:
+    browser: "Chrome (latest version)"
+    environment: "Freshworks UAT Sandbox"
+    salesforce_org: "freshworks--uat.sandbox.my.salesforce.com"
+    user_profile: "Standard User with Opportunity management permissions"
+    data_access: "Full access to Opportunities, Accounts, and Contacts"
+
+  notes_and_considerations:
+    performance: "Ensure stable internet connection throughout the lengthy test process"
+    data_persistence: "Verify that all data changes persist correctly across sessions"
+    error_handling: "If any step fails, capture detailed screenshots and error messages"
+    browser_compatibility: "Test should work consistently in Chrome browser"
+    user_permissions: "Verify user has appropriate permissions for all tested functionality"
+    business_rules: "Ensure all opportunity progression follows organizational business rules"
+    integration_points: "Check that all related objects (Accounts, Contacts) integrate properly"
+
+  risk_factors:
+    - "Network connectivity issues during lengthy test execution"
+    - "Session timeouts during extended testing periods"
+    - "Data validation rules that may restrict certain test scenarios"
+    - "Browser performance issues with complex Salesforce page layouts"
+    - "Permission or sharing rule issues affecting data visibility"
+
+  pre_test_checklist:
+    - "Verify Salesforce environment is available and stable"
+    - "Confirm test credentials are valid and have appropriate permissions"
+    - "Ensure Chrome browser is updated to latest version"
+    - "Clear browser cache and cookies before starting test"
+    - "Verify test account and contact data exists for lookup operations"
+    - "Check that opportunity record types and stages are properly configured"
+    - "Confirm that validation rules and workflows are active in test environment"
+
+  post_test_checklist:
+    - "Verify all test data was created successfully"
+    - "Confirm opportunity record meets all business requirements"
+    - "Check that audit trails and history are complete"
+    - "Validate that reports include the test opportunity correctly"
+    - "Document any deviations from expected behavior"
+    - "Clean up test data if required by organizational policy"
+    - "Record test completion time and any performance observations"

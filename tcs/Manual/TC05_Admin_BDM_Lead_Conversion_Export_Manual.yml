@@ -1,0 +1,332 @@
+---
+test_case:
+  id: "TC05_Admin_BDM_Lead_Conversion_Export_001"
+  title: "Admin and BDM Lead Conversion and Export Workflow - User Impersonation and Data Export Process"
+
+  test_objective: |
+    Verify that an Admin user can successfully log into Salesforce, navigate to leads, 
+    perform user impersonation to switch to a BDM user context, convert leads into 
+    Account/Contact/Opportunity records, and test the ZoomInfo export functionality 
+    including error handling for different export options.
+
+  prerequisites:
+    - "Valid Admin Salesforce UAT credentials"
+    - "Valid BDM user 'Neha Verma' configured in the system"
+    - "Chrome browser installed"
+    - "Access to Freshworks Salesforce sandbox environment"
+    - "Existing lead 'August 2025' in the system"
+    - "Admin user has Setup and user impersonation permissions"
+    - "ZoomInfo integration configured in the system"
+    - "Employees module access available"
+
+  test_data:
+    url: "https://freshworks--uat.sandbox.lightning.force.com/lightning/r/CampaignMember/00vDG000008vHHnYAM/view"
+    admin_username: "udayasree.annavaram@vnd.freshworks.com.uat"
+    admin_password: "Salesforce@0001"
+    target_lead: "August 2025"
+    impersonation_user: "Neha Verma"
+    setup_url: "https://freshworks--uat.sandbox.my.salesforce-setup.com/lightning/setup/SetupOneHome/home"
+    converted_status: "Converted"
+
+  test_steps:
+    phase_1_admin_login_and_lead_access:
+      name: "Admin Login and Lead Navigation"
+      
+      step_1:
+        title: "Navigate to Salesforce Campaign Member URL"
+        action: "Open Chrome browser and navigate to 'https://freshworks--uat.sandbox.lightning.force.com/lightning/r/CampaignMember/00vDG000008vHHnYAM/view'"
+        expected_result: "Salesforce login page loads with the specified Campaign Member URL"
+
+      step_2:
+        title: "Enter Admin username"
+        action: "Locate the username input field (input#username) and enter 'udayasree.annavaram@vnd.freshworks.com.uat'"
+        expected_result: "Admin username is entered correctly in the username field"
+
+      step_3:
+        title: "Enter Admin password"
+        action: "Locate the password input field (input#password) and enter 'Salesforce@0001'"
+        expected_result: "Admin password is entered and masked with asterisks in the password field"
+
+      step_4:
+        title: "Login to Salesforce system"
+        action: "Click the 'Login' button (input#Login)"
+        expected_result: "Admin user is successfully logged into Salesforce and redirected to the Campaign Member page"
+
+      step_5:
+        title: "Navigate to Leads section"
+        action: "Click on the 'Leads' tab/link (a[title='Leads'])"
+        expected_result: "Leads section opens and displays the list of available leads"
+        wait_time: "1 second"
+
+      step_6:
+        title: "Select target lead 'August 2025'"
+        action: "Locate and click on the first occurrence of lead titled 'August 2025' using XPath //a[@title='August 2025'].first()"
+        expected_result: "Lead detail page for 'August 2025' opens successfully"
+
+    phase_2_setup_and_user_impersonation:
+      name: "Access Setup and Perform User Impersonation"
+
+      step_7:
+        title: "Navigate to Salesforce Setup"
+        action: "Navigate directly to Setup URL: 'https://freshworks--uat.sandbox.my.salesforce-setup.com/lightning/setup/SetupOneHome/home'"
+        expected_result: "Salesforce Setup home page loads successfully"
+
+      step_8:
+        title: "Search for Users in Quick Find"
+        action: "Locate the 'Quick Find' search box using getByPlaceholder('Quick Find') and enter 'Users'"
+        expected_result: "Users is entered in the Quick Find search field"
+
+      step_9:
+        title: "Press Enter to search"
+        action: "Press Enter key in the filter box input field using XPath //input[@class='filter-box input']"
+        expected_result: "Search results are displayed for Users"
+
+      step_10:
+        title: "Select Users from search results"
+        action: "Click on the 8th tree item using XPath (//div[@class='slds-tree__item item'])[8]"
+        expected_result: "Users section is selected and Users management page loads"
+
+      step_11:
+        title: "Search for target user 'Neha Verma'"
+        action: "Locate the 'Search Setup' input field using XPath //input[@title='Search Setup'] and enter 'Neha Verma'"
+        expected_result: "Search is performed for user 'Neha Verma'"
+
+      step_12:
+        title: "Select Neha Verma from search results"
+        action: "Click on 'Neha Verma' span using XPath //span[@title='Neha Verma']"
+        expected_result: "Neha Verma user detail page opens"
+
+      step_13:
+        title: "Access Users iframe"
+        action: "Switch context to the Users iframe using frameLocator('iframe[title=\"Users\"]')"
+        expected_result: "Context is switched to Users iframe for user management operations"
+
+      step_14:
+        title: "Wait for user impersonation setup"
+        action: "Wait for 5 seconds for the iframe content to fully load"
+        expected_result: "User impersonation interface is fully loaded and ready"
+        wait_time: "5 seconds"
+
+      step_15:
+        title: "Access User impersonation iframe"
+        action: "Switch context to the User impersonation iframe using frameLocator('iframe[title=\"User: Neha Verma ~ Salesforce - Unlimited Edition\"]')"
+        expected_result: "Context is switched to Neha Verma impersonation iframe"
+
+      step_16:
+        title: "Initiate user impersonation"
+        action: "Click the first 'Login' button in the user impersonation frame using getByRole('button', { name: 'Login' }).first()"
+        expected_result: "User impersonation process is initiated for Neha Verma"
+
+      step_17:
+        title: "Verify successful impersonation"
+        action: "Locate and verify the 'Log out as Neha Verma' link using getByRole('link', { name: 'Log out as Neha Verma' })"
+        expected_result: "Impersonation is successful and 'Log out as Neha Verma' link is visible"
+        wait_time: "3 seconds"
+        validation: "Link should be visible confirming successful user impersonation"
+
+    phase_3_lead_conversion_workflow:
+      name: "Convert Lead to Account, Contact, and Opportunity"
+
+      step_18:
+        title: "Return to Leads section"
+        action: "Click on the 'Leads' tab/link (a[title='Leads']) to navigate back to leads"
+        expected_result: "Leads section opens while impersonating Neha Verma"
+        wait_time: "1 second"
+
+      step_19:
+        title: "Select lead for conversion"
+        action: "Click on the first lead in the table using 'table tr:first-child a'"
+        expected_result: "Lead detail page opens for the selected lead"
+
+      step_20:
+        title: "Initiate lead conversion"
+        action: "Click the 'Convert' button using button:has-text('Convert')"
+        expected_result: "Lead conversion dialog/modal opens"
+
+      step_21:
+        title: "Select converted status dropdown"
+        action: "Click on the converted status dropdown using 'select#convertedStatus'"
+        expected_result: "Converted status dropdown options are displayed"
+
+      step_22:
+        title: "Set status to 'Converted'"
+        action: "Select 'Converted' option from the dropdown using selectOption with label: 'Converted'"
+        expected_result: "Status is set to 'Converted' in the dropdown field"
+
+      step_23:
+        title: "Complete lead conversion"
+        action: "Click the 'Convert' button to finalize conversion using button:has-text('Convert')"
+        expected_result: "Lead is successfully converted to Account, Contact, and Opportunity records"
+        wait_time: "2 seconds"
+
+    phase_4_account_and_zoominfo_navigation:
+      name: "Navigate to Account and Access ZoomInfo Features"
+
+      step_24:
+        title: "Navigate to Accounts section"
+        action: "Click on the 'Accounts' tab/link (a[title='Accounts'])"
+        expected_result: "Accounts section opens and displays converted account records"
+        wait_time: "1 second"
+
+      step_25:
+        title: "Open related account record"
+        action: "Click on the first account in the table using 'table tr:first-child a'"
+        expected_result: "Account detail page opens for the converted account"
+
+      step_26:
+        title: "Navigate to ZoomInfo tab"
+        action: "Click on the 'ZoomInfo' tab using (a[title='ZoomInfo'])"
+        expected_result: "ZoomInfo tab is activated and ZoomInfo integration features are displayed"
+        wait_time: "1 second"
+
+      step_27:
+        title: "Access Employees section"
+        action: "Click on the 'Employees' tab using (a[title='Employees'])"
+        expected_result: "Employees section opens within ZoomInfo showing employee data"
+        wait_time: "1 second"
+
+    phase_5_export_functionality_testing:
+      name: "Test Export Options and Error Handling"
+
+      step_28:
+        title: "Access Export functionality"
+        action: "Click on the 'Export' button using button:has-text('Export')"
+        expected_result: "Export options menu or dialog is displayed"
+        wait_time: "1 second"
+
+      step_29:
+        title: "Attempt Export Lead operation"
+        action: "Click on 'Export Lead' button using button:has-text('Export Lead')"
+        expected_result: "Export Lead operation is initiated"
+
+      step_30:
+        title: "Verify error message for Export Lead"
+        action: "Locate and verify the error message using page.locator('text=Error')"
+        expected_result: "Error message is displayed indicating Export Lead operation failed or is not allowed"
+        validation: "Error message should be visible with text containing 'Error'"
+
+      step_31:
+        title: "Attempt Export Contact operation"
+        action: "Click on 'Export Contact' button using button:has-text('Export Contact')"
+        expected_result: "Export Contact operation is initiated successfully or shows appropriate response"
+
+  expected_final_result:
+    - "Admin user successfully logs into Salesforce"
+    - "User impersonation to 'Neha Verma' is completed successfully"
+    - "Lead 'August 2025' is successfully converted to Account, Contact, and Opportunity"
+    - "Account record is accessible and ZoomInfo integration is functional"
+    - "Export Lead operation properly shows error message as expected"
+    - "Export Contact operation is accessible and functions correctly"
+    - "User impersonation context is maintained throughout the workflow"
+
+  test_environment:
+    browser: "Chrome"
+    environment: "Freshworks UAT Sandbox"
+    salesforce_org: "freshworks--uat.sandbox.lightning.force.com"
+    setup_environment: "freshworks--uat.sandbox.my.salesforce-setup.com"
+    user_roles: "Admin (Primary), BDM (Impersonated - Neha Verma)"
+
+  validation_points:
+    - "Admin login successful with correct credentials"
+    - "Lead navigation and selection works correctly"
+    - "Setup access and user search functionality operational"
+    - "User impersonation process completes successfully"
+    - "Impersonation verification link appears"
+    - "Lead conversion workflow functions properly"
+    - "Account, Contact, and Opportunity creation verified"
+    - "ZoomInfo tab accessibility confirmed"
+    - "Employees section within ZoomInfo accessible"
+    - "Export functionality error handling working correctly"
+    - "Export Lead shows expected error message"
+    - "Export Contact operation accessibility verified"
+
+  error_handling_scenarios:
+    export_lead_error:
+      scenario: "Attempting to export lead data through ZoomInfo"
+      expected_behavior: "System displays error message indicating operation failure or restriction"
+      user_action: "Proceed with alternative export options"
+    
+    user_impersonation_verification:
+      scenario: "Verifying successful user impersonation"
+      expected_behavior: "Log out as Neha Verma link becomes visible"
+      user_action: "Continue with workflow in impersonated user context"
+
+  notes:
+    - "Test requires stable internet connection throughout execution"
+    - "Screenshots should be captured at each major step for documentation"
+    - "User impersonation requires appropriate admin permissions"
+    - "Pay attention to iframe context switching for user management"
+    - "ZoomInfo integration must be properly configured for export testing"
+    - "Export error handling is expected behavior and should be documented"
+    - "Lead conversion creates multiple related records that should be verified"
+    - "Timing is crucial for iframe loading and context switching"
+
+  technical_details:
+    xpath_locators_used:
+      - "//a[@title='August 2025'].first() - Lead selection (first occurrence)"
+      - "//input[@class='filter-box input'] - Search filter input"
+      - "(//div[@class='slds-tree__item item'])[8] - Users section selection"
+      - "//input[@title='Search Setup'] - Setup search input"
+      - "//span[@title='Neha Verma'] - User selection"
+
+    css_selectors_used:
+      - "input#username - Username field"
+      - "input#password - Password field" 
+      - "input#Login - Login button"
+      - "a[title='Leads'] - Leads navigation"
+      - "a[title='Accounts'] - Accounts navigation"
+      - "a[title='ZoomInfo'] - ZoomInfo tab"
+      - "a[title='Employees'] - Employees section"
+      - "select#convertedStatus - Status dropdown"
+      - "table tr:first-child a - First table row link"
+      - "button:has-text('Convert') - Convert button"
+      - "button:has-text('Export') - Export button"
+      - "button:has-text('Export Lead') - Export Lead button"
+      - "button:has-text('Export Contact') - Export Contact button"
+
+    iframe_selectors_used:
+      - "iframe[title='Users'] - Users management iframe"
+      - "iframe[title='User: Neha Verma ~ Salesforce - Unlimited Edition'] - User impersonation iframe"
+
+    playwright_methods_used:
+      - "page.goto() - Direct navigation to URLs"
+      - "page.fill() - Input field population"
+      - "page.click() - Element clicking"
+      - "page.waitForTimeout() - Explicit wait timing"
+      - "page.locator() - Element location"
+      - "page.getByPlaceholder() - Placeholder-based selection"
+      - "page.getByRole() - Role-based element selection"
+      - "page.frameLocator() - Iframe context switching"
+      - "page.selectOption() - Dropdown option selection"
+      - "expect().toBeVisible() - Visibility verification"
+
+    wait_times_and_timing:
+      - "1 second - Navigation wait times"
+      - "2 seconds - Lead conversion processing"
+      - "3 seconds - User impersonation verification"
+      - "5 seconds - Iframe content loading"
+
+  regression_testing_scope:
+    - "Admin user authentication and authorization"
+    - "User impersonation functionality"
+    - "Lead conversion workflow"
+    - "Account, Contact, and Opportunity record creation"
+    - "ZoomInfo integration and navigation"
+    - "Export functionality and error handling"
+    - "Iframe context management"
+    - "Setup page navigation and user management"
+    - "Cross-module navigation maintenance"
+
+  security_considerations:
+    - "User impersonation requires appropriate admin privileges"
+    - "Setup access should be restricted to authorized personnel"
+    - "Export functionality may have data privacy implications"
+    - "User context switching should maintain audit trails"
+    - "Lead conversion creates multiple records requiring proper permissions"
+
+  data_dependencies:
+    - "Existing lead 'August 2025' required in system"
+    - "User 'Neha Verma' must be configured and active"
+    - "ZoomInfo integration must be enabled"
+    - "Appropriate object permissions for Account, Contact, Opportunity creation"
+    - "Export functionality configuration dependencies"

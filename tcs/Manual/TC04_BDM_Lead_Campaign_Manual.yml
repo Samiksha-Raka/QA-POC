@@ -1,0 +1,266 @@
+---
+test_case:
+  id: "TC04_BDM_Lead_Campaign_001"
+  title: "BDM Lead to Campaign Workflow - Add Lead to Campaign and Verify Campaign Member Status"
+
+  test_objective: |
+    Verify that a BDM (Business Development Manager) user can successfully log into Salesforce,
+    navigate to leads, add a lead to an existing campaign, handle duplicate campaign member scenarios,
+    and verify the campaign member status across different views in the system.
+
+  prerequisites:
+    - "Valid BDM Salesforce UAT credentials"
+    - "Chrome browser installed"
+    - "Access to Freshworks Salesforce sandbox environment"
+    - "Existing lead 'August 2025' in the system"
+    - "Existing campaign 'Widgets Webinar (Sample)' in the system"
+    - "BDM user has appropriate permissions for lead and campaign management"
+
+  test_data:
+    url: "https://freshworks--uat.sandbox.lightning.force.com/lightning/r/CampaignMember/00vDG000008vHHnYAM/view"
+    username: "userbdm@freshworks.com.uat"
+    password: "Salesforce@2025"
+    target_lead: "August 2025"
+    target_campaign: "Widgets Webinar (Sample)"
+    expected_status: "Sent"
+
+  test_steps:
+    phase_1_login_and_navigation:
+      name: "Login to Salesforce as BDM User"
+      
+      step_1:
+        title: "Navigate to Salesforce Campaign Member URL"
+        action: "Open Chrome browser and navigate to 'https://freshworks--uat.sandbox.lightning.force.com/lightning/r/CampaignMember/00vDG000008vHHnYAM/view'"
+        expected_result: "Salesforce login page loads with the specified Campaign Member URL"
+
+      step_2:
+        title: "Enter BDM username"
+        action: "Locate the username input field (input#username) and enter 'userbdm@freshworks.com.uat'"
+        expected_result: "Username is entered correctly in the username field"
+
+      step_3:
+        title: "Enter BDM password"
+        action: "Locate the password input field (input#password) and enter 'Salesforce@2025'"
+        expected_result: "Password is entered and masked with asterisks in the password field"
+
+      step_4:
+        title: "Login to Salesforce system"
+        action: "Click the 'Login' button (input#Login)"
+        expected_result: "User is successfully logged into Salesforce and redirected to the Campaign Member page"
+
+    phase_2_first_lead_campaign_addition:
+      name: "Add Lead to Campaign - First Attempt"
+
+      step_5:
+        title: "Navigate to Leads section"
+        action: "Click on the 'Leads' tab/link (a[title='Leads'])"
+        expected_result: "Leads section opens and displays the list of available leads"
+        wait_time: "1 second"
+
+      step_6:
+        title: "Select target lead 'August 2025'"
+        action: "Locate and click on the lead titled 'August 2025' using XPath locator //a[@title='August 2025']"
+        expected_result: "Lead detail page for 'August 2025' opens successfully"
+
+      step_7:
+        title: "Navigate to lead details tab"
+        action: "Click on the flexipage tab item using XPath //a[@id='flexipage_tab__item']"
+        expected_result: "Lead details tab is activated and lead information is displayed"
+
+      step_8:
+        title: "Access Campaign History section"
+        action: "Locate and click on 'Campaign History' section using span:has-text('Campaign History')"
+        expected_result: "Campaign History related list is expanded and visible"
+        wait_time: "1 second"
+
+      step_9:
+        title: "Initiate Add to Campaign process"
+        action: "Click on 'Add to Campaign' button using XPath //div[@title='Add to Campaign'] (select the 2nd occurrence with .nth(1))"
+        expected_result: "Add to Campaign dialog/modal opens"
+
+      step_10:
+        title: "Search for target campaign"
+        action: "Click on the 'Search Campaigns' input field using XPath //input[@title='Search Campaigns']"
+        expected_result: "Campaign search dropdown opens and becomes active"
+
+      step_11:
+        title: "Select 'Widgets Webinar (Sample)' campaign"
+        action: "Click on 'Widgets Webinar (Sample)' option using XPath //div[@title='Widgets Webinar (Sample)']"
+        expected_result: "Campaign 'Widgets Webinar (Sample)' is selected and populated in the search field"
+
+      step_12:
+        title: "Proceed to next step"
+        action: "Click the 'Next' button using XPath //button[text()='Next']"
+        expected_result: "Campaign member configuration page loads"
+
+      step_13:
+        title: "Save campaign member record"
+        action: "Click the 'Save' button using XPath //h2[text()='New Campaign Member']//following::button/span[text()='Save']"
+        expected_result: "Campaign member record is created and lead is successfully added to the campaign"
+
+    phase_3_duplicate_lead_campaign_validation:
+      name: "Verify Duplicate Campaign Member Handling"
+
+      step_14:
+        title: "Return to Leads section"
+        action: "Click on the 'Leads' tab/link (a[title='Leads']) to navigate back"
+        expected_result: "Leads list view is displayed"
+        wait_time: "1 second"
+
+      step_15:
+        title: "Re-select the same lead 'August 2025'"
+        action: "Click on the first occurrence of lead 'August 2025' using XPath //a[@title='August 2025'].first()"
+        expected_result: "Lead detail page for 'August 2025' opens again"
+
+      step_16:
+        title: "Navigate to lead details tab again"
+        action: "Click on the flexipage tab item using XPath //a[@id='flexipage_tab__item']"
+        expected_result: "Lead details tab is activated"
+
+      step_17:
+        title: "Access Campaign History section again"
+        action: "Click on 'Campaign History' section using span:has-text('Campaign History')"
+        expected_result: "Campaign History related list is expanded"
+        wait_time: "1 second"
+
+      step_18:
+        title: "Attempt to add to campaign again"
+        action: "Click on 'Add to Campaign' button using XPath //div[@title='Add to Campaign'] (2nd occurrence)"
+        expected_result: "Add to Campaign dialog opens for duplicate attempt"
+
+      step_19:
+        title: "Search for the same campaign again"
+        action: "Click on 'Search Campaigns' input field using XPath //input[@title='Search Campaigns']"
+        expected_result: "Campaign search dropdown becomes active"
+
+      step_20:
+        title: "Select 'Widgets Webinar (Sample)' campaign again"
+        action: "Click on 'Widgets Webinar (Sample)' option using XPath //div[@title='Widgets Webinar (Sample)']"
+        expected_result: "Same campaign is selected again"
+
+      step_21:
+        title: "Proceed to next step for duplicate"
+        action: "Click the 'Next' button using XPath //button[text()='Next']"
+        expected_result: "Campaign member configuration page loads"
+        wait_time: "5 seconds"
+
+      step_22:
+        title: "Scroll down to view save options"
+        action: "Scroll down by 500 pixels using window.scrollBy(0, 500)"
+        expected_result: "Page scrolls down and additional options become visible"
+
+      step_23:
+        title: "Attempt to save duplicate campaign member"
+        action: "Click the 'Save' button using XPath (//span[text()='Save']).nth(1)"
+        expected_result: "System processes the save attempt"
+
+      step_24:
+        title: "Verify duplicate error message"
+        action: "Locate and verify the error message link using XPath //a[@class='errorsListLink']"
+        expected_result: "Error message 'Already a campaign member.' is displayed"
+        validation: "Text content should exactly match 'Already a campaign member.'"
+
+      step_25:
+        title: "Cancel the duplicate operation"
+        action: "Click the 'Cancel' button using XPath (//span[text()='Cancel']).nth(1)"
+        expected_result: "Add to Campaign dialog is closed and user returns to lead detail page"
+
+    phase_4_campaign_verification:
+      name: "Verify Campaign Member Status from Campaign View"
+
+      step_26:
+        title: "Navigate to Campaigns section"
+        action: "Click on the 'Campaigns' tab/link (a[title='Campaigns'])"
+        expected_result: "Campaigns section opens and displays available campaigns"
+
+      step_27:
+        title: "Access Campaign List View"
+        action: "Click on 'List View' button using button:has-text('List View')"
+        expected_result: "Campaign list view is activated showing all campaigns"
+
+      step_28:
+        title: "Select target campaign 'Widgets Webinar (Sample)'"
+        action: "Click on 'Widgets Webinar (Sample)' campaign using XPath //span[text()='Widgets Webinar (Sample)']"
+        expected_result: "Campaign detail page for 'Widgets Webinar (Sample)' opens"
+        wait_time: "5 seconds"
+
+      step_29:
+        title: "Locate lead in campaign members"
+        action: "Find and click on the 'August 2025' lead in the campaign members table using XPath //tr[contains(., 'Lead') and contains(., 'Sent')]//a[@title='August 2025']"
+        expected_result: "Lead 'August 2025' is located in the campaign members list with 'Sent' status"
+
+      step_30:
+        title: "Verify campaign member status"
+        action: "Verify the status field displays 'Sent' using XPath //span[@class='test-id__field-value slds-form-element__static slds-grow ']//span[text()='Sent']"
+        expected_result: "Campaign member status is confirmed as 'Sent'"
+        validation: "Status text should exactly match 'Sent'"
+
+  expected_final_result:
+    - "BDM user successfully logs into Salesforce"
+    - "Lead 'August 2025' is successfully added to campaign 'Widgets Webinar (Sample)'"
+    - "Duplicate campaign member addition is properly handled with appropriate error message"
+    - "Campaign member status is verified as 'Sent' from both lead and campaign perspectives"
+    - "System maintains data integrity by preventing duplicate campaign memberships"
+
+  test_environment:
+    browser: "Chrome"
+    environment: "Freshworks UAT Sandbox"
+    salesforce_org: "freshworks--uat.sandbox.lightning.force.com"
+    user_role: "BDM (Business Development Manager)"
+
+  validation_points:
+    - "Login successful with BDM credentials"
+    - "Lead navigation and selection works correctly"
+    - "Campaign History section accessible"
+    - "Add to Campaign functionality works for new associations"
+    - "Duplicate detection and error handling functions properly"
+    - "Error message 'Already a campaign member.' displays correctly"
+    - "Campaign member status 'Sent' is visible and verified"
+    - "Cross-navigation between Leads and Campaigns maintains data consistency"
+
+  error_handling_scenarios:
+    duplicate_campaign_member:
+      scenario: "Attempting to add lead to campaign when already a member"
+      expected_behavior: "System displays error 'Already a campaign member.' and prevents duplicate creation"
+      user_action: "Cancel operation and return to lead detail page"
+
+  notes:
+    - "Test requires stable internet connection throughout execution"
+    - "Screenshots should be captured at each major step for documentation"
+    - "Verify all XPath locators are functioning correctly in the current Salesforce version"
+    - "Pay attention to timing - some steps require wait periods for proper loading"
+    - "The test validates both positive flow (successful addition) and negative flow (duplicate handling)"
+    - "Campaign member status verification is crucial for workflow completion"
+    - "BDM user permissions must include access to Leads, Campaigns, and Campaign Members"
+
+  technical_details:
+    xpath_locators_used:
+      - "//a[@title='August 2025'] - Lead selection"
+      - "//a[@id='flexipage_tab__item'] - Tab navigation"
+      - "//div[@title='Add to Campaign'] - Campaign addition trigger"
+      - "//input[@title='Search Campaigns'] - Campaign search"
+      - "//div[@title='Widgets Webinar (Sample)'] - Campaign selection"
+      - "//button[text()='Next'] - Navigation button"
+      - "//h2[text()='New Campaign Member']//following::button/span[text()='Save'] - Save button"
+      - "//a[@class='errorsListLink'] - Error message link"
+      - "//span[text()='Sent'] - Status verification"
+
+    css_selectors_used:
+      - "input#username - Username field"
+      - "input#password - Password field"
+      - "input#Login - Login button"
+      - "a[title='Leads'] - Leads navigation"
+      - "a[title='Campaigns'] - Campaigns navigation"
+      - "span:has-text('Campaign History') - Campaign History section"
+      - "button:has-text('List View') - List view button"
+
+    javascript_actions:
+      - "window.scrollBy(0, 500) - Scroll down 500 pixels for better element visibility"
+
+  regression_testing_scope:
+    - "Lead to Campaign association functionality"
+    - "Duplicate campaign member prevention"
+    - "Error message display and handling"
+    - "Campaign member status tracking"
+    - "Cross-module navigation (Leads ↔ Campaigns)"
+    - "User permission validation for BDM role"
